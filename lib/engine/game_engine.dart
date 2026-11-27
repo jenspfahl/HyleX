@@ -284,15 +284,16 @@ class SinglePlayerGameEngine extends GameEngine {
     });
     debugPrint("Spawn main");
     final sendPort = resultPort.sendPort;
-    Isolate.spawn(_startIsolatedThinking, [sendPort, this]);
+    Isolate.spawn(_startIsolatedThinking, [sendPort, play, playerAis]);
     debugPrint("End spawn main");
   }
 
 
 
-  void _startIsolatedThinking(List<dynamic> args) {
+  static void _startIsolatedThinking(List<dynamic> args) {
     SendPort sendPort = args[0];
     Play play = args[1];
+    PlayerAis playerAis = args[2];
 
     final controlPort = ReceivePort();
     sendPort.send(controlPort.sendPort);
@@ -320,7 +321,7 @@ class SinglePlayerGameEngine extends GameEngine {
       });
     }
   }
-  
+
   void _killAiAgents() {
     _aiControlPort?.send('KILL');
   }

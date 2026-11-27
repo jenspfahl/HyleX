@@ -30,7 +30,7 @@ class DefaultChaosAi extends Ai {
     else if (play.matrix.numberOfPlacedChips() == 1) {
       depth = AiPathConfig(play.currentRole, 2, {});
     }
-    return _getStrategyWithHandicap(user).nextMove(play, depth, aiProgressListener);
+    return _getStrategyWithHandicap(play, user).nextMove(play, depth, aiProgressListener);
   }
 }
 
@@ -45,11 +45,15 @@ class DefaultOrderAi extends Ai {
     if (play.matrix.numberOfPlacedChips() == 1) {
       path = AiPathConfig(play.currentRole, 2, {});
     }
-    return _getStrategyWithHandicap(user).nextMove(play, path, aiProgressListener);
+    return _getStrategyWithHandicap(play, user).nextMove(play, path, aiProgressListener);
   }
 }
 
-Strategy _getStrategyWithHandicap(User user) {
+Strategy _getStrategyWithHandicap(Play play, User user) {
+  if (play.isFullAutomaticPlay) {
+    return MinimaxStrategy();
+  }
+
   final gameCount = user.achievements.getOverallGameCount(Scope.All);
   final wonCount = user.achievements.getOverallWonCount(Scope.All);
   final level = user.achievements.getCurrentLevel();
