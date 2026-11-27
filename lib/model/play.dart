@@ -462,8 +462,6 @@ class Play {
   late PlayerType _chaosPlayer;
   late PlayerType _orderPlayer;
 
-  Ai? chaosAi;
-  Ai? orderAi;
 
   DateTime startDate = DateTime.timestamp();
   DateTime? endDate;
@@ -534,7 +532,6 @@ class Play {
       return Move.fromJson(value);
     }));
 
-    _initAis();
   }
 
   PlayerType get chaosPlayer => _chaosPlayer;
@@ -607,10 +604,6 @@ class Play {
     _stock = Stock(chips);
     nextChip();
 
-
-    if (!multiPlay) {
-      _initAis();
-    }
   }
 
   Map<String, dynamic> toJson() => {
@@ -824,11 +817,6 @@ class Play {
     return _currentRole;
   }
 
-  void _initAis() {
-    chaosAi = DefaultChaosAi();
-    orderAi = DefaultOrderAi();
-
-  }
 
   int get currentRound => header.currentRound;
   Stats get stats => _stats;
@@ -897,66 +885,6 @@ class Play {
           || header.state.isFinal;
     }
     throw Exception("Unknown play mode ${header.playMode} for isGameOver");
-  }
-
-  startThinking(
-      Function(Load) aiProgressListener,
-      Function(Move) nextMoveHandler,
-      Function(SendPort) aiControlHandlerReceived) async {
-
-    final resultPort = ReceivePort();
-    resultPort.listen((message) {
-
-      if (message is Move) {
-        nextMoveHandler(message);
-
-        // close this stream
-        resultPort.close();
-      }
-      else if (message is Load) {
-        aiProgressListener(message);
-      }
-      else if (message is SendPort) {
-        aiControlHandlerReceived(message);
-      }
-    });
-    debugPrint("Spawn main");
-    final sendPort = resultPort.sendPort;
-    Isolate.spawn(_startThinking, [sendPort, this]);
-    debugPrint("End spawn main");
-  }
-
-
-
-  void _startThinking(List<dynamic> args) {
-    SendPort sendPort = args[0];
-    Play play = args[1];
-
-    final controlPort = ReceivePort();
-    sendPort.send(controlPort.sendPort);
-
-    controlPort.listen((message) {
-      if (message == 'KILL') {
-        debugPrint("Killing AI...");
-        Isolate.current.kill(priority:  Isolate.immediate);
-      }
-    });
-
-    final start = DateTime.now().millisecondsSinceEpoch;
-    if (play.currentRole == Role.Chaos) {
-      play.chaosAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Chaos move: $time ms");
-      });
-    }
-    else { // _currentRole == Role.Order
-      play.orderAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Order move: $time ms");
-      });
-    }
   }
 
   void reset() {

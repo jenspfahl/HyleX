@@ -2,7 +2,8 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 
-final rnd = _getRandom();
+final rnd = Random();
+final secrnd = Random.secure();
 
 
 const _chars = 'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz1234567890';
@@ -11,19 +12,13 @@ const _upperConsonants = 'BCDFGHKLMPQRSTVWXZ';
 const _digits = '1234567890';
 
 
-Random _getRandom() {
-  try {
-    return Random.secure();
-  } catch (e) {
-    print("Cannot get secure random, falling back to insecure");
-    return Random();
-  }
-}
 
 int diceInt(int max) => rnd.nextInt(max);
 
+bool probabilityOf(double probability) => rnd.nextDouble() < probability;
+
 String generateRandomString(int length) => String.fromCharCodes(Iterable.generate(
-    length, (_) => _chars.codeUnitAt(rnd.nextInt(_chars.length))));
+    length, (_) => _chars.codeUnitAt(secrnd.nextInt(_chars.length))));
 
 String toReadablePlayId(String id) {
   // ABCD-123

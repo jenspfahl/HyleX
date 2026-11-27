@@ -1,17 +1,25 @@
+import 'package:flutter/cupertino.dart';
 import 'package:hyle_x/engine/ai/strategy.dart';
+import 'package:hyle_x/model/achievements.dart';
+import 'package:hyle_x/utils/fortune.dart';
 
 import '../../model/common.dart';
 import '../../model/move.dart';
 import '../../model/play.dart';
+import '../../model/user.dart';
 
 
 abstract class Ai {
+  late User user;
+
+  Ai(this.user);
+
   Future<Move> think(Play play, Function(Load) aiProgressListener);
 }
 
 class DefaultChaosAi extends Ai {
 
-  final strategy = MinimaxStrategy();
+  DefaultChaosAi(super.user);
 
   @override
   Future<Move> think(Play play, Function(Load) aiProgressListener) async {
@@ -22,13 +30,13 @@ class DefaultChaosAi extends Ai {
     else if (play.matrix.numberOfPlacedChips() == 1) {
       depth = AiPathConfig(play.currentRole, 2, {});
     }
-    return strategy.nextMove(play, depth, aiProgressListener);
+    return _getStrategyWithHandicap(user).nextMove(play, depth, aiProgressListener);
   }
 }
 
 class DefaultOrderAi extends Ai {
 
-  final strategy = MinimaxStrategy();
+  DefaultOrderAi(super.user);
 
 
   @override
@@ -37,8 +45,37 @@ class DefaultOrderAi extends Ai {
     if (play.matrix.numberOfPlacedChips() == 1) {
       path = AiPathConfig(play.currentRole, 2, {});
     }
-    return strategy.nextMove(play, path, aiProgressListener);
+    return _getStrategyWithHandicap(user).nextMove(play, path, aiProgressListener);
   }
+}
+
+Strategy _getStrategyWithHandicap(User user) {
+  final gameCount = user.achievements.getOverallGameCount(Scope.All);
+  final wonCount = user.achievements.getOverallWonCount(Scope.All);
+  final level = user.achievements.getCurrentLevel();
+  var stupidness = 0.0;
+
+  if (gameCount == 0) {
+    stupidness = 0.75;
+  }
+  else if (wonCount == 0) {
+    stupidness = 0.60;
+  }
+  else if (level == 1) {
+    stupidness = 0.50;
+  }
+  else if (level < 5) {
+    stupidness = 0.33;
+  }
+  else if (level < 9) {
+    stupidness = 0.10;
+  }
+  if (probabilityOf(stupidness)) {
+    debugPrint("Using random strategy");
+    return RandomStrategy();
+  }
+  debugPrint("Using minimax strategy");
+  return MinimaxStrategy();
 }
 
 AiPathConfig _getMaxDepthBasedOnWorkload(Play play) {
