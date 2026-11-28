@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 
+import '../l10n/app_localizations.dart';
 import '../utils/crypto.dart';
 import '../utils/fortune.dart';
 import 'achievements.dart';
@@ -10,7 +11,15 @@ import 'messaging.dart';
 enum ExperienceLevel {
   Beginner,
   Intermediate,
-  Expert
+  Expert;
+
+  String getName(AppLocalizations l10n) {
+    return switch(this) {
+      ExperienceLevel.Beginner => "Beginner", //TODO l10n!
+      ExperienceLevel.Intermediate => "Intermediate",
+      ExperienceLevel.Expert => "Expert"
+    };
+  }
 }
 
 class User {

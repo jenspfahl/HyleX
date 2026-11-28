@@ -58,38 +58,44 @@ Strategy _getStrategyWithHandicap(Play play, User user) {
   final gameCount = user.achievements.getOverallGameCount(Scope.All);
   final wonCount = user.achievements.getOverallWonCount(Scope.All);
   final level = user.achievements.getCurrentLevel();
+  final isBeginner = user.experienceLevel == ExperienceLevel.Beginner;
+
   var stupidness = 0.0;
   var decreaseDepthBy = 0;
 
   if (gameCount == 0) {
-    stupidness = 0.75;
-    decreaseDepthBy = 2;
+    stupidness = isBeginner ? 0.75 : 0.50;
+    decreaseDepthBy = 3;
   }
   else if (wonCount == 0) {
-    stupidness = 0.60;
+    stupidness = isBeginner ? 0.60 : 0.40;
     decreaseDepthBy = 2;
   }
   else if (level == 1) {
-    stupidness = 0.50;
+    stupidness = isBeginner ? 0.50 : 0.33;
     decreaseDepthBy = 1;
   }
   else if (level < 5) {
-    stupidness = 0.33;
+    stupidness = isBeginner ? 0.33 : 0.25;
     decreaseDepthBy = 1;
   }
   else if (level < 9) {
     stupidness = 0.10;
   }
 
-  final beginnerHandicap = user.experienceLevel == ExperienceLevel.Beginner ? 0.25 : 0.10;
-  debugPrint("Experience: ${user.experienceLevel}, stupidness: $stupidness, beginnerHandicap: $beginnerHandicap");
+  debugPrint("Experience: ${user.experienceLevel}, stupidness: $stupidness");
 
-  if (probabilityOf(stupidness + (beginnerHandicap/2))) {
+  if (probabilityOf(stupidness)) {
     debugPrint("Using random strategy");
-    return RandomStrategy();
+    return RandomStrategy(skipMoveProbabilty: level <= 1 ? 0.00 : 0.05);
   }
-  debugPrint("Using minimax strategy");
-  return MinimaxStrategy(decreaseDepthBy: probabilityOf(stupidness + beginnerHandicap) ? decreaseDepthBy : null);
+  else {
+    debugPrint("Using minimax strategy");
+    return MinimaxStrategy(
+      decreaseDepthBy: probabilityOf(stupidness) ? decreaseDepthBy : null,
+      usePatternStrategy: probabilityOf(1 - stupidness),
+    );
+  }
 }
 
 AiPathConfig _getMaxDepthBasedOnWorkload(Play play) {

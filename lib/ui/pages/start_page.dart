@@ -591,11 +591,7 @@ class StartPageState extends State<StartPage> {
                             l10n.dialog_overwriteGame,
                             MaterialLocalizations.of(context), () {
                               _selectPlayerGroundSize(context, (dimension) =>
-                                  _selectSinglePlayerMode(
-                                      context, (chaosPlayer, orderPlayer) =>
-                                      _startSinglePlayerGame(
-                                          context, chaosPlayer, orderPlayer,
-                                          dimension)));
+                                  _selectSinglePlayerModeAndStartGame(context, dimension));
                             });
                       }
                     }
@@ -806,6 +802,22 @@ class StartPageState extends State<StartPage> {
     );
   }
 
+  void _selectSinglePlayerModeAndStartGame(BuildContext context, PlaySize dimension) {
+    return _selectSinglePlayerMode(
+              context, (chaosPlayer, orderPlayer) =>
+    _user.experienceLevel == null && ((chaosPlayer == PlayerType.LocalAi) ^ (orderPlayer == PlayerType.LocalAi))
+        ? _showExperienceChooser(context, (experienceLevel) {
+            _user.experienceLevel = experienceLevel;
+            StorageService().saveUser(_user);
+            _startSinglePlayerGame(
+                context, chaosPlayer, orderPlayer,
+                dimension);
+          })
+        : _startSinglePlayerGame(
+                context, chaosPlayer, orderPlayer,
+                dimension));
+  }
+
   Future<NotificationData> _loadNotificationData() async {
     final properties = await PreferenceService().getStringList(PreferenceService.DATA_NOTIFICATION_PROPS)??[];
     final allPlayHeaders = await StorageService().loadAllPlayHeaders();
@@ -862,6 +874,7 @@ class StartPageState extends State<StartPage> {
       Function(PlaySize) handleChosenDimension) {
     if (isDebug) {
       showInputDialog("Which ground size? Allowed values: 2,3,4,5,7,9,11,13",
+        prefilledText: "5",
         MaterialLocalizations.of(context),
         okHandler: (value) => handleChosenDimension(PlaySize.fromDimension(int.parse(value))),
         validationMessage: "This language is not supported!",
@@ -889,6 +902,26 @@ class StartPageState extends State<StartPage> {
         fifthHandler: () => handleChosenDimension(PlaySize.Size13x13),
       );
     }
+  }
+
+
+  void _showExperienceChooser(BuildContext context,
+      Function(ExperienceLevel) handleExperienceLevelChosen) {
+
+    showChoiceDialog(
+      "What is your game experience? The computer will give you a handicap if you are not an expert.",//TODO l10n.dialog_whichGroundSize,
+      width: 300,
+      firstString: ExperienceLevel.Beginner.getName(l10n),
+      firstDescriptionString: "Never played this game before.",// TODO l10n.dialog_groundSize5,
+      firstHandler: () => handleExperienceLevelChosen(ExperienceLevel.Beginner),
+      secondString: ExperienceLevel.Intermediate.getName(l10n),
+      secondDescriptionString: "I know the game and played it several times.",
+      secondHandler: () => handleExperienceLevelChosen(ExperienceLevel.Intermediate),
+      thirdString: ExperienceLevel.Expert.getName(l10n),
+      thirdDescriptionString: "I am an Hyle expert, don't spare me!",
+      thirdHandler: () => handleExperienceLevelChosen(ExperienceLevel.Expert),
+    );
+
   }
 
   Widget _buildCell(String label, int colorIdx,
@@ -1647,11 +1680,20 @@ class StartPageState extends State<StartPage> {
       ),
       child: GestureDetector(
         onTap: () => _showLegendDialog(currentLevel, overallScore),
+        onLongPress: () {
+          _showExperienceChooser(context, (experienceLevel) {
+            _user.experienceLevel = experienceLevel;
+            StorageService().saveUser(_user);
+            setState(() {});
+          });
+        },
         child: Text(
             style: TextStyle(fontSize: 24,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.italic),
-            l10n.hello(name)
+            isDebug && _user.experienceLevel != null
+                ? l10n.hello(_user.experienceLevel!.getName(l10n) + " " + name)
+                : l10n.hello(name)
         ),
       ),
     );

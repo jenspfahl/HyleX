@@ -28,6 +28,11 @@ abstract class Strategy {
 }
 
 class RandomStrategy extends Strategy {
+
+  late double skipMoveProbabilty;
+
+  RandomStrategy({required this.skipMoveProbabilty});
+
   @override
   Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
     final currentRole = play.currentRole;
@@ -43,7 +48,7 @@ class RandomStrategy extends Strategy {
     }
     else { // Order
 
-      if (probabilityOf(0.05)) {
+      if (probabilityOf(skipMoveProbabilty)) {
         debugPrint("AI: ${currentRole.name} randomly skipped");
         return Move.skipped();
       }
@@ -69,8 +74,9 @@ class RandomStrategy extends Strategy {
 class MinimaxStrategy extends Strategy {
 
   int? decreaseDepthBy;
+  bool? usePatternStrategy;
 
-  MinimaxStrategy({this.decreaseDepthBy});
+  MinimaxStrategy({this.decreaseDepthBy, this.usePatternStrategy});
 
   @override
   Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
@@ -119,7 +125,7 @@ class MinimaxStrategy extends Strategy {
           Move move = message[1];
 
           // correct value for move to avoid common patterns
-          if (!move.skipped) {
+          if (usePatternStrategy != false && !move.skipped) {
             value = _simplePatternDetection(play, move, value);
           }
 
