@@ -50,36 +50,46 @@ class DefaultOrderAi extends Ai {
 }
 
 Strategy _getStrategyWithHandicap(Play play, User user) {
-  if (play.isFullAutomaticPlay) {
+  if (play.isFullAutomaticPlay || user.experienceLevel == ExperienceLevel.Expert) {
     return MinimaxStrategy();
   }
+
 
   final gameCount = user.achievements.getOverallGameCount(Scope.All);
   final wonCount = user.achievements.getOverallWonCount(Scope.All);
   final level = user.achievements.getCurrentLevel();
   var stupidness = 0.0;
+  var decreaseDepthBy = 0;
 
   if (gameCount == 0) {
     stupidness = 0.75;
+    decreaseDepthBy = 2;
   }
   else if (wonCount == 0) {
     stupidness = 0.60;
+    decreaseDepthBy = 2;
   }
   else if (level == 1) {
     stupidness = 0.50;
+    decreaseDepthBy = 1;
   }
   else if (level < 5) {
     stupidness = 0.33;
+    decreaseDepthBy = 1;
   }
   else if (level < 9) {
     stupidness = 0.10;
   }
-  if (probabilityOf(stupidness)) {
+
+  final beginnerHandicap = user.experienceLevel == ExperienceLevel.Beginner ? 0.25 : 0.10;
+  debugPrint("Experience: ${user.experienceLevel}, stupidness: $stupidness, beginnerHandicap: $beginnerHandicap");
+
+  if (probabilityOf(stupidness + (beginnerHandicap/2))) {
     debugPrint("Using random strategy");
     return RandomStrategy();
   }
   debugPrint("Using minimax strategy");
-  return MinimaxStrategy();
+  return MinimaxStrategy(decreaseDepthBy: probabilityOf(stupidness + beginnerHandicap) ? decreaseDepthBy : null);
 }
 
 AiPathConfig _getMaxDepthBasedOnWorkload(Play play) {
@@ -114,6 +124,16 @@ class AiPathConfig {
   AiPathConfig(this.startRole, this._depth, this.specialTransitions);
 
   int get depth => _depth;
+
+  void decreaseDepthBy(int decreaseDepthBy) {
+    if (decreaseDepthBy < _depth) {
+      _depth = _depth - decreaseDepthBy;
+    }
+    else {
+      _depth = 1;
+    }
+    debugPrint("applyMaxDepth to $_depth (decreased by $decreaseDepthBy)");
+  }
 }
 
 

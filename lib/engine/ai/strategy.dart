@@ -43,7 +43,7 @@ class RandomStrategy extends Strategy {
     }
     else { // Order
 
-      if (probabilityOf(0.08)) {
+      if (probabilityOf(0.05)) {
         debugPrint("AI: ${currentRole.name} randomly skipped");
         return Move.skipped();
       }
@@ -68,8 +68,16 @@ class RandomStrategy extends Strategy {
 
 class MinimaxStrategy extends Strategy {
 
+  int? decreaseDepthBy;
+
+  MinimaxStrategy({this.decreaseDepthBy});
+
   @override
   Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
+
+    if (decreaseDepthBy != null) {
+      path.decreaseDepthBy(decreaseDepthBy!);
+    }
 
     final currentRole = play.currentRole;
     final currentChip = currentRole == Role.Order ? play.stock.getChipOfMostStock(): play.currentChip;

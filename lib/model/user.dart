@@ -7,11 +7,17 @@ import '../utils/fortune.dart';
 import 'achievements.dart';
 import 'messaging.dart';
 
+enum ExperienceLevel {
+  Beginner,
+  Intermediate,
+  Expert
+}
 
 class User {
   String id = "";
   String name = "";
   late Achievements achievements;
+  ExperienceLevel? experienceLevel;
 
   String userSeed = "";
 
@@ -58,6 +64,11 @@ class User {
     userSeed = map['userSeed'] ?? "";
     name = map['name'];
     achievements = Achievements.fromJson(map['achievements']!);
+    if (map['experienceLevel'] != null) {
+      experienceLevel = ExperienceLevel.values.firstWhere((p) =>
+      p.name ==
+          map['experienceLevel']);
+    }
   }
 
   Map<String, dynamic> toJson() => {
@@ -65,6 +76,7 @@ class User {
     "userSeed": userSeed,
     "name" : name,
     "achievements" : achievements.toJson(),
+    "experienceLevel" : experienceLevel?.name,
   };
 
   String getReadableId() {
