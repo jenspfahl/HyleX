@@ -645,6 +645,48 @@ abstract class AppLocalizations {
   /// **'Go to match'**
   String get dialog_goToMatch;
 
+  /// No description provided for @dialog_experienceLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'How experienced are you with this game? The computer will give you an advantage if you aren\'t an expert yet.'**
+  String get dialog_experienceLevel;
+
+  /// No description provided for @dialog_experienceLevel_beginner.
+  ///
+  /// In en, this message translates to:
+  /// **'I have never played this game before.'**
+  String get dialog_experienceLevel_beginner;
+
+  /// No description provided for @dialog_experienceLevel_intermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'I am familiar with the game and have played it several times.'**
+  String get dialog_experienceLevel_intermediate;
+
+  /// No description provided for @dialog_experienceLevel_expert.
+  ///
+  /// In en, this message translates to:
+  /// **'I am an expert—don\'t go easy on me!'**
+  String get dialog_experienceLevel_expert;
+
+  /// No description provided for @experienceLevel_beginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get experienceLevel_beginner;
+
+  /// No description provided for @experienceLevel_intermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermediate'**
+  String get experienceLevel_intermediate;
+
+  /// No description provided for @experienceLevel_expert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get experienceLevel_expert;
+
   /// No description provided for @gameTitle_againstComputer.
   ///
   /// In en, this message translates to:

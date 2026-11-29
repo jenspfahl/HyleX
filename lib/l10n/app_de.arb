@@ -105,6 +105,15 @@
   "dialog_matchCreated": "Neues Match {playId} erstellt.",
   "dialog_goToMatch": "Gehe zu Match",
 
+  "dialog_experienceLevel": "Wie erfahren bist du in diesem Spiel? Der Computer gewährt dir einen Vorteil, falls du noch kein Experte bist.",
+  "dialog_experienceLevel_beginner": "Ich habe dieses Spiel noch nie zuvor gespielt.",
+  "dialog_experienceLevel_intermediate": "Ich kenne das Spiel und habe es schon mehrmals gespielt.",
+  "dialog_experienceLevel_expert": "Ich bin ein Hyle-Experte – schone mich nicht!",
+
+  "experienceLevel_beginner": "Anfänger",
+  "experienceLevel_intermediate": "Fortgeschrittener",
+  "experienceLevel_expert": "Experte",
+
   "gameTitle_againstComputer": "Einzelspiel",
   "gameTitle_alternate": "Abwechselndes Einzelspiel",
   "gameTitle_automatic": "Automatisches Spiel",

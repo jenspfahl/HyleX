@@ -288,6 +288,27 @@ class AppLocalizationsDa extends AppLocalizations {
   String get dialog_goToMatch => 'Gå til match';
 
   @override
+  String get dialog_experienceLevel => 'Hvor erfaren er du i dette spil? Computeren giver dig en fordel, hvis du endnu ikke er ekspert.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Jeg har aldrig spillet dette spil før.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Jeg kender spillet og har spillet det flere gange.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Jeg er en Hyle-ekspert – hold dig ikke tilbage!';
+
+  @override
+  String get experienceLevel_beginner => 'Begynder';
+
+  @override
+  String get experienceLevel_intermediate => 'Mellem';
+
+  @override
+  String get experienceLevel_expert => 'Ekspert';
+
+  @override
   String get gameTitle_againstComputer => 'Singleplayer';
 
   @override

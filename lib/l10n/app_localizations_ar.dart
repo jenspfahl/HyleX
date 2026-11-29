@@ -288,6 +288,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dialog_goToMatch => 'الذهاب إلى المباراة';
 
   @override
+  String get dialog_experienceLevel => 'ما مدى خبرتك في هذه اللعبة؟ سيمنحك الحاسوب أفضلية إذا لم تكن خبيراً بعد.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'لم ألعب هذه اللعبة من قبل.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'أعرف اللعبة وقد لعبتها عدة مرات.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'أنا خبير في هذه اللعبة - لا تترفق بي!';
+
+  @override
+  String get experienceLevel_beginner => 'مبتدئ';
+
+  @override
+  String get experienceLevel_intermediate => 'متوسط';
+
+  @override
+  String get experienceLevel_expert => 'خبير';
+
+  @override
   String get gameTitle_againstComputer => 'لعب فردي';
 
   @override

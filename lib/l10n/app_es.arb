@@ -104,6 +104,15 @@
   "dialog_matchCreated": "Nuevo enfrentamiento {playId} creado.",
   "dialog_goToMatch": "Ir al enfrentamiento",
 
+  "dialog_experienceLevel": "¿Qué nivel de experiencia tienes en este juego? El ordenador te ofrecerá una ventaja si aún no eres un experto.",
+  "dialog_experienceLevel_beginner": "Nunca he jugado a este juego antes.",
+  "dialog_experienceLevel_intermediate": "Conozco el juego y ya he jugado varias veces.",
+  "dialog_experienceLevel_expert": "Soy un experto: ¡no tengas piedad!",
+
+  "experienceLevel_beginner": "Principiante",
+  "experienceLevel_intermediate": "Intermedio",
+  "experienceLevel_expert": "Experto",
+
   "gameTitle_againstComputer": "Partida individual",
   "gameTitle_alternate": "Partida individual alterna",
   "gameTitle_automatic": "Partida automática",

@@ -288,6 +288,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dialog_goToMatch => 'Перейти до матчу';
 
   @override
+  String get dialog_experienceLevel => 'Наскільки ви досвідчені в цій грі? Комп\'ютер дає вам перевагу, якщо ви ще не експерт.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Я ніколи раніше не грав у цю гру.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Я знаю цю гру і грав у неї кілька разів.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Я експерт з Hyle – не зволікайте!';
+
+  @override
+  String get experienceLevel_beginner => 'Початківець';
+
+  @override
+  String get experienceLevel_intermediate => 'Середній рівень';
+
+  @override
+  String get experienceLevel_expert => 'Експерт';
+
+  @override
   String get gameTitle_againstComputer => 'Одиночна гра';
 
   @override

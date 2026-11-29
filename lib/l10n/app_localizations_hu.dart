@@ -288,6 +288,27 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dialog_goToMatch => 'Ugrás a mérkőzésre';
 
   @override
+  String get dialog_experienceLevel => 'Mennyire vagy tapasztalt ebben a játékban? A számítógép előnyt ad, ha még nem vagy szakértő.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Még soha nem játszottam ezzel a játékkal.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Ismerem a játékot, és már többször is játszottam vele.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Hyle szakértő vagyok – ne fogd vissza magad!';
+
+  @override
+  String get experienceLevel_beginner => 'Kezdő';
+
+  @override
+  String get experienceLevel_intermediate => 'Középhaladó';
+
+  @override
+  String get experienceLevel_expert => 'Szakértő';
+
+  @override
   String get gameTitle_againstComputer => 'Egyjátékos mód';
 
   @override

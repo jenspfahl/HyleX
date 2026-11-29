@@ -288,6 +288,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dialog_goToMatch => '前往对局';
 
   @override
+  String get dialog_experienceLevel => '你玩这个游戏的经验如何？如果你还不是专家，电脑会给你一些优势。';
+
+  @override
+  String get dialog_experienceLevel_beginner => '我以前从未玩过这个游戏。';
+
+  @override
+  String get dialog_experienceLevel_intermediate => '我了解这个游戏，并且玩过好几次。';
+
+  @override
+  String get dialog_experienceLevel_expert => '我是海尔专家——放马过来！';
+
+  @override
+  String get experienceLevel_beginner => '新手';
+
+  @override
+  String get experienceLevel_intermediate => '中级';
+
+  @override
+  String get experienceLevel_expert => '专家';
+
+  @override
   String get gameTitle_againstComputer => '单人游戏';
 
   @override

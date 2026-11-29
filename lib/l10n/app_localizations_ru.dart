@@ -288,6 +288,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dialog_goToMatch => 'Перейти к матчу';
 
   @override
+  String get dialog_experienceLevel => 'Насколько хорошо вы знакомы с этой игрой? Компьютер предоставит вам преимущество, если вы еще не эксперт.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Я никогда раньше не играл в эту игру.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Я знаком с игрой и уже играл в нее несколько раз.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Я — настоящий эксперт: не щадите меня!';
+
+  @override
+  String get experienceLevel_beginner => 'Новичок';
+
+  @override
+  String get experienceLevel_intermediate => 'Опытный игрок';
+
+  @override
+  String get experienceLevel_expert => 'Эксперт';
+
+  @override
   String get gameTitle_againstComputer => 'Одиночная игра';
 
   @override

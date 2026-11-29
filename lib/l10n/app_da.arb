@@ -104,6 +104,15 @@
   "dialog_matchCreated": "Nyt match {playId} oprettet.",
   "dialog_goToMatch": "Gå til match",
 
+  "dialog_experienceLevel": "Hvor erfaren er du i dette spil? Computeren giver dig en fordel, hvis du endnu ikke er ekspert.",
+  "dialog_experienceLevel_beginner": "Jeg har aldrig spillet dette spil før.",
+  "dialog_experienceLevel_intermediate": "Jeg kender spillet og har spillet det flere gange.",
+  "dialog_experienceLevel_expert": "Jeg er en Hyle-ekspert – hold dig ikke tilbage!",
+
+  "experienceLevel_beginner": "Begynder",
+  "experienceLevel_intermediate": "Mellem",
+  "experienceLevel_expert": "Ekspert",
+
   "gameTitle_againstComputer": "Singleplayer",
   "gameTitle_alternate": "Skiftende singleplayer",
   "gameTitle_automatic": "Automatisk spil",

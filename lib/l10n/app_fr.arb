@@ -104,6 +104,15 @@
   "dialog_matchCreated": "Nouveau match {playId} créé.",
   "dialog_goToMatch": "Aller au match",
 
+  "dialog_experienceLevel": "Quel est votre niveau d'expérience dans ce jeu ? L'ordinateur vous accordera un avantage si vous n'êtes pas encore un expert.",
+  "dialog_experienceLevel_beginner": "Je n'ai jamais joué à ce jeu auparavant.",
+  "dialog_experienceLevel_intermediate": "Je connais le jeu et j'y ai déjà joué plusieurs fois.",
+  "dialog_experienceLevel_expert": "Je suis un expert – ne me faites pas de cadeau !",
+
+  "experienceLevel_beginner": "Débutant",
+  "experienceLevel_intermediate": "Intermédiaire",
+  "experienceLevel_expert": "Expert",
+
   "gameTitle_againstComputer": "Partie solo",
   "gameTitle_alternate": "Partie solo alternée",
   "gameTitle_automatic": "Partie automatique",

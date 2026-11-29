@@ -162,4 +162,11 @@ class Spot {
   }
 
   bool isInMatrixDimensions() => _matrix.isInDimensions(where);
+
+  bool hasFreeNeighbor() {
+    return (getLeftNeighbor()?.isFree()??false)
+      || (getRightNeighbor()?.isFree()??false)
+      || (getTopNeighbor()?.isFree()??false)
+      || (getBottomNeighbor()?.isFree()??false);
+  }
 }

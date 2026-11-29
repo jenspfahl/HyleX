@@ -288,6 +288,27 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialog_goToMatch => 'Přejít na zápas';
 
   @override
+  String get dialog_experienceLevel => 'Jak moc jste v této hře zkušení? Počítač vám dává výhodu, pokud ještě nejste expertem.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Tuto hru jsem nikdy předtím nehrál.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Hru znám a hrál jsem ji několikrát.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Jsem expert na Hyle – neváhejte!';
+
+  @override
+  String get experienceLevel_beginner => 'Začátečník';
+
+  @override
+  String get experienceLevel_intermediate => 'Středně pokročilý';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
+
+  @override
   String get gameTitle_againstComputer => 'Hra jednoho hráče';
 
   @override

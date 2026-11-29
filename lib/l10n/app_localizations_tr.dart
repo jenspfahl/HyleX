@@ -288,6 +288,27 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dialog_goToMatch => 'Maça Git';
 
   @override
+  String get dialog_experienceLevel => 'Bu oyunda ne kadar deneyimlisin? Henüz uzman değilsen, bilgisayar sana bir avantaj sağlayacaktır.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Bu oyunu daha önce hiç oynamadım.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Oyunu biliyorum ve daha önce birkaç kez oynadım.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Ben bir uzmanım; bana karşı hiç acıma!';
+
+  @override
+  String get experienceLevel_beginner => 'Yeni Başlayan';
+
+  @override
+  String get experienceLevel_intermediate => 'Orta Seviye';
+
+  @override
+  String get experienceLevel_expert => 'Uzman';
+
+  @override
   String get gameTitle_againstComputer => 'Tek Oyunculu';
 
   @override

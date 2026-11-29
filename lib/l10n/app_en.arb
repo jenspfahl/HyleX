@@ -105,6 +105,15 @@
   "dialog_matchCreated": "New match {playId} has been created.",
   "dialog_goToMatch": "Go to match",
 
+  "dialog_experienceLevel": "How experienced are you with this game? The computer will give you an advantage if you aren't an expert yet.",
+  "dialog_experienceLevel_beginner": "I have never played this game before.",
+  "dialog_experienceLevel_intermediate": "I am familiar with the game and have played it several times.",
+  "dialog_experienceLevel_expert": "I am an expert—don't go easy on me!",
+
+  "experienceLevel_beginner": "Beginner",
+  "experienceLevel_intermediate": "Intermediate",
+  "experienceLevel_expert": "Expert",
+
   "gameTitle_againstComputer": "Single Game",
   "gameTitle_alternate": "Alternating Single Game",
   "gameTitle_automatic": "Automatic Game",

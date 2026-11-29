@@ -288,6 +288,27 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dialog_goToMatch => 'עבור למשחק';
 
   @override
+  String get dialog_experienceLevel => 'כמה מנוסה אתה במשחק הזה? המחשב נותן לך יתרון אם אתה עדיין לא מומחה.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'מעולם לא שיחקתי במשחק הזה קודם.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'אני מכיר את המשחק ושיחקתי בו מספר פעמים.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'אני מומחה הייל - אל תתאפקו!';
+
+  @override
+  String get experienceLevel_beginner => 'מתחיל';
+
+  @override
+  String get experienceLevel_intermediate => 'בינוני';
+
+  @override
+  String get experienceLevel_expert => 'מומחה';
+
+  @override
   String get gameTitle_againstComputer => 'שחקן יחיד';
 
   @override

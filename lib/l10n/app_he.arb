@@ -104,6 +104,14 @@
   "dialog_matchCreated": "משחק חדש {playId} נוצר.",
   "dialog_goToMatch": "עבור למשחק",
 
+  "dialog_experienceLevel": "כמה מנוסה אתה במשחק הזה? המחשב נותן לך יתרון אם אתה עדיין לא מומחה.",
+  "dialog_experienceLevel_beginner": "מעולם לא שיחקתי במשחק הזה קודם.",
+  "dialog_experienceLevel_intermediate": "אני מכיר את המשחק ושיחקתי בו מספר פעמים.",
+  "dialog_experienceLevel_expert": "אני מומחה הייל - אל תתאפקו!",
+  "experienceLevel_beginner": "מתחיל",
+  "experienceLevel_intermediate": "בינוני",
+  "experienceLevel_expert": "מומחה",
+
   "gameTitle_againstComputer": "שחקן יחיד",
   "gameTitle_alternate": "משחק יחיד לסירוגין",
   "gameTitle_automatic": "משחק אוטומטי",

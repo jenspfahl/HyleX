@@ -104,6 +104,14 @@
   "dialog_matchCreated": "Создан новый матч {playId}.",
   "dialog_goToMatch": "Перейти к матчу",
 
+  "dialog_experienceLevel": "Насколько хорошо вы знакомы с этой игрой? Компьютер предоставит вам преимущество, если вы еще не эксперт.",
+  "dialog_experienceLevel_beginner": "Я никогда раньше не играл в эту игру.",
+  "dialog_experienceLevel_intermediate": "Я знаком с игрой и уже играл в нее несколько раз.",
+  "dialog_experienceLevel_expert": "Я — настоящий эксперт: не щадите меня!",
+  "experienceLevel_beginner": "Новичок",
+  "experienceLevel_intermediate": "Опытный игрок",
+  "experienceLevel_expert": "Эксперт",
+
   "gameTitle_againstComputer": "Одиночная игра",
   "gameTitle_alternate": "Одиночная игра по очереди",
   "gameTitle_automatic": "Автоматическая игра",

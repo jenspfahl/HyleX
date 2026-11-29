@@ -15,9 +15,9 @@ enum ExperienceLevel {
 
   String getName(AppLocalizations l10n) {
     return switch(this) {
-      ExperienceLevel.Beginner => "Beginner", //TODO l10n!
-      ExperienceLevel.Intermediate => "Intermediate",
-      ExperienceLevel.Expert => "Expert"
+      ExperienceLevel.Beginner => l10n.experienceLevel_beginner,
+      ExperienceLevel.Intermediate => l10n.experienceLevel_intermediate,
+      ExperienceLevel.Expert => l10n.experienceLevel_expert,
     };
   }
 }

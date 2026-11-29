@@ -909,16 +909,16 @@ class StartPageState extends State<StartPage> {
       Function(ExperienceLevel) handleExperienceLevelChosen) {
 
     showChoiceDialog(
-      "What is your game experience? The computer will give you a handicap if you are not an expert.",//TODO l10n.dialog_whichGroundSize,
+      l10n.dialog_experienceLevel,
       width: 300,
       firstString: ExperienceLevel.Beginner.getName(l10n),
-      firstDescriptionString: "Never played this game before.",// TODO l10n.dialog_groundSize5,
+      firstDescriptionString: l10n.dialog_experienceLevel_beginner,
       firstHandler: () => handleExperienceLevelChosen(ExperienceLevel.Beginner),
       secondString: ExperienceLevel.Intermediate.getName(l10n),
-      secondDescriptionString: "I know the game and played it several times.",
+      secondDescriptionString: l10n.dialog_experienceLevel_intermediate,
       secondHandler: () => handleExperienceLevelChosen(ExperienceLevel.Intermediate),
       thirdString: ExperienceLevel.Expert.getName(l10n),
-      thirdDescriptionString: "I am an Hyle expert, don't spare me!",
+      thirdDescriptionString: l10n.dialog_experienceLevel_expert,
       thirdHandler: () => handleExperienceLevelChosen(ExperienceLevel.Expert),
     );
 
@@ -1664,38 +1664,64 @@ class StartPageState extends State<StartPage> {
 
     final overallScore = _user.achievements.getOverallScore(Scope.All);
     final currentLevel = _user.achievements.getCurrentLevel();
-    return badges.Badge(
-      showBadge: isDebug || _user.achievements.getOverallGameCount(Scope.All) > 0,
-      position: badges.BadgePosition.topEnd(top: -27, end: -22),
-      badgeContent: Text(overallScore.toString(),
-          style: TextStyle(color: Colors.white)),
-      ignorePointer: false,
-      onTap: () => _showLegendDialog(currentLevel, overallScore),
-      badgeStyle: badges.BadgeStyle(
-          shape: badges.BadgeShape.instagram,
-          badgeColor: getColorFromIdx(currentLevel - 1),
-          borderSide: BorderSide(color: Colors.white, width: 2),
-          padding: EdgeInsets.all(7.5),
-          borderRadius: BorderRadius.circular(24),
-      ),
-      child: GestureDetector(
-        onTap: () => _showLegendDialog(currentLevel, overallScore),
-        onLongPress: () {
-          _showExperienceChooser(context, (experienceLevel) {
-            _user.experienceLevel = experienceLevel;
-            StorageService().saveUser(_user);
-            setState(() {});
-          });
-        },
-        child: Text(
-            style: TextStyle(fontSize: 24,
-                fontWeight: FontWeight.w500,
-                fontStyle: FontStyle.italic),
-            isDebug && _user.experienceLevel != null
-                ? l10n.hello(_user.experienceLevel!.getName(l10n) + " " + name)
-                : l10n.hello(name)
+    return Column(
+      children: [
+        badges.Badge(
+          showBadge: isDebug || _user.achievements.getOverallGameCount(Scope.All) > 0,
+          position: badges.BadgePosition.topEnd(top: -27, end: -22),
+          badgeContent: Text(overallScore.toString(),
+              style: TextStyle(color: Colors.white)),
+          ignorePointer: false,
+          onTap: () => _showLegendDialog(currentLevel, overallScore),
+          badgeStyle: badges.BadgeStyle(
+              shape: badges.BadgeShape.instagram,
+              badgeColor: getColorFromIdx(currentLevel - 1),
+              borderSide: BorderSide(color: Colors.white, width: 2),
+              padding: EdgeInsets.all(7.5),
+              borderRadius: BorderRadius.circular(24),
+          ),
+          child: GestureDetector(
+            onTap: () => _showLegendDialog(currentLevel, overallScore),
+            onLongPress: () {
+              showInputDialog(
+                l10n.dialog_yourName,
+                MaterialLocalizations.of(context),
+                prefilledText: _user.name,
+                maxLength: maxNameLength,
+                okHandler: (name) async {
+                  _user.name = name;
+                  await StorageService().saveUser(_user);
+                  setState(() {});
+                },
+                validationMessage: l10n.error_illegalCharsForUserName,
+                validationHandler: (v) => allowedCharsRegExp.hasMatch(v),
+              );
+            },
+            child: Text(
+                style: TextStyle(fontSize: 24,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.italic),
+                l10n.hello(name)
+            ),
+          ),
         ),
-      ),
+        if (_user.experienceLevel != null)
+          GestureDetector(
+            onTap: () {
+              _showExperienceChooser(context, (experienceLevel) {
+                _user.experienceLevel = experienceLevel;
+                StorageService().saveUser(_user);
+                setState(() {});
+              });
+            },
+            child: Text(
+                style: TextStyle(fontSize: 14,
+                    fontWeight: FontWeight.w100,
+                    fontStyle: FontStyle.italic),
+                _user.experienceLevel!.getName(l10n)
+            ),
+          )
+      ],
     );
   }
 

@@ -52,12 +52,16 @@ class RandomStrategy extends Strategy {
         debugPrint("AI: ${currentRole.name} randomly skipped");
         return Move.skipped();
       }
-      final occupiedSpots = play.matrix.streamOccupiedSpots();
-      if (occupiedSpots.isEmpty) {
+      final occupiedSpotsWithFreeNeighbor = play.matrix.streamOccupiedSpots().where((spot) => spot.hasFreeNeighbor());
+      if (occupiedSpotsWithFreeNeighbor.isEmpty) {
         debugPrint("AI: ${currentRole.name} nothing to move; skipped");
         return Move.skipped();
       }
-      final moves = _getPossibleMovesFor(play.matrix, occupiedSpots.first).toList(); // occupiedSpots is already shuffled
+      final moves = _getPossibleMovesFor(play.matrix, occupiedSpotsWithFreeNeighbor.first).toList(); // occupiedSpots is already shuffled
+      if (moves.isEmpty) {
+        debugPrint("AI: ${currentRole.name} no possible move for ${occupiedSpotsWithFreeNeighbor.first}; skipped");
+        return Move.skipped();
+      }
       moves.shuffle();
       final move = moves.first;
       if (move.from == move.to) {
