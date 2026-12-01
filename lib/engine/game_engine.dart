@@ -235,8 +235,7 @@ class SinglePlayerGameEngine extends GameEngine {
 
   @override
   void _handleGameOver() {
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY);
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY_HEADER);
+    StorageService().deleteSinglePlay(play.header);
   }
 
   @override

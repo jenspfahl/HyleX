@@ -58,8 +58,8 @@ class BackupRestoreService {
       final dstFile = await File(_getFullPath(basePath, version));
 
       final user = await StorageService().loadUser();
-      final currentSinglePlay = await StorageService().loadCurrentSinglePlay();
-      final allPlayHeaders = await StorageService().loadAllPlayHeaders();
+      final currentSinglePlay = await StorageService().loadCurrentSinglePlay(); // we miss the othe single plays
+      final allPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
 
       final bitBuffer = BitBuffer();
       final writer = bitBuffer.writer();
@@ -73,7 +73,7 @@ class BackupRestoreService {
       for (int i = 0; i < allPlayHeaders.length; i++) {
         final header = allPlayHeaders[i];
         writeNullableObject(writer, header);
-        final play = await StorageService().loadPlayFromHeader(header);
+        final play = await StorageService().loadMultiPlayFromHeader(header);
         writeNullableObject(writer, play);
       }
 

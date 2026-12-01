@@ -421,7 +421,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                           }
                           else if (item == 4) {
                             confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
-                              final latestSnapshot = await StorageService().loadPlayFromHeader(gameEngine.play.header, asSnapshot: true);
+                              final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
                               if (latestSnapshot != null) {
                                 await StorageService().savePlay(latestSnapshot);
                                 gameEngine.play = latestSnapshot;

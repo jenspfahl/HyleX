@@ -13,6 +13,7 @@ import 'package:hyle_x/service/StorageService.dart';
 import 'package:hyle_x/ui/pages/qr_reader.dart';
 import 'package:hyle_x/ui/pages/remotetest/remote_test_widget.dart';
 import 'package:hyle_x/ui/pages/settings_page.dart';
+import 'package:hyle_x/ui/pages/single_player_matches.dart';
 import 'package:hyle_x/utils/fortune.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -279,7 +280,7 @@ class StartPageState extends State<StartPage> {
 
     final playId = serializedMessage.extractPlayId();
     final extractOperation = serializedMessage.extractOperation();
-    final header = await StorageService().loadPlayHeader(playId);
+    final header = await StorageService().loadMultiPlayHeader(playId);
 
     try {
       debugPrint("received: [$playId] ${extractOperation.name}");
@@ -420,7 +421,7 @@ class StartPageState extends State<StartPage> {
     comContext.registerReceivedMessage(serializedMessage);
 
     //  check if meanwhile a header exists due to a race condition. This is a last resort if the ui allows it due to a bug.
-    final existingHeader = await StorageService().loadPlayHeader(receivedInviteMessage.playId);
+    final existingHeader = await StorageService().loadMultiPlayHeader(receivedInviteMessage.playId);
     if (existingHeader != null) {
       throw Exception("A play with ID ${existingHeader.getReadablePlayId()} already exists!");
     }
@@ -469,7 +470,7 @@ class StartPageState extends State<StartPage> {
       header.commContext.registerReceivedMessage(serializedMessage);
       await StorageService().savePlayHeader(header);
 
-      StorageService().loadPlayFromHeader(header).then((play) {
+      StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
           _continueMultiPlayerGame(context, play, message.initialMove, () {
             showAlertDialog(l10n.messaging_matchAccepted(header.getReadablePlayId()));
@@ -510,7 +511,7 @@ class StartPageState extends State<StartPage> {
     header.commContext.registerReceivedMessage(serializedMessage);
     await StorageService().savePlayHeader(header);
 
-    StorageService().loadPlayFromHeader(header).then((play) {
+    StorageService().loadMultiPlayFromHeader(header).then((play) {
       if (play != null) {
         _continueMultiPlayerGame(context, play, message.move);
       }
@@ -533,7 +534,7 @@ class StartPageState extends State<StartPage> {
       header.commContext.registerReceivedMessage(serializedMessage);
       await StorageService().savePlayHeader(header);
 
-      StorageService().loadPlayFromHeader(header).then((play) {
+      StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
           _continueMultiPlayerGame(context, play, null, () {
             showAlertDialog(l10n.messaging_opponentResigned(
@@ -585,14 +586,8 @@ class StartPageState extends State<StartPage> {
                     icon: CupertinoIcons.game_controller,
                     clickHandler: () async {
                       if (context.mounted) {
-                        final json = await PreferenceService().getString(
-                            PreferenceService.DATA_CURRENT_PLAY);
-                        confirmOrDo(json != null,
-                            l10n.dialog_overwriteGame,
-                            MaterialLocalizations.of(context), () {
-                              _selectPlayerGroundSize(context, (dimension) =>
-                                  _selectSinglePlayerModeAndStartGame(context, dimension));
-                            });
+                        _selectPlayerGroundSize(context, (dimension) =>
+                            _selectSinglePlayerModeAndStartGame(context, dimension));
                       }
                     }
                 )
@@ -608,19 +603,31 @@ class StartPageState extends State<StartPage> {
                     ? _buildCell(l10n.startMenu_resumeGame, 0,
                     icon: Icons.not_started_outlined,
                     clickHandler: () async {
-                      final play = await StorageService().loadCurrentSinglePlay();
-                      if (play != null) {
-                        await showProgressDialog(l10n.dialog_loadingGame);
 
+                      final playHeaders = await StorageService().loadAllSinglePlayHeaders();
+                      if (playHeaders.length > 1) {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
-                              return HyleXGround(_user, play);
-                            },
-                                settings: RouteSettings(name: PLAY_GROUND)
-                            )).then((result) => setState(() {}));
+                              return SinglePlayerMatches(_user, key: globalMultiPlayerMatchesKey); //TODO globalKey??
+                            })).then((result) => setState(() {}));
                       }
-                      else {
-                        showAlertDialog(l10n.error_nothingToResume);
+                      else  {
+                        final play = playHeaders.length == 1
+                          ? await StorageService().loadSinglePlayAsCurrent(playHeaders.first)
+                          : await StorageService().loadCurrentSinglePlay(); // to be downward compatible
+                        if (play != null) {
+                          await showProgressDialog(l10n.dialog_loadingGame);
+
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                                return HyleXGround(_user, play);
+                              },
+                                  settings: RouteSettings(name: PLAY_GROUND)
+                              )).then((result) => setState(() {}));
+                        }
+                        else {
+                          showAlertDialog(l10n.error_nothingToResume);
+                        }
                       }
                     }
                 )
@@ -820,7 +827,7 @@ class StartPageState extends State<StartPage> {
 
   Future<NotificationData> _loadNotificationData() async {
     final properties = await PreferenceService().getStringList(PreferenceService.DATA_NOTIFICATION_PROPS)??[];
-    final allPlayHeaders = await StorageService().loadAllPlayHeaders();
+    final allPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
     return NotificationData(properties, allPlayHeaders);
   }
 

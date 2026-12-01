@@ -89,7 +89,7 @@ class PlayStateManager {
   Future<String?> doResign(PlayHeader header, User user) async {
     try {
       header.state = PlayState.Resigned;
-      final play = await StorageService().loadPlayFromHeader(header);
+      final play = await StorageService().loadMultiPlayFromHeader(header);
       if (play != null) {
         var role = header.getLocalRoleForMultiPlay()!;
         user.achievements.incLostGame(role, header.dimension, play.multiPlay);
@@ -107,7 +107,7 @@ class PlayStateManager {
   Future<String?> handleResignedByRemote(PlayHeader header, User user) async {
     try {
       header.state = PlayState.OpponentResigned;
-      final play = await StorageService().loadPlayFromHeader(header);
+      final play = await StorageService().loadMultiPlayFromHeader(header);
       if (play != null) {
         play.finishGame();
         var role = header.getLocalRoleForMultiPlay()!;

@@ -56,7 +56,7 @@ class MessageService {
       }
 
       case PlayState.InvitationAccepted_WaitForOpponent: {
-        StorageService().loadPlayFromHeader(playHeader).then((play) {
+        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
           final lastMove = play?.lastMoveFromJournal;
           sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
         });
@@ -73,20 +73,20 @@ class MessageService {
         if (playHeader.rolesSwapped != true // don't do this if roles swapped
             && playHeader.actor == Actor.Invitee
             && playHeader.currentRound == 1) {
-          StorageService().loadPlayFromHeader(playHeader).then((play) {
+          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
             final lastMove = play?.lastMoveFromJournal;
             sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
           });
         }
         else {
-          StorageService().loadPlayFromHeader(playHeader).then((play) {
+          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
             sendMove(playHeader, user, play!.lastMoveFromJournal!, contextProvider, showAllOptions: showAllOptions);
           });
         }
         break;
       }
       case PlayState.Resigned: {
-        StorageService().loadPlayFromHeader(playHeader).then((play) {
+        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
           sendResignation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         });
         break;
@@ -573,7 +573,7 @@ class MessageService {
   }
 
   Future<int> _getRoundForState(PlayHeader header) async {
-    final play = await StorageService().loadPlayFromHeader(header);
+    final play = await StorageService().loadMultiPlayFromHeader(header);
     if (play == null) {
       return 0;
     }

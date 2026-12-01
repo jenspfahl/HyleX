@@ -85,7 +85,7 @@ class _RemoteTestWidgetState extends State<RemoteTestWidget> {
         if (opponentRole != null) {
           role = opponentRole;
         }
-        StorageService().loadPlayFromHeader(localPlayHeader)
+        StorageService().loadMultiPlayFromHeader(localPlayHeader)
             .then((localPlay) {
               setState(() {
                 if (localPlay != null) {
