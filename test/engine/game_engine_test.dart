@@ -24,7 +24,7 @@ Future<void> main() async {
     test('without AI', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
 
-      final header = PlayHeader.singlePlay(PlaySize.Size5x5);
+      final header = PlayHeader.singlePlay(PlaySize.Size5x5, SinglePlayType.HumanIsOrderAndChaos);
       final play = Play.newSinglePlay(
           header, PlayerType.LocalUser, PlayerType.LocalUser);
 
@@ -60,7 +60,7 @@ Future<void> main() async {
     test('with Order AI', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
 
-      final header = PlayHeader.singlePlay(PlaySize.Size5x5);
+      final header = PlayHeader.singlePlay(PlaySize.Size5x5, SinglePlayType.HumanIsChaos);
       final play = Play.newSinglePlay(
           header, PlayerType.LocalUser, PlayerType.LocalAi);
 

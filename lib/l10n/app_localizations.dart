@@ -678,7 +678,7 @@ abstract class AppLocalizations {
   /// No description provided for @experienceLevel_intermediate.
   ///
   /// In en, this message translates to:
-  /// **'Intermediate'**
+  /// **'Advanced'**
   String get experienceLevel_intermediate;
 
   /// No description provided for @experienceLevel_expert.

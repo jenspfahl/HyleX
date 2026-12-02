@@ -300,13 +300,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'Я експерт з Hyle – не зволікайте!';
 
   @override
-  String get experienceLevel_beginner => 'Початківець';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'Середній рівень';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'Експерт';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Одиночна гра';

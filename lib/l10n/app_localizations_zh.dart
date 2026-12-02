@@ -300,13 +300,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dialog_experienceLevel_expert => '我是海尔专家——放马过来！';
 
   @override
-  String get experienceLevel_beginner => '新手';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => '中级';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => '专家';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => '单人游戏';

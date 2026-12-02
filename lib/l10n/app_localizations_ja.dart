@@ -300,13 +300,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dialog_experienceLevel_expert => '私はハイルのエキスパートです。遠慮なくどうぞ！';
 
   @override
-  String get experienceLevel_beginner => '初心者';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => '中級者';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'エキスパート';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'シングルプレイ';

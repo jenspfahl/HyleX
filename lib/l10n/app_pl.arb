@@ -108,9 +108,7 @@
   "dialog_experienceLevel_beginner": "Nigdy wcześniej nie grałem w tę grę.",
   "dialog_experienceLevel_intermediate": "Znam tę grę i grałem w nią już kilka razy.",
   "dialog_experienceLevel_expert": "Jestem ekspertem – nie oszczędzaj mnie!",
-  "experienceLevel_beginner": "Początkujący",
-  "experienceLevel_intermediate": "Średnio zaawansowany",
-  "experienceLevel_expert": "Ekspert",
+
 
   "gameTitle_againstComputer": "Gra jednoosobowa",
   "gameTitle_alternate": "Naprzemienna gra jednoosobowa",

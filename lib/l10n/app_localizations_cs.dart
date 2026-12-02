@@ -300,10 +300,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'Jsem expert na Hyle – neváhejte!';
 
   @override
-  String get experienceLevel_beginner => 'Začátečník';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'Středně pokročilý';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
   String get experienceLevel_expert => 'Expert';

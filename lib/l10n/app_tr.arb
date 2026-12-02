@@ -108,9 +108,7 @@
   "dialog_experienceLevel_beginner": "Bu oyunu daha önce hiç oynamadım.",
   "dialog_experienceLevel_intermediate": "Oyunu biliyorum ve daha önce birkaç kez oynadım.",
   "dialog_experienceLevel_expert": "Ben bir uzmanım; bana karşı hiç acıma!",
-  "experienceLevel_beginner": "Yeni Başlayan",
-  "experienceLevel_intermediate": "Orta Seviye",
-  "experienceLevel_expert": "Uzman",
+
 
   "gameTitle_againstComputer": "Tek Oyunculu",
   "gameTitle_alternate": "Sıralı Tek Oyunculu Oyun",

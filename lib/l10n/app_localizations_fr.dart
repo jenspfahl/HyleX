@@ -303,7 +303,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get experienceLevel_beginner => 'Débutant';
 
   @override
-  String get experienceLevel_intermediate => 'Intermédiaire';
+  String get experienceLevel_intermediate => 'Avancé';
 
   @override
   String get experienceLevel_expert => 'Expert';

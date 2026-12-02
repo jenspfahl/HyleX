@@ -608,7 +608,7 @@ class StartPageState extends State<StartPage> {
                       if (playHeaders.length > 1) {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
-                              return SinglePlayerMatches(_user, key: globalMultiPlayerMatchesKey); //TODO globalKey??
+                              return SinglePlayerMatches(_user, key: globalSinglePlayerMatchesKey);
                             })).then((result) => setState(() {}));
                       }
                       else  {
@@ -1034,7 +1034,9 @@ class StartPageState extends State<StartPage> {
     await showProgressDialog(l10n.dialog_initGame);
     Navigator.push(context,
         MaterialPageRoute(builder: (context) {
-          final header = PlayHeader.singlePlay(playSize);
+          final header = PlayHeader.singlePlay(playSize,
+              SinglePlayType.fromPlayerTypes(chaosPlayer, orderPlayer),
+          );
           return HyleXGround(
               _user,
               Play.newSinglePlay(header, chaosPlayer, orderPlayer));
@@ -1805,6 +1807,7 @@ class StartPageState extends State<StartPage> {
   }
 
   bool _userHasToTakeAction(List<PlayHeader> allPlayHeaders) => allPlayHeaders.any((header) => header.state.group == PlayStateGroup.TakeAction);
+
 
 }
 

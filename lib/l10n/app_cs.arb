@@ -108,9 +108,7 @@
   "dialog_experienceLevel_beginner": "Tuto hru jsem nikdy předtím nehrál.",
   "dialog_experienceLevel_intermediate": "Hru znám a hrál jsem ji několikrát.",
   "dialog_experienceLevel_expert": "Jsem expert na Hyle – neváhejte!",
-  "experienceLevel_beginner": "Začátečník",
-  "experienceLevel_intermediate": "Středně pokročilý",
-  "experienceLevel_expert": "Expert",
+
 
   "gameTitle_againstComputer": "Hra jednoho hráče",
   "gameTitle_alternate": "Střídavá hra jednoho hráče",

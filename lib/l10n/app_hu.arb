@@ -109,9 +109,7 @@
   "dialog_experienceLevel_beginner": "Még soha nem játszottam ezzel a játékkal.",
   "dialog_experienceLevel_intermediate": "Ismerem a játékot, és már többször is játszottam vele.",
   "dialog_experienceLevel_expert": "Hyle szakértő vagyok – ne fogd vissza magad!",
-  "experienceLevel_beginner": "Kezdő",
-  "experienceLevel_intermediate": "Középhaladó",
-  "experienceLevel_expert": "Szakértő",
+
 
   "gameTitle_againstComputer": "Egyjátékos mód",
   "gameTitle_alternate": "Váltakozó egyjátékos mód",

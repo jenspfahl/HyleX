@@ -300,13 +300,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'Hyle szakértő vagyok – ne fogd vissza magad!';
 
   @override
-  String get experienceLevel_beginner => 'Kezdő';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'Középhaladó';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'Szakértő';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Egyjátékos mód';

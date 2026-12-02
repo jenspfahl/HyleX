@@ -300,13 +300,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'Jestem ekspertem – nie oszczędzaj mnie!';
 
   @override
-  String get experienceLevel_beginner => 'Początkujący';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'Średnio zaawansowany';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'Ekspert';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Gra jednoosobowa';

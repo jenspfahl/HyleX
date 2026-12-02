@@ -300,13 +300,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'أنا خبير في هذه اللعبة - لا تترفق بي!';
 
   @override
-  String get experienceLevel_beginner => 'مبتدئ';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'متوسط';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'خبير';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'لعب فردي';

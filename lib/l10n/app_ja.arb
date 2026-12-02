@@ -108,9 +108,7 @@
   "dialog_experienceLevel_beginner": "このゲームは初めてです。",
   "dialog_experienceLevel_intermediate": "このゲームはよく知っていて、何度もプレイしています。",
   "dialog_experienceLevel_expert": "私はハイルのエキスパートです。遠慮なくどうぞ！",
-  "experienceLevel_beginner": "初心者",
-  "experienceLevel_intermediate": "中級者",
-  "experienceLevel_expert": "エキスパート",
+
 
   "gameTitle_againstComputer": "シングルプレイ",
   "gameTitle_alternate": "交代制シングルプレイ",

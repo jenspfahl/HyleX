@@ -108,9 +108,6 @@
   "dialog_experienceLevel_beginner": "我以前从未玩过这个游戏。",
   "dialog_experienceLevel_intermediate": "我了解这个游戏，并且玩过好几次。",
   "dialog_experienceLevel_expert": "我是海尔专家——放马过来！",
-  "experienceLevel_beginner": "新手",
-  "experienceLevel_intermediate": "中级",
-  "experienceLevel_expert": "专家",
 
   "gameTitle_againstComputer": "单人游戏",
   "gameTitle_alternate": "轮流单人对战",

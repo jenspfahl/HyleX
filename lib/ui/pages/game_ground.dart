@@ -12,6 +12,7 @@ import 'package:hyle_x/service/PreferenceService.dart';
 import 'package:hyle_x/service/StorageService.dart';
 import 'package:hyle_x/ui/pages/multi_player_matches.dart';
 import 'package:hyle_x/ui/pages/remotetest/remote_test_widget.dart';
+import 'package:hyle_x/ui/pages/single_player_matches.dart';
 import 'package:hyle_x/ui/pages/start_page.dart';
 import 'package:hyle_x/utils/dates.dart';
 import 'package:hyle_x/utils/fortune.dart';
@@ -173,6 +174,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
         debugPrint("update UI");
       });
       globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
+      globalSinglePlayerMatchesKey.currentState?.playHeaderChanged();
     }
   }
 
@@ -205,7 +207,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                   leadingWidth: 25,
                   title: GestureDetector(
                     onTap: () {
-                      showAlertDialog(_getGameTitle(), icon: null);
+                      showAlertDialog(_getGameTitle(showPlayId: true), icon: null);
                     },
                     onLongPress: () {
                       if (isDebug) {
@@ -557,15 +559,16 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     );
   }
 
-  String _getGameTitle() {
+  String _getGameTitle({bool showPlayId = false}) {
 
-    return gameEngine.play.isMultiplayerPlay
+    var text = gameEngine.play.isMultiplayerPlay
                         ? gameEngine.play.header.getTitle(l10n)
                         : gameEngine.play.isFullAutomaticPlay
                           ? l10n.gameTitle_automatic
                           : gameEngine.play.isBothSidesSinglePlay
                             ? l10n.gameTitle_alternate
                             : l10n.gameTitle_againstComputer;
+    return text + (gameEngine.play.isMultiplayerPlay && showPlayId ? " - ${gameEngine.play.header.getReadablePlayId()}" : "");
   }
 
   Widget _buildJournalEvent((int, Move) e) {

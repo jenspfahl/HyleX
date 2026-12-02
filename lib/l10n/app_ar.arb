@@ -109,10 +109,6 @@
   "dialog_experienceLevel_intermediate": "أعرف اللعبة وقد لعبتها عدة مرات.",
   "dialog_experienceLevel_expert": "أنا خبير في هذه اللعبة - لا تترفق بي!",
 
-  "experienceLevel_beginner": "مبتدئ",
-  "experienceLevel_intermediate": "متوسط",
-  "experienceLevel_expert": "خبير",
-
   "gameTitle_againstComputer": "لعب فردي",
   "gameTitle_alternate": "لعب فردي متبادل",
   "gameTitle_automatic": "لعب تلقائي",

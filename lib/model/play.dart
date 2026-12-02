@@ -214,6 +214,7 @@ enum HeaderProps {
 class PlayHeader {
 
   late String playId;
+  String? playName;
   late PlaySize playSize;
   PlayMode playMode = PlayMode.HyleX;
   PlayState _state = PlayState.Initialised;
@@ -224,6 +225,7 @@ class PlayHeader {
   // multi player attributes
   late Actor actor;
   PlayOpener? playOpener;
+  SinglePlayType? singlePlayType;
   CommunicationContext commContext = CommunicationContext();
   String? opponentId;
   String? opponentName;
@@ -231,7 +233,7 @@ class PlayHeader {
   String? successorPlayId;
 
   PlayHeader.singlePlay(
-      this.playSize) {
+      this.playSize, this.singlePlayType) {
     playId = generateRandomString(playIdLength);
     actor = Actor.Single;
     _touch();
@@ -288,6 +290,7 @@ class PlayHeader {
   PlayHeader.fromJson(Map<String, dynamic> map) {
 
     playId = map['playId'];
+    if (map['playName'] != null) playName = map['playName'];
     successorPlayId = map['successorPlayId'];
 
     playSize = PlaySize.values.firstWhere((p) => p.name == map['playSize']);
@@ -299,6 +302,10 @@ class PlayHeader {
 
     if (map['playOpener'] != null) {
       playOpener = PlayOpener.values.firstWhere((p) => p.name == map['playOpener']);
+    }
+
+    if (map['singlePlayType'] != null) {
+      singlePlayType = SinglePlayType.values.firstWhere((p) => p.name == map['singlePlayType']);
     }
 
     commContext.roundTripSignature = map['roundTripSignature'];
@@ -357,22 +364,41 @@ class PlayHeader {
     bool showOpponentDetails = true,
     bool asHtml = false,
   }) {
-    var playId = getReadablePlayId();
-    if (asHtml) {
-      playId = "<b>$playId</b>";
-    }
-    var text = playId;
-    if (showOpponentDetails && opponentName != null) {
-      text = l10n.gameTitle_playAgainstOpponent(opponentName!, playId);
-    }
-    else if (showOpponentDetails && opponentId != null) {
-      text = l10n.gameTitle_playAgainstOpponent(toReadableUserId(opponentId!), playId);
-    }
-    if (asHtml) {
-      text = "<p>$text</p>";
-    }
+    if (singlePlayType != null) {
+      var text = singlePlayType == SinglePlayType.HumanIsChaos || singlePlayType == SinglePlayType.HumanIsOrder
+          ? l10n.gameTitle_againstComputer
+          : singlePlayType == SinglePlayType.HumanIsOrderAndChaos
+          ? l10n.gameTitle_alternate
+          : singlePlayType == SinglePlayType.HumanJustObserves
+          ? l10n.gameTitle_automatic
+          : "";
 
-    return text;
+      var playId = getReadablePlayId();
+      if (asHtml) {
+        text = "<b>$text</b>";
+        playId = "<p>$playId</p>";
+      }
+      return text + playId;
+    }
+    else {
+      var playId = getReadablePlayId();
+      if (asHtml) {
+        playId = "<b>$playId</b>";
+      }
+      var text = playId;
+      if (showOpponentDetails && opponentName != null) {
+        text = l10n.gameTitle_playAgainstOpponent(opponentName!, playId);
+      }
+      else if (showOpponentDetails && opponentId != null) {
+        text = l10n.gameTitle_playAgainstOpponent(
+            toReadableUserId(opponentId!), playId);
+      }
+      if (asHtml) {
+        text = "<p>$text</p>";
+      }
+
+      return text;
+    }
   }
 
   _touch() {
@@ -381,6 +407,7 @@ class PlayHeader {
 
   Map<String, dynamic> toJson() => {
     "playId" : playId,
+    "playName" : playName,
     "playSize" : playSize.name,
     "playMode" : playMode.name,
     "state" : _state.name,
@@ -397,6 +424,7 @@ class PlayHeader {
     if (opponentId != null) "opponentId" : opponentId,
     if (opponentName != null) "opponentName" : opponentName,
     if (lastTimestamp != null) "lastChange" : lastTimestamp!.toIso8601String(),
+    if (singlePlayType != null) "singlePlayType" : singlePlayType!.name,
     "successorPlayId" : successorPlayId,
 
   };
@@ -410,6 +438,16 @@ class PlayHeader {
 
   Role? getLocalRoleForMultiPlay() {
     return actor.getActorRoleFor(playOpener);
+  }
+
+  Role? getRoleForSinglePlay() {
+    if (singlePlayType == SinglePlayType.HumanIsChaos) {
+      return Role.Chaos;
+    }
+    else if (singlePlayType == SinglePlayType.HumanIsOrder) {
+      return Role.Order;
+    }
+    return null;
   }
 
   @override

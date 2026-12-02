@@ -300,13 +300,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'Ben bir uzmanım; bana karşı hiç acıma!';
 
   @override
-  String get experienceLevel_beginner => 'Yeni Başlayan';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'Orta Seviye';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'Uzman';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Tek Oyunculu';

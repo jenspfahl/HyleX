@@ -42,6 +42,7 @@ class PreferenceService {
   static final PREF_SHOW_HINTS = '$PREF_PREFIX/showHints';
   static final PREF_SHOW_POINTS = '$PREF_PREFIX/showPoints';
   static final PREF_SHOW_CHIP_ERRORS = '$PREF_PREFIX/showChipErrors';
+  static final PREF_SINGLE_PLAY_SORT_ORDER = '$PREF_PREFIX/singlePlaySortOrder';
   static final PREF_MATCH_SORT_ORDER = '$PREF_PREFIX/matchSortOrder';
   static final PREF_SIGN_ALL_MESSAGES = '$PREF_PREFIX/signAllMessages';
   static final PREF_SEND_MESSAGE_IN_DIFFERENT_LANGUAGES = '$PREF_PREFIX/sendMessagesInDifferentLanguages';

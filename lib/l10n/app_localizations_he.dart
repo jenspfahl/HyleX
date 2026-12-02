@@ -300,13 +300,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dialog_experienceLevel_expert => 'אני מומחה הייל - אל תתאפקו!';
 
   @override
-  String get experienceLevel_beginner => 'מתחיל';
+  String get experienceLevel_beginner => 'Beginner';
 
   @override
-  String get experienceLevel_intermediate => 'בינוני';
+  String get experienceLevel_intermediate => 'Advanced';
 
   @override
-  String get experienceLevel_expert => 'מומחה';
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'שחקן יחיד';

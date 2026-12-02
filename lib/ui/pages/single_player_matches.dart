@@ -2,22 +2,15 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:collection/collection.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
-import 'package:hyle_x/app.dart';
-import 'package:hyle_x/service/MessageService.dart';
 import 'package:hyle_x/service/PreferenceService.dart';
 import 'package:hyle_x/service/StorageService.dart';
-import 'package:hyle_x/ui/pages/remotetest/remote_test_widget.dart';
 import 'package:hyle_x/ui/pages/start_page.dart';
-import 'package:hyle_x/utils/fortune.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../model/common.dart';
-import '../../model/messaging.dart';
 import '../../model/play.dart';
 import '../../model/user.dart';
 import '../../utils/dates.dart';
@@ -27,7 +20,7 @@ import 'game_ground.dart';
 
 GlobalKey<SinglePlayerMatchesState> globalSinglePlayerMatchesKey = GlobalKey();
 
-enum SortOrder {BY_PLAY_ID, BY_STATE, BY_LATEST, BY_OPPONENT}
+enum SortOrder {BY_PLAY_ID, BY_STATE, BY_LATEST}
 
 
 class Group {
@@ -83,8 +76,8 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
     PlayStateGroup.values.forEach((group) => _hideGroup[group.name] = group.isFinal);
 
-    _sortOrder = SortOrder.BY_STATE;
-    PreferenceService().getInt(PreferenceService.PREF_MATCH_SORT_ORDER)
+    _sortOrder = SortOrder.BY_LATEST;
+    PreferenceService().getInt(PreferenceService.PREF_SINGLE_PLAY_SORT_ORDER)
         .then((value) {
           if (value != null) {
             setState(() => _sortOrder = SortOrder.values.firstWhere((p) => p.index == value));
@@ -119,9 +112,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                       thirdString: l10n.matchList_sortByMatchIdTitle,
                       thirdDescriptionString: l10n.matchList_sortByMatchIdDesc,
                       thirdHandler: () => _triggerSort(SortOrder.BY_PLAY_ID),
-                      fourthString: l10n.matchList_sortByOpponentTitle,
-                      fourthDescriptionString: l10n.matchList_sortByOpponentDesc,
-                      fourthHandler: () => _triggerSort(SortOrder.BY_OPPONENT),
                     highlightButtonIndex: _sortOrder == SortOrder.BY_STATE ? 0 : _sortOrder == SortOrder.BY_LATEST ? 1: _sortOrder == SortOrder.BY_PLAY_ID ? 2 : 3
                   );
                 }),
@@ -150,10 +140,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                     
                     
                     return _buildList(list);
-
-                  }
-                  else if (_sortOrder == SortOrder.BY_OPPONENT) {
-                    return _buildList(_getOpponentGroups(sorted, l10n));
 
                   }
                   else {
@@ -306,7 +292,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                     behavior: HitTestBehavior.opaque,
                     onTap: () {
                       _updateHighlightedPlay(playHeader, false);
-                      _updateHighlightedPlay(playHeader, false);
                       _startSinglePlayerGame(
                           context, playHeader);
                     },
@@ -320,7 +305,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                               child: Container(
                               //  color: Colors.red,
                                 child: Html(
-                                    data: " " + playHeader.getTitle(l10n, showOpponentDetails: _sortOrder != SortOrder.BY_OPPONENT, asHtml: true),
+                                    data: " " + playHeader.getTitle(l10n, showOpponentDetails: false, asHtml: true),
                                     style: {
                                       "p": Style(
                                           fontSize: FontSize(16),
@@ -406,7 +391,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
     final sb = StringBuffer("${playHeader.dimension} x ${playHeader.dimension}");
 
-    final localRole = playHeader.getLocalRoleForMultiPlay();
+    final localRole = playHeader.getRoleForSinglePlay();
 
     if (localRole != null) {
       sb.write(" ${l10n.as} ${localRole.name}");
@@ -469,9 +454,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
         return list.sortedBy((e) => "${(e.state.group.index * 100 + e.state.index)}-${_getReversedTimestamp(e) ?? e.getReadablePlayId()}");
       case SortOrder.BY_LATEST:
         return list.sortedBy((e) => e.lastTimestamp?.toIso8601String() ?? e.getReadablePlayId()).reversed.toList();
-      case SortOrder.BY_OPPONENT:
-        return list.sortedBy((e) => "${e.opponentName?.toUpperCase() ?? (e.opponentId != null ? toReadableUserId(e.opponentId!) : "        ")}-${(100 + e.state.index)}-${_getReversedTimestamp(e) ?? e.getReadablePlayId()}");
-
+      
     }
   }
 
@@ -486,42 +469,9 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
     setState(() {
       _sortOrder = sortOrder;
     });
-    PreferenceService().setInt(PreferenceService.PREF_MATCH_SORT_ORDER, sortOrder.index);
+    PreferenceService().setInt(PreferenceService.PREF_SINGLE_PLAY_SORT_ORDER, sortOrder.index);
   }
 
-  List<GroupOrLine> _getOpponentGroups(List<PlayHeader> headers, AppLocalizations l10n) {
-    
-    final groupedByOpponentId = HashMap<String?, List<PlayHeader>>();
-
-    headers.forEach((header) {
-      final group = groupedByOpponentId[header.opponentId];
-      if (group == null) {
-        groupedByOpponentId[header.opponentId] = [header];
-      }
-      else {
-        group.add(header);
-      }
-    });
-
-    final sortedKeys = groupedByOpponentId.keys.sortedBy((k) => k?.toUpperCase()?? "     ");
-    return sortedKeys.map((key) {
-      final opponentId = key;
-      // Invitations which don't have a opponentId yet, land in the group where opponentId is null
-      final group = groupedByOpponentId[opponentId]??[];
-
-      final opponentName = group.firstOrNull?.opponentName;
-      final title = opponentId != null
-          ? opponentName ?? "User " + toReadableUserId(opponentId)
-          : "- ${l10n.unknown} -";
-      return _buildGroup(
-          title,
-          opponentName != null && opponentId != null ? "User-Id: " + toReadableUserId(opponentId) : null,
-          group,
-          opponentId ?? "magic_for_a_group_that_contains_play_headers_with_no_opponent_id");
-    }).flattenedToList;
-
-    
-  }
 
   void scrollToPlayId(String playId) {
     _scrollToPlayId = playId;
@@ -530,37 +480,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
   }
 
 
-
-}
-
-bool isSinglePlayerMatchesOnTop() {
-  final multiMatchContext = globalSinglePlayerMatchesKey.currentContext;
-  if (multiMatchContext != null && ModalRoute.of(multiMatchContext)?.isCurrent == true) {
-    return true;
-  }
-  return false;
-}
-
-openSinglePlayerMatches(BuildContext context, User user, String playId) {
-  if (globalSinglePlayerMatchesKey.currentState != null) { // SinglePlayerMatches is in route stack
-    // pop until SinglePlayerMatches is on top
-    if (!isSinglePlayerMatchesOnTop()) {
-      Navigator.pop(context);
-      if (!isSinglePlayerMatchesOnTop()) {
-        Navigator.pop(context);
-      }
-    }
-
-    globalSinglePlayerMatchesKey.currentState!.scrollToPlayId(playId);
-  }
-  else {
-    Navigator.push(context,
-        MaterialPageRoute(builder: (_) {
-          return SinglePlayerMatches(user,
-              key: globalSinglePlayerMatchesKey,
-              scrollToPlayId: playId);
-        }));
-  }
 }
 
 

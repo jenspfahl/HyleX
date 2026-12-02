@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hyle_x/model/common.dart';
+import 'package:hyle_x/ui/pages/single_player_matches.dart';
 
 import '../model/play.dart';
 import '../model/user.dart';
@@ -82,6 +83,7 @@ class StorageService {
     var saved = await _saveRawPlayHeader(key, header);
 
     globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
+    globalSinglePlayerMatchesKey.currentState?.playHeaderChanged();
 
     return saved;
   }
