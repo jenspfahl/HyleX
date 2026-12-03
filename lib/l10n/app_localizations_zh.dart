@@ -808,6 +808,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get matchListGroup_rejectedMatches => '已拒绝的对局邀请';
 
   @override
+  String get singlePlayList_title => '您的单人游戏';
+
+  @override
+  String get singlePlayList_nothingFound => '未找到存档！';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '无法加载存档！';
+
+  @override
+  String get singlePlayList_sortBy => '单人游戏排序方式';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => '游戏开始时间';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => '按游戏开始时间排序；最早开始的排在前面';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => '最近游玩';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => '最近游玩过的单人游戏排在最上方';
+
+  @override
   String get messaging_sendYourMove => '把你的请求或者走法发给对手。';
 
   @override

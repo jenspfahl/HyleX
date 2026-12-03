@@ -808,6 +808,30 @@ class AppLocalizationsDa extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Afviste invitationer';
 
   @override
+  String get singlePlayList_title => 'Dine singleplayer-spil';
+
+  @override
+  String get singlePlayList_nothingFound => 'Ingen gemte spil fundet!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Kunne ikke indlæse gemte spil!';
+
+  @override
+  String get singlePlayList_sortBy => 'Sortér singleplayer-spil efter';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Spilstart';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Tidspunktet, hvor spillet startede; ældste først';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Senest spillet';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Det senest spillede singleplayer-spil vises øverst';
+
+  @override
   String get messaging_sendYourMove => 'Send din anmodning eller dit træk til din modstander.';
 
   @override

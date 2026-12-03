@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:hyle_x/model/chip.dart';
 import 'package:hyle_x/model/stats.dart';
 import 'package:hyle_x/model/stock.dart';
+import 'package:hyle_x/utils/dates.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../engine/ai/ai.dart';
@@ -229,6 +230,7 @@ class PlayHeader {
   CommunicationContext commContext = CommunicationContext();
   String? opponentId;
   String? opponentName;
+  DateTime? createdAt;
   DateTime? lastTimestamp;
   String? successorPlayId;
 
@@ -236,12 +238,13 @@ class PlayHeader {
       this.playSize, this.singlePlayType) {
     playId = generateRandomString(playIdLength);
     actor = Actor.Single;
+    createdAt = DateTime.now();
     _touch();
   }
-  
+
   PlayHeader.multiPlayInvitor(
-      this.playSize, 
-      this.playMode, 
+      this.playSize,
+      this.playMode,
       this.playOpener) {
     playId = generateRandomString(playIdLength);
     actor = Actor.Invitor;
@@ -249,9 +252,10 @@ class PlayHeader {
     if (playMode == PlayMode.Classic) {
       rolesSwapped = false;
     }
+    createdAt = DateTime.now();
     _touch();
   }
-  
+
   PlayHeader.multiPlayInvitee(
       InviteMessage inviteMessage,
       CommunicationContext? comContext,
@@ -270,6 +274,7 @@ class PlayHeader {
     if (playMode == PlayMode.Classic) {
       rolesSwapped = false;
     }
+    createdAt = DateTime.now();
     _touch();
   }
 
@@ -341,13 +346,18 @@ class PlayHeader {
     opponentId = map['opponentId'];
     opponentName = map['opponentName'];
 
+    final _createdAt = map['createdAt'];
+    if (_createdAt != null) {
+      createdAt = DateTime.parse(_createdAt);
+    }
+
     final lastChange = map['lastChange'];
     if (lastChange != null) {
       lastTimestamp = DateTime.parse(lastChange);
     }
 
 
-    
+
   }
 
   PlayState get state {
@@ -360,8 +370,8 @@ class PlayHeader {
     _touch();
   }
 
-  String getTitle(AppLocalizations l10n, {
-    bool showOpponentDetails = true,
+  String getTitle(AppLocalizations l10n, String languageCode, {
+    bool showDetails = true,
     bool asHtml = false,
   }) {
     if (singlePlayType != null) {
@@ -373,12 +383,22 @@ class PlayHeader {
           ? l10n.gameTitle_automatic
           : "";
 
-      var playId = getReadablePlayId();
       if (asHtml) {
         text = "<b>$text</b>";
-        playId = "<p>$playId</p>";
       }
-      return text + playId;
+
+      if (showDetails && createdAt != null) {
+        var createdAtAsString = format(createdAt!, l10n, languageCode, showTodayOrYesterdayString: true);
+        if (asHtml) {
+          createdAtAsString = "<p>$createdAtAsString</p>";
+          return text + createdAtAsString;
+        }
+        else {
+          return text + " - " + createdAtAsString;
+
+        }
+      }
+      return text;
     }
     else {
       var playId = getReadablePlayId();
@@ -386,10 +406,10 @@ class PlayHeader {
         playId = "<b>$playId</b>";
       }
       var text = playId;
-      if (showOpponentDetails && opponentName != null) {
+      if (showDetails && opponentName != null) {
         text = l10n.gameTitle_playAgainstOpponent(opponentName!, playId);
       }
-      else if (showOpponentDetails && opponentId != null) {
+      else if (showDetails && opponentId != null) {
         text = l10n.gameTitle_playAgainstOpponent(
             toReadableUserId(opponentId!), playId);
       }
@@ -423,6 +443,7 @@ class PlayHeader {
 
     if (opponentId != null) "opponentId" : opponentId,
     if (opponentName != null) "opponentName" : opponentName,
+    if (createdAt != null) "createdAt" : createdAt!.toIso8601String(),
     if (lastTimestamp != null) "lastChange" : lastTimestamp!.toIso8601String(),
     if (singlePlayType != null) "singlePlayType" : singlePlayType!.name,
     "successorPlayId" : successorPlayId,

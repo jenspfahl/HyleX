@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches": "Програні матчі",
   "matchListGroup_rejectedMatches": "Відхилені запрошення на матч",
 
+  "singlePlayList_title" : "Ваші однокористувацькі ігри",
+  "singlePlayList_nothingFound": "Збережених ігор не знайдено!",
+  "singlePlayList_errorDuringLoading" : "Не вдалося завантажити збережені ігри!",
+  "singlePlayList_sortBy" : "Сортувати однокористувацькі ігри за",
+  "singlePlayList_sortByCreatedAtTitle" : "Початок гри",
+  "singlePlayList_sortByCreatedAtDesc" : "Час початку гри; спочатку найстаріші",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Нещодавно зіграні",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Останні зіграні однокористувацькі ігри відображаються зверху",
+
   "messaging_sendYourMove": "Надішліть свій запит або хід супернику.",
   "messaging_sendYourMoveAsMessage": "Як повідомлення",
   "messaging_sendYourMoveAsMessageInLanguage": "Використовувана мова: {language}",

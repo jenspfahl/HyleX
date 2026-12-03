@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches": "Przegrane mecze",
   "matchListGroup_rejectedMatches": "Odrzucone zaproszenia do meczu",
 
+  "singlePlayList_title" : "Twoje gry dla jednego gracza",
+  "singlePlayList_nothingFound": "Nie znaleziono zapisanych gier!",
+  "singlePlayList_errorDuringLoading" : "Nie udało się wczytać zapisanych gier!",
+  "singlePlayList_sortBy" : "Sortuj gry dla jednego gracza według",
+  "singlePlayList_sortByCreatedAtTitle" : "Rozpoczęcie gry",
+  "singlePlayList_sortByCreatedAtDesc" : "Czas rozpoczęcia gry; najpierw najstarsze",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Ostatnio grane",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Najnowsze gry dla jednego gracza wyświetlane są na górze",
+
   "messaging_sendYourMove": "Wyślij swoje zapytanie lub ruch do przeciwnika.",
   "messaging_sendYourMoveAsMessage": "Jako wiadomość",
   "messaging_sendYourMoveAsMessageInLanguage": "Używany język: {language}",

@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches" : "Проигранные матчи",
   "matchListGroup_rejectedMatches" : "Отклонённые приглашения",
 
+  "singlePlayList_title" : "Ваши одиночные игры",
+  "singlePlayList_nothingFound": "Сохраненные игры не найдены!",
+  "singlePlayList_errorDuringLoading" : "Не удалось загрузить сохраненные игры!",
+  "singlePlayList_sortBy" : "Сортировать одиночные игры по",
+  "singlePlayList_sortByCreatedAtTitle" : "Начало игры",
+  "singlePlayList_sortByCreatedAtDesc" : "Время начала игры; сначала самые старые",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Недавно запущенные",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Последние запущенные одиночные игры — в начале списка",
+
   "messaging_sendYourMove": "Отправь свой запрос или ход сопернику.",
   "messaging_sendYourMoveAsMessage": "Как сообщение",
   "messaging_sendYourMoveAsMessageInLanguage": "Язык сообщения: {language}",

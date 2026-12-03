@@ -808,6 +808,30 @@ class AppLocalizationsUk extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Відхилені запрошення на матч';
 
   @override
+  String get singlePlayList_title => 'Ваші однокористувацькі ігри';
+
+  @override
+  String get singlePlayList_nothingFound => 'Збережених ігор не знайдено!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Не вдалося завантажити збережені ігри!';
+
+  @override
+  String get singlePlayList_sortBy => 'Сортувати однокористувацькі ігри за';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Початок гри';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Час початку гри; спочатку найстаріші';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Нещодавно зіграні';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Останні зіграні однокористувацькі ігри відображаються зверху';
+
+  @override
   String get messaging_sendYourMove => 'Надішліть свій запит або хід супернику.';
 
   @override

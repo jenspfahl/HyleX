@@ -261,6 +261,15 @@
   "matchMenu_finishedAt": "انتهت في",
   "matchMenu_status": "حالة اللعبة",
 
+  "singlePlayList_title" : "ألعابك الفردية",
+  "singlePlayList_nothingFound": "لم يتم العثور على ألعاب محفوظة!",
+  "singlePlayList_errorDuringLoading" : "تعذر تحميل الألعاب المحفوظة!",
+  "singlePlayList_sortBy" : "ترتيب الألعاب الفردية حسب",
+  "singlePlayList_sortByCreatedAtTitle" : "بدء اللعبة",
+  "singlePlayList_sortByCreatedAtDesc" : "وقت بدء اللعبة؛ الأقدم أولاً",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "لُعبت مؤخراً",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى",
+
   "matchList_title" : "مبارياتك",
   "matchList_nothingFound": "مافيش أي ألعاب محفوظة هنا!",
   "matchList_errorDuringLoading" : "مش عارفين نحمل الألعاب المحفوظة!",

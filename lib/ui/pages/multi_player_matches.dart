@@ -369,7 +369,7 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                               child: Container(
                               //  color: Colors.red,
                                 child: Html(
-                                    data: " " + playHeader.getTitle(l10n, showOpponentDetails: _sortOrder != SortOrder.BY_OPPONENT, asHtml: true),
+                                    data: " " + playHeader.getTitle(l10n, languageCode, showDetails: _sortOrder != SortOrder.BY_OPPONENT, asHtml: true),
                                     style: {
                                       "p": Style(
                                           fontSize: FontSize(16),

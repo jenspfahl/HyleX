@@ -808,6 +808,30 @@ class AppLocalizationsHe extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'הזמנות למשחק שנדחו';
 
   @override
+  String get singlePlayList_title => 'המשחקים שלך לשחקן יחיד';
+
+  @override
+  String get singlePlayList_nothingFound => 'לא נמצאו משחקים שמורים!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'לא ניתן לטעון משחקים שמורים!';
+
+  @override
+  String get singlePlayList_sortBy => 'מיין משחקים לשחקן יחיד לפי';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'תחילת המשחק';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'המועד שבו המשחק התחיל; מהישן ביותר לחדש ביותר';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'שוחקו לאחרונה';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'המשחק לשחקן יחיד ששוחק לאחרונה מופיע בראש הרשימה';
+
+  @override
   String get messaging_sendYourMove => 'שלח את הבקשה או המהלך שלך ליריב.';
 
   @override

@@ -808,6 +808,30 @@ class AppLocalizationsPl extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Odrzucone zaproszenia do meczu';
 
   @override
+  String get singlePlayList_title => 'Twoje gry dla jednego gracza';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nie znaleziono zapisanych gier!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Nie udało się wczytać zapisanych gier!';
+
+  @override
+  String get singlePlayList_sortBy => 'Sortuj gry dla jednego gracza według';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Rozpoczęcie gry';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Czas rozpoczęcia gry; najpierw najstarsze';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Ostatnio grane';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Najnowsze gry dla jednego gracza wyświetlane są na górze';
+
+  @override
   String get messaging_sendYourMove => 'Wyślij swoje zapytanie lub ruch do przeciwnika.';
 
   @override

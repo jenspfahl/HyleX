@@ -808,6 +808,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Invitations refusées';
 
   @override
+  String get singlePlayList_title => 'Vos parties en solo';
+
+  @override
+  String get singlePlayList_nothingFound => 'Aucune partie sauvegardée trouvée !';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Impossible de charger les parties sauvegardées !';
+
+  @override
+  String get singlePlayList_sortBy => 'Trier les parties en solo par';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Début de la partie';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Date de début de la partie ; des plus anciennes aux plus récentes';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Jouées récemment';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partie en solo jouée le plus récemment s\'affiche en premier';
+
+  @override
   String get messaging_sendYourMove => 'Envoie ta demande ou ton coup à ton adversaire.';
 
   @override

@@ -284,6 +284,15 @@
   "matchListGroup_lostMatches" : "Matches perdus",
   "matchListGroup_rejectedMatches" : "Invitations refusées",
 
+  "singlePlayList_title" : "Vos parties en solo",
+  "singlePlayList_nothingFound": "Aucune partie sauvegardée trouvée !",
+  "singlePlayList_errorDuringLoading" : "Impossible de charger les parties sauvegardées !",
+  "singlePlayList_sortBy" : "Trier les parties en solo par",
+  "singlePlayList_sortByCreatedAtTitle" : "Début de la partie",
+  "singlePlayList_sortByCreatedAtDesc" : "Date de début de la partie ; des plus anciennes aux plus récentes",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Jouées récemment",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "La partie en solo jouée le plus récemment s'affiche en premier",
+
   "messaging_sendYourMove": "Envoie ta demande ou ton coup à ton adversaire.",
   "messaging_sendYourMoveAsMessage": "Comme message",
   "messaging_sendYourMoveAsMessageInLanguage": "Langue utilisée : {language}",

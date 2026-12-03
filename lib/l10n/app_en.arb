@@ -292,6 +292,15 @@
   "matchListGroup_lostMatches" : "Lost matches",
   "matchListGroup_rejectedMatches" : "Declined match invitations",
 
+  "singlePlayList_title" : "Your Single-Player Games",
+  "singlePlayList_nothingFound": "No saved games found!",
+  "singlePlayList_errorDuringLoading" : "Unable to load saved games!",
+  "singlePlayList_sortBy" : "Sort single-player games by",
+  "singlePlayList_sortByCreatedAtTitle" : "Game Start",
+  "singlePlayList_sortByCreatedAtDesc" : "The time the game began; oldest first",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Recently Played",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "The most recently played single-player game appears at the top",
+
   "messaging_sendYourMove": "Send your request or move to your opponent.",
   "messaging_sendYourMoveAsMessage": "As message",
   "messaging_sendYourMoveAsMessageInLanguage": "Used language: {language}",

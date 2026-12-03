@@ -284,6 +284,15 @@
   "matchListGroup_lostMatches" : "Tabte matcher",
   "matchListGroup_rejectedMatches" : "Afviste invitationer",
 
+  "singlePlayList_title" : "Dine singleplayer-spil",
+  "singlePlayList_nothingFound": "Ingen gemte spil fundet!",
+  "singlePlayList_errorDuringLoading" : "Kunne ikke indlæse gemte spil!",
+  "singlePlayList_sortBy" : "Sortér singleplayer-spil efter",
+  "singlePlayList_sortByCreatedAtTitle" : "Spilstart",
+  "singlePlayList_sortByCreatedAtDesc" : "Tidspunktet, hvor spillet startede; ældste først",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Senest spillet",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Det senest spillede singleplayer-spil vises øverst",
+
   "messaging_sendYourMove": "Send din anmodning eller dit træk til din modstander.",
   "messaging_sendYourMoveAsMessage": "Som besked",
   "messaging_sendYourMoveAsMessageInLanguage": "Brugt sprog: {language}",

@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches": "Prohrané zápasy",
   "matchListGroup_rejectedMatches": "Odmítnuté pozvánky k zápasu",
 
+  "singlePlayList_title" : "Vaše hry pro jednoho hráče",
+  "singlePlayList_nothingFound": "Nebyly nalezeny žádné uložené hry!",
+  "singlePlayList_errorDuringLoading" : "Uložené hry se nepodařilo načíst!",
+  "singlePlayList_sortBy" : "Seřadit hry pro jednoho hráče podle",
+  "singlePlayList_sortByCreatedAtTitle" : "Začátek hry",
+  "singlePlayList_sortByCreatedAtDesc" : "Čas zahájení hry; od nejstarších",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Nedávno hrané",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Nejnověji hraná hra pro jednoho hráče se zobrazí nahoře",
+
   "messaging_sendYourMove": "Pošlete svou žádost nebo tah svému soupeři.",
   "messaging_sendYourMoveAsMessage": "Jako zprávu",
   "messaging_sendYourMoveAsMessageInLanguage": "Použitý jazyk: {language}",

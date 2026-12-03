@@ -1617,6 +1617,54 @@ abstract class AppLocalizations {
   /// **'Declined match invitations'**
   String get matchListGroup_rejectedMatches;
 
+  /// No description provided for @singlePlayList_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Single-Player Games'**
+  String get singlePlayList_title;
+
+  /// No description provided for @singlePlayList_nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved games found!'**
+  String get singlePlayList_nothingFound;
+
+  /// No description provided for @singlePlayList_errorDuringLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load saved games!'**
+  String get singlePlayList_errorDuringLoading;
+
+  /// No description provided for @singlePlayList_sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort single-player games by'**
+  String get singlePlayList_sortBy;
+
+  /// No description provided for @singlePlayList_sortByCreatedAtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Start'**
+  String get singlePlayList_sortByCreatedAtTitle;
+
+  /// No description provided for @singlePlayList_sortByCreatedAtDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The time the game began; oldest first'**
+  String get singlePlayList_sortByCreatedAtDesc;
+
+  /// No description provided for @singlePlayList_sortByRecentlyPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Played'**
+  String get singlePlayList_sortByRecentlyPlayedTitle;
+
+  /// No description provided for @singlePlayList_sortByRecentlyPlayedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The most recently played single-player game appears at the top'**
+  String get singlePlayList_sortByRecentlyPlayedDesc;
+
   /// No description provided for @messaging_sendYourMove.
   ///
   /// In en, this message translates to:

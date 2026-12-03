@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches": "Kaybettiğiniz Maçlar",
   "matchListGroup_rejectedMatches": "Reddedilen Maç Davetleri",
 
+  "singlePlayList_title" : "Tek Oyunculu Oyunlarınız",
+  "singlePlayList_nothingFound": "Kayıtlı oyun bulunamadı!",
+  "singlePlayList_errorDuringLoading" : "Kayıtlı oyunlar yüklenemedi!",
+  "singlePlayList_sortBy" : "Tek oyunculu oyunları şuna göre sırala:",
+  "singlePlayList_sortByCreatedAtTitle" : "Oyun Başlangıcı",
+  "singlePlayList_sortByCreatedAtDesc" : "Oyunun başladığı zaman; en eskiden yeniye",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Son Oynananlar",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "En son oynanan tek oyunculu oyun en üstte görünür",
+
   "messaging_sendYourMove": "Talebinizi veya hamlenizi rakibinize gönderin.",
   "messaging_sendYourMoveAsMessage": "Mesaj olarak",
   "messaging_sendYourMoveAsMessageInLanguage": "Kullanılan dil: {language}",

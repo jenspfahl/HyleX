@@ -284,6 +284,15 @@
   "matchListGroup_lostMatches" : "Match persi",
   "matchListGroup_rejectedMatches" : "Inviti rifiutati",
 
+  "singlePlayList_title" : "Le tue partite in modalità singolo giocatore",
+  "singlePlayList_nothingFound": "Nessuna partita salvata trovata!",
+  "singlePlayList_errorDuringLoading" : "Impossibile caricare le partite salvate!",
+  "singlePlayList_sortBy" : "Ordina le partite in modalità singolo giocatore per",
+  "singlePlayList_sortByCreatedAtTitle" : "Inizio partita",
+  "singlePlayList_sortByCreatedAtDesc" : "Momento in cui è iniziata la partita; dalla più datata",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Giocate di recente",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "La partita in modalità singolo giocatore giocata più di recente appare in cima",
+
   "messaging_sendYourMove": "Invia la tua richiesta o la tua mossa al tuo avversario.",
   "messaging_sendYourMoveAsMessage": "Come messaggio",
   "messaging_sendYourMoveAsMessageInLanguage": "Lingua utilizzata: {language}",

@@ -121,7 +121,7 @@ class StorageService {
 
     final headers = await Future.wait(futures);
 
-    return headers.nonNulls.toList();
+    return headers.nonNulls.where((header) => !header.state.isFinal).toList();
 
   }
 

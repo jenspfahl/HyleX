@@ -808,6 +808,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Отклонённые приглашения';
 
   @override
+  String get singlePlayList_title => 'Ваши одиночные игры';
+
+  @override
+  String get singlePlayList_nothingFound => 'Сохраненные игры не найдены!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Не удалось загрузить сохраненные игры!';
+
+  @override
+  String get singlePlayList_sortBy => 'Сортировать одиночные игры по';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Начало игры';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Время начала игры; сначала самые старые';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Недавно запущенные';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Последние запущенные одиночные игры — в начале списка';
+
+  @override
   String get messaging_sendYourMove => 'Отправь свой запрос или ход сопернику.';
 
   @override

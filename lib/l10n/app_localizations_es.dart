@@ -808,6 +808,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Invitaciones rechazadas';
 
   @override
+  String get singlePlayList_title => 'Tus partidas para un solo jugador';
+
+  @override
+  String get singlePlayList_nothingFound => '¡No se han encontrado partidas guardadas!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '¡No se han podido cargar las partidas guardadas!';
+
+  @override
+  String get singlePlayList_sortBy => 'Ordenar partidas para un solo jugador por';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Inicio de la partida';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Momento en que comenzó la partida; de la más antigua a la más reciente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Jugadas recientemente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partida para un solo jugador jugada más recientemente aparece al principio';
+
+  @override
   String get messaging_sendYourMove => 'Envía tu propuesta o movimiento a tu rival.';
 
   @override

@@ -808,6 +808,30 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Reddedilen Maç Davetleri';
 
   @override
+  String get singlePlayList_title => 'Tek Oyunculu Oyunlarınız';
+
+  @override
+  String get singlePlayList_nothingFound => 'Kayıtlı oyun bulunamadı!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Kayıtlı oyunlar yüklenemedi!';
+
+  @override
+  String get singlePlayList_sortBy => 'Tek oyunculu oyunları şuna göre sırala:';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Oyun Başlangıcı';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Oyunun başladığı zaman; en eskiden yeniye';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Son Oynananlar';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'En son oynanan tek oyunculu oyun en üstte görünür';
+
+  @override
   String get messaging_sendYourMove => 'Talebinizi veya hamlenizi rakibinize gönderin.';
 
   @override

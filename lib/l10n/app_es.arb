@@ -284,6 +284,15 @@
   "matchListGroup_lostMatches" : "Enfrentamientos perdidos",
   "matchListGroup_rejectedMatches" : "Invitaciones rechazadas",
 
+  "singlePlayList_title" : "Tus partidas para un solo jugador",
+  "singlePlayList_nothingFound": "¡No se han encontrado partidas guardadas!",
+  "singlePlayList_errorDuringLoading" : "¡No se han podido cargar las partidas guardadas!",
+  "singlePlayList_sortBy" : "Ordenar partidas para un solo jugador por",
+  "singlePlayList_sortByCreatedAtTitle" : "Inicio de la partida",
+  "singlePlayList_sortByCreatedAtDesc" : "Momento en que comenzó la partida; de la más antigua a la más reciente",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Jugadas recientemente",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "La partida para un solo jugador jugada más recientemente aparece al principio",
+
   "messaging_sendYourMove": "Envía tu propuesta o movimiento a tu rival.",
   "messaging_sendYourMoveAsMessage": "Como mensaje",
   "messaging_sendYourMoveAsMessageInLanguage": "Idioma utilizado: {language}",

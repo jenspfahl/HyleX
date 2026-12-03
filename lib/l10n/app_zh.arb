@@ -280,6 +280,15 @@
   "matchListGroup_lostMatches" : "输掉的对局",
   "matchListGroup_rejectedMatches" : "已拒绝的对局邀请",
 
+  "singlePlayList_title" : "您的单人游戏",
+  "singlePlayList_nothingFound": "未找到存档！",
+  "singlePlayList_errorDuringLoading" : "无法加载存档！",
+  "singlePlayList_sortBy" : "单人游戏排序方式",
+  "singlePlayList_sortByCreatedAtTitle" : "游戏开始时间",
+  "singlePlayList_sortByCreatedAtDesc" : "按游戏开始时间排序；最早开始的排在前面",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "最近游玩",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "最近游玩过的单人游戏排在最上方",
+
   "messaging_sendYourMove": "把你的请求或者走法发给对手。",
   "messaging_sendYourMoveAsMessage": "以文本消息发送",
   "messaging_sendYourMoveAsMessageInLanguage": "当前使用的语言：{language}",

@@ -808,6 +808,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get matchListGroup_rejectedMatches => '辞退された/した招待';
 
   @override
+  String get singlePlayList_title => 'シングルプレイのゲーム';
+
+  @override
+  String get singlePlayList_nothingFound => '保存されたゲームは見つかりませんでした！';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '保存されたゲームを読み込めませんでした！';
+
+  @override
+  String get singlePlayList_sortBy => 'シングルプレイのゲームの並べ替え';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'ゲーム開始日時';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'ゲームを開始した日時（古い順）';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => '最近プレイしたゲーム';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => '最近プレイした順（新しいものが一番上に表示されます）';
+
+  @override
   String get messaging_sendYourMove => 'リクエストまたはあなたの着手を対戦相手に送信します。';
 
   @override

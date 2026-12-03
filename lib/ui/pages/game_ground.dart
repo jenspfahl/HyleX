@@ -207,7 +207,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                   leadingWidth: 25,
                   title: GestureDetector(
                     onTap: () {
-                      showAlertDialog(_getGameTitle(showPlayId: true), icon: null);
+                      showAlertDialog(_getGameTitle(true), icon: null);
                     },
                     onLongPress: () {
                       if (isDebug) {
@@ -218,7 +218,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                       }
                     },
                     child: Text(
-                      _getGameTitle(),
+                      _getGameTitle(false),
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
                   ),
                   actions: [
@@ -559,16 +559,12 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     );
   }
 
-  String _getGameTitle({bool showPlayId = false}) {
+  String _getGameTitle(bool showDetails) {
 
-    var text = gameEngine.play.isMultiplayerPlay
-                        ? gameEngine.play.header.getTitle(l10n)
-                        : gameEngine.play.isFullAutomaticPlay
-                          ? l10n.gameTitle_automatic
-                          : gameEngine.play.isBothSidesSinglePlay
-                            ? l10n.gameTitle_alternate
-                            : l10n.gameTitle_againstComputer;
-    return text + (gameEngine.play.isMultiplayerPlay && showPlayId ? " - ${gameEngine.play.header.getReadablePlayId()}" : "");
+    final currentLocale = Localizations.localeOf(context);
+    final languageCode = currentLocale.languageCode;
+
+    return gameEngine.play.header.getTitle(l10n, languageCode, showDetails: showDetails);
   }
 
   Widget _buildJournalEvent((int, Move) e) {

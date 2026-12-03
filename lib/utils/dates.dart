@@ -14,16 +14,14 @@ String formatToTime(DateTime dateTime, String languageCode) {
   return formatter.format(dateTime);
 }
 
-String format(DateTime dateTime, AppLocalizations l10n, String languageCode) {
-  if (isToday(dateTime)) {
-    return formatToTime(dateTime, languageCode);
+String format(DateTime dateTime, AppLocalizations l10n, String languageCode, {bool showTodayOrYesterdayString = false}) {
+  if (showTodayOrYesterdayString && isToday(dateTime)) {
+    return "${l10n.today} ${formatToTime(dateTime, languageCode)}";
   }
-  else if (isYesterday(dateTime)) {
+  else if (showTodayOrYesterdayString && isYesterday(dateTime)) {
     return "${l10n.yesterday} ${formatToTime(dateTime, languageCode)}";
   }
-  else {
-    return formatToDateTime(dateTime, languageCode);
-  }
+  return formatToDateTime(dateTime, languageCode);
 }
 
 bool isToday(DateTime? dateTime) {

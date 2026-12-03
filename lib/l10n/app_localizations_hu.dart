@@ -808,6 +808,30 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Elutasított meghívások';
 
   @override
+  String get singlePlayList_title => 'Egyjátékos játékaid';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nem található mentett játék!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Nem sikerült betölteni a mentett játékokat!';
+
+  @override
+  String get singlePlayList_sortBy => 'Egyjátékos játékok rendezése:';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Játék kezdete';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'A játék kezdésének időpontja; a legrégebbi elöl';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Nemrég játszott';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'A legutóbb játszott egyjátékos játék kerül a lista élére';
+
+  @override
   String get messaging_sendYourMove => 'Küldd el a kérésedet vagy a lépésedet az ellenfelednek.';
 
   @override

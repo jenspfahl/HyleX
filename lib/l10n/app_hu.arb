@@ -282,6 +282,15 @@
   "matchListGroup_lostMatches": "Elveszített mérkőzések",
   "matchListGroup_rejectedMatches": "Elutasított meghívások",
 
+  "singlePlayList_title" : "Egyjátékos játékaid",
+  "singlePlayList_nothingFound": "Nem található mentett játék!",
+  "singlePlayList_errorDuringLoading" : "Nem sikerült betölteni a mentett játékokat!",
+  "singlePlayList_sortBy" : "Egyjátékos játékok rendezése:",
+  "singlePlayList_sortByCreatedAtTitle" : "Játék kezdete",
+  "singlePlayList_sortByCreatedAtDesc" : "A játék kezdésének időpontja; a legrégebbi elöl",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Nemrég játszott",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "A legutóbb játszott egyjátékos játék kerül a lista élére",
+
   "messaging_sendYourMove": "Küldd el a kérésedet vagy a lépésedet az ellenfelednek.",
   "messaging_sendYourMoveAsMessage": "Üzenetként",
   "messaging_sendYourMoveAsMessageInLanguage": "Használt nyelv: {language}",

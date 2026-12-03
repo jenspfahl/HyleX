@@ -808,6 +808,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Abgelehnte Match-Einladungen';
 
   @override
+  String get singlePlayList_title => 'Deine Einzelspiele';
+
+  @override
+  String get singlePlayList_nothingFound => 'Keine gespeicherten Spielstände vorhanden!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Gespeicherte Spielstände können nicht geladen werden!';
+
+  @override
+  String get singlePlayList_sortBy => 'Einzelspiele sortieren nach';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Spielbeginn';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Der Zeitpunkt des Spielbeginns, das älteste steht oben';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Zuletzt gespielt';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Das zuletzt gespielte Einzelspiel steht oben';
+
+  @override
   String get messaging_sendYourMove => 'Sende deine Anfrage oder deinen Zug an deinen Gegner.';
 
   @override

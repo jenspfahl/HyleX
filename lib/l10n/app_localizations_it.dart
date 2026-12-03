@@ -808,6 +808,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Inviti rifiutati';
 
   @override
+  String get singlePlayList_title => 'Le tue partite in modalità singolo giocatore';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nessuna partita salvata trovata!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Impossibile caricare le partite salvate!';
+
+  @override
+  String get singlePlayList_sortBy => 'Ordina le partite in modalità singolo giocatore per';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Inizio partita';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Momento in cui è iniziata la partita; dalla più datata';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Giocate di recente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partita in modalità singolo giocatore giocata più di recente appare in cima';
+
+  @override
   String get messaging_sendYourMove => 'Invia la tua richiesta o la tua mossa al tuo avversario.';
 
   @override

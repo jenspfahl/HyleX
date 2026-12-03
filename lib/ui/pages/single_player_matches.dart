@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:collection';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
@@ -20,24 +19,9 @@ import 'game_ground.dart';
 
 GlobalKey<SinglePlayerMatchesState> globalSinglePlayerMatchesKey = GlobalKey();
 
-enum SortOrder {BY_PLAY_ID, BY_STATE, BY_LATEST}
+enum SortOrder {BY_CREATED_AT, BY_LATEST}
 
 
-class Group {
-  String identifier;
-  String title;
-  String? subTitle;
-  int size;
-
-  Group(this.identifier, this.title, this.subTitle, this.size);
-}
-
-class GroupOrLine {
-  Group? group;
-  PlayHeader? line;
-
-  GroupOrLine(this.group, this.line);
-}
 
 class SinglePlayerMatches extends StatefulWidget {
 
@@ -55,10 +39,8 @@ class SinglePlayerMatches extends StatefulWidget {
 
 class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
-  List<GroupOrLine> _visibleItems = [];
   late SortOrder _sortOrder;
 
-  Map<String, bool> _hideGroup = HashMap();
 
   final _listScrollController = ItemScrollController();
   String? _scrollToPlayId = null;
@@ -74,17 +56,13 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
     _scrollToPlayId = widget.scrollToPlayId;
     _highlightPlayId = _scrollToPlayId;
 
-    PlayStateGroup.values.forEach((group) => _hideGroup[group.name] = group.isFinal);
-
-    _sortOrder = SortOrder.BY_LATEST;
+    _sortOrder = SortOrder.BY_CREATED_AT;
     PreferenceService().getInt(PreferenceService.PREF_SINGLE_PLAY_SORT_ORDER)
         .then((value) {
           if (value != null) {
             setState(() => _sortOrder = SortOrder.values.firstWhere((p) => p.index == value));
           }
     });
-
-    _scrollToItemIfNeeded();
 
   }
 
@@ -95,24 +73,21 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
     return Scaffold(
         appBar: AppBar(
-          title: Text(l10n.matchList_title),
+          title: Text(l10n.singlePlayList_title),
           actions: [
             IconButton(
                 icon: const Icon(Icons.sort),
                 onPressed: () {
-                  showChoiceDialog(l10n.matchList_sortBy + ":",
+                  showChoiceDialog(l10n.singlePlayList_sortBy + ":",
                       width: 350,
-                      height: 500,
-                      firstString: l10n.matchList_sortByCurrentStatusTitle,
-                      firstDescriptionString: l10n.matchList_sortByCurrentStatusDesc,
-                      firstHandler: () => _triggerSort(SortOrder.BY_STATE),
-                      secondString: l10n.matchList_sortByRecentlyPlayedTitle,
-                      secondDescriptionString: l10n.matchList_sortByRecentlyPlayedDesc,
+                      height: 300,
+                      firstString: l10n.singlePlayList_sortByCreatedAtTitle,
+                      firstDescriptionString: l10n.singlePlayList_sortByCreatedAtDesc,
+                      firstHandler: () => _triggerSort(SortOrder.BY_CREATED_AT),
+                      secondString: l10n.singlePlayList_sortByRecentlyPlayedTitle,
+                      secondDescriptionString: l10n.singlePlayList_sortByRecentlyPlayedDesc,
                       secondHandler: () => _triggerSort(SortOrder.BY_LATEST),
-                      thirdString: l10n.matchList_sortByMatchIdTitle,
-                      thirdDescriptionString: l10n.matchList_sortByMatchIdDesc,
-                      thirdHandler: () => _triggerSort(SortOrder.BY_PLAY_ID),
-                    highlightButtonIndex: _sortOrder == SortOrder.BY_STATE ? 0 : _sortOrder == SortOrder.BY_LATEST ? 1: _sortOrder == SortOrder.BY_PLAY_ID ? 2 : 3
+                    highlightButtonIndex:  _sortOrder == SortOrder.BY_CREATED_AT ? 0: 1
                   );
                 }),
           ],
@@ -124,34 +99,14 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                   AsyncSnapshot<List<PlayHeader>> snapshot) {
                 if (snapshot.hasData && snapshot.data!.isNotEmpty) {
                   final sorted = _sort(snapshot.data!);
-          
-                  if (_sortOrder == SortOrder.BY_STATE) {
-                    final list = 
-                      _buildGroup(l10n.matchListGroup_actionNeeded, null,
-                          sorted.where((e) => e.state.group == PlayStateGroup.TakeAction).toList(), PlayStateGroup.TakeAction.name)
-                      ..addAll(_buildGroup(l10n.matchListGroup_waitForOpponent, null,
-                          sorted.where((e) => e.state.group == PlayStateGroup.AwaitOpponentAction).toList(), PlayStateGroup.AwaitOpponentAction.name))
-                      ..addAll(_buildGroup(l10n.matchListGroup_wonMatches, null,
-                          sorted.where((e) => e.state.group == PlayStateGroup.FinishedAndWon).toList(), PlayStateGroup.FinishedAndWon.name))
-                      ..addAll(_buildGroup(l10n.matchListGroup_lostMatches, null,
-                          sorted.where((e) => e.state.group == PlayStateGroup.FinishedAndLost).toList(), PlayStateGroup.FinishedAndLost.name))
-                      ..addAll(_buildGroup(l10n.matchListGroup_rejectedMatches, null,
-                          sorted.where((e) => e.state.group == PlayStateGroup.Other).toList(), PlayStateGroup.Other.name));
-                    
-                    
-                    return _buildList(list);
-
-                  }
-                  else {
-                    return _buildList(sorted.map((e) => GroupOrLine(null, e)).toList());
-                  }
+                  return _buildList(sorted);
                 }
                 else if (snapshot.hasError) {
                   print("loading error: ${snapshot.error}");
-                  return Center(child: Text("${l10n.matchList_errorDuringLoading}\n${snapshot.error}"));
+                  return Center(child: Text("${l10n.singlePlayList_errorDuringLoading}\n${snapshot.error}"));
                 }
                 else {
-                  return Center(child: Text(l10n.matchList_nothingFound));
+                  return Center(child: Text(l10n.singlePlayList_nothingFound));
                 }
               }),
         )
@@ -159,8 +114,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
   }
 
-  Widget _buildList(List<GroupOrLine> items) {
-    _visibleItems = items;
+  Widget _buildList(List<PlayHeader> items) {
     return Container(
       color: Theme
           .of(context)
@@ -173,96 +127,12 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
             itemCount: items.length,
             itemBuilder: (context, index) {
               final item = items[index];
-              if (item.group != null && item.line == null) {
-                return _buildPlayGroupSection(item.group!.title, item.group!.subTitle, item.group!.size, item.group!.identifier);
-              }
-              else if (item.line != null) {
-                return _buildPlayLine(item.line!);
-              }
-              return Container();
+              return _buildPlayLine(item);
             }),
       ),
     );
   }
 
-  void _scrollToItemIfNeeded() {
-    if (_scrollToPlayId != null) {
-
-      Future.delayed(Duration(milliseconds: 10), () {
-        if (mounted && _scrollToPlayId != null) {
-          setState(() {
-            // expand all groups
-            _hideGroup.keys.forEach((k) => _hideGroup[k] = false);
-
-          });
-
-          // give time to build new _visibleItems
-          Future.delayed(Duration(milliseconds: 50), () {
-            final index = _visibleItems.indexWhere((e) => e.line?.playId == _scrollToPlayId);
-            if (index != -1) {
-              _listScrollController.jumpTo(index: index);
-            }
-            _scrollToPlayId = null;
-
-          });
-
-        }
-      });
-    }
-  }
-
-  List<GroupOrLine> _buildGroup(String title, String? subTitle, List<PlayHeader> groupData, String groupIdentifier) {
-    final list = <GroupOrLine>[];
-
-    final group = Group(groupIdentifier, title, subTitle, groupData.length);
-    list.add(GroupOrLine(group, null));
-
-    if (_hideGroup[groupIdentifier] != true) {
-      groupData.forEach((e) => list.add(GroupOrLine(group, e)));
-    }
-    return list;
-  }
-
-  Widget _buildPlayGroupSection(String title, String? subTitle, int groupSize, String groupIdentifier) {
-    if (groupSize == 0) {
-      return Container();
-    }
-    if (_hideGroup[groupIdentifier] == true) {
-      title += " ($groupSize)";
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            GestureDetector(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(title, style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                    if (subTitle != null) Text(subTitle, style: TextStyle(fontSize: 14, color: Colors.grey[500])),
-                  ],
-                ),
-              onTap: () {
-                setState(() {
-                  _hideGroup[groupIdentifier] = !(_hideGroup[groupIdentifier]??false);
-                });
-              },
-            ),
-            IconButton(icon: _hideGroup[groupIdentifier] == false ? Icon(Icons.expand_less) : Icon(Icons.expand_more),
-              onPressed: () {
-                setState(() {
-                  _hideGroup[groupIdentifier] = !(_hideGroup[groupIdentifier]??false);
-                });
-              }),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _buildPlayLine(PlayHeader playHeader) {
     final l10n = AppLocalizations.of(context)!;
@@ -305,7 +175,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                               child: Container(
                               //  color: Colors.red,
                                 child: Html(
-                                    data: " " + playHeader.getTitle(l10n, showOpponentDetails: false, asHtml: true),
+                                    data: " " + playHeader.getTitle(l10n, languageCode, showDetails: true, asHtml: true),
                                     style: {
                                       "p": Style(
                                           fontSize: FontSize(16),
@@ -328,7 +198,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                         Text(_getHeaderBodyLine(playHeader), style: TextStyle(fontStyle: FontStyle.italic)),
     
                         if (playHeader.lastTimestamp != null) Text("${l10n.matchMenu_lastActivity} " + format(playHeader.lastTimestamp!, l10n, languageCode), style: TextStyle(color: Colors.grey[500])),
-                        Text("${playHeader.state.toMessage(l10n)}", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
                       ],
                     ),
                   ),
@@ -448,21 +317,12 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
 
   List<PlayHeader> _sort(List<PlayHeader> list) {
     switch (_sortOrder) {
-      case SortOrder.BY_PLAY_ID:
-        return list.sortedBy((e) => e.getReadablePlayId());
-      case SortOrder.BY_STATE:
-        return list.sortedBy((e) => "${(e.state.group.index * 100 + e.state.index)}-${_getReversedTimestamp(e) ?? e.getReadablePlayId()}");
+      case SortOrder.BY_CREATED_AT:
+        return list.sortedBy((e) => e.createdAt?.toIso8601String() ?? "-"+e.getReadablePlayId()).reversed.toList();
       case SortOrder.BY_LATEST:
         return list.sortedBy((e) => e.lastTimestamp?.toIso8601String() ?? e.getReadablePlayId()).reversed.toList();
       
     }
-  }
-
-  int? _getReversedTimestamp(PlayHeader e) {
-    if (e.lastTimestamp == null) {
-      return null;
-    }
-    return 0x7FFFFFFFFFFFFFFF - e.lastTimestamp!.millisecondsSinceEpoch;
   }
 
   _triggerSort(SortOrder sortOrder) {
@@ -472,12 +332,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
     PreferenceService().setInt(PreferenceService.PREF_SINGLE_PLAY_SORT_ORDER, sortOrder.index);
   }
 
-
-  void scrollToPlayId(String playId) {
-    _scrollToPlayId = playId;
-    _highlightPlayId = playId;
-    _scrollToItemIfNeeded();
-  }
 
 
 }

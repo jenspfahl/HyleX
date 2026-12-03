@@ -808,6 +808,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'دعوات مباريات مرفوضة';
 
   @override
+  String get singlePlayList_title => 'ألعابك الفردية';
+
+  @override
+  String get singlePlayList_nothingFound => 'لم يتم العثور على ألعاب محفوظة!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'تعذر تحميل الألعاب المحفوظة!';
+
+  @override
+  String get singlePlayList_sortBy => 'ترتيب الألعاب الفردية حسب';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'بدء اللعبة';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'وقت بدء اللعبة؛ الأقدم أولاً';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'لُعبت مؤخراً';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى';
+
+  @override
   String get messaging_sendYourMove => 'ابعت طلبك أو حركتك لخصمك.';
 
   @override

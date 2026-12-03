@@ -286,6 +286,15 @@
   "matchListGroup_lostMatches" : "Verlorene Matches",
   "matchListGroup_rejectedMatches" : "Abgelehnte Match-Einladungen",
 
+  "singlePlayList_title" : "Deine Einzelspiele",
+  "singlePlayList_nothingFound": "Keine gespeicherten Spielstände vorhanden!",
+  "singlePlayList_errorDuringLoading" : "Gespeicherte Spielstände können nicht geladen werden!",
+  "singlePlayList_sortBy" : "Einzelspiele sortieren nach",
+  "singlePlayList_sortByCreatedAtTitle" : "Spielbeginn",
+  "singlePlayList_sortByCreatedAtDesc" : "Der Zeitpunkt des Spielbeginns, das älteste steht oben",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Zuletzt gespielt",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Das zuletzt gespielte Einzelspiel steht oben",
+
   "messaging_sendYourMove": "Sende deine Anfrage oder deinen Zug an deinen Gegner.",
   "messaging_sendYourMoveAsMessage": "Als Nachricht",
   "messaging_sendYourMoveAsMessageInLanguage": "Verwendete Sprache: {language}",

@@ -281,6 +281,15 @@
   "matchListGroup_lostMatches": "敗北したマッチ",
   "matchListGroup_rejectedMatches": "辞退された/した招待",
 
+  "singlePlayList_title" : "シングルプレイのゲーム",
+  "singlePlayList_nothingFound": "保存されたゲームは見つかりませんでした！",
+  "singlePlayList_errorDuringLoading" : "保存されたゲームを読み込めませんでした！",
+  "singlePlayList_sortBy" : "シングルプレイのゲームの並べ替え",
+  "singlePlayList_sortByCreatedAtTitle" : "ゲーム開始日時",
+  "singlePlayList_sortByCreatedAtDesc" : "ゲームを開始した日時（古い順）",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "最近プレイしたゲーム",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "最近プレイした順（新しいものが一番上に表示されます）",
+
   "messaging_sendYourMove": "リクエストまたはあなたの着手を対戦相手に送信します。",
   "messaging_sendYourMoveAsMessage": "メッセージとして送信",
   "messaging_sendYourMoveAsMessageInLanguage": "使用言語: {language}",

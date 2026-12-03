@@ -808,6 +808,30 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Odmítnuté pozvánky k zápasu';
 
   @override
+  String get singlePlayList_title => 'Vaše hry pro jednoho hráče';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nebyly nalezeny žádné uložené hry!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Uložené hry se nepodařilo načíst!';
+
+  @override
+  String get singlePlayList_sortBy => 'Seřadit hry pro jednoho hráče podle';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Začátek hry';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Čas zahájení hry; od nejstarších';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Nedávno hrané';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Nejnověji hraná hra pro jednoho hráče se zobrazí nahoře';
+
+  @override
   String get messaging_sendYourMove => 'Pošlete svou žádost nebo tah svému soupeři.';
 
   @override
