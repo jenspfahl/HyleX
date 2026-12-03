@@ -393,12 +393,6 @@ abstract class AppLocalizations {
   /// **'Initialising new game ...'**
   String get dialog_initGame;
 
-  /// No description provided for @dialog_quitTheApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you want to close the app?'**
-  String get dialog_quitTheApp;
-
   /// No description provided for @dialog_aboutDesc1.
   ///
   /// In en, this message translates to:
@@ -417,11 +411,11 @@ abstract class AppLocalizations {
   /// **'Further help can be found here: {homepage}'**
   String dialog_aboutDesc3(Object homepage);
 
-  /// No description provided for @dialog_overwriteGame.
+  /// No description provided for @dialog_discordGroup.
   ///
   /// In en, this message translates to:
-  /// **'Starting a new game will delete an ongoing single game.'**
-  String get dialog_overwriteGame;
+  /// **'Want to find an opponent? Join our Discord group and find an opponent or share your invitation.'**
+  String get dialog_discordGroup;
 
   /// No description provided for @dialog_whichGroundSize.
   ///

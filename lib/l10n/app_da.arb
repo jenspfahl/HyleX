@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Henter spil ...",
   "dialog_initGame" : "Starter nyt spil ...",
-  "dialog_quitTheApp" : "Vil du lukke appen?",
   "dialog_aboutDesc1": "En Entropy-klon",
   "dialog_aboutDesc2": "Besøg {homepage} for at se koden, melde fejl eller give stjerner!",
   "dialog_aboutDesc3": "Du kan få mere hjælp her: {homepage}",
-  "dialog_overwriteGame": "Hvis du starter et nyt singleplayer-spil, bliver det nuværende spil slettet.",
+  "dialog_discordGroup" : "Vil du finde en modstander? Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.",
 
   "dialog_whichGroundSize": "Hvilken størrelse spilleplade vil du spille på?",
   "dialog_groundSize5": "Begynderniveau, tager et par minutter",

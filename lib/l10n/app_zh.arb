@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "游戏加载中...",
   "dialog_initGame" : "正在初始化新游戏...",
-  "dialog_quitTheApp" : "想退出应用吗？",
   "dialog_aboutDesc1": "一个 Entropy 游戏克隆版",
   "dialog_aboutDesc2": "欢迎访问 {homepage} 查看源码、反馈Bug或者点个小星星！",
   "dialog_aboutDesc3": "更多帮助可以在这里找到：{homepage}",
-  "dialog_overwriteGame": "开始新的单人游戏会把当前的单人游戏进度顶掉哦。",
+  "dialog_discordGroup" : "想找对手吗？加入我们的 Discord 群组，寻找对手或分享你的邀请链接。",
 
   "dialog_whichGroundSize": "你想在多大的棋盘上玩？",
   "dialog_groundSize5": "新手水平，几分钟就能玩完",

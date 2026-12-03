@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Načítání hry ...",
   "dialog_initGame": "Inicializace nové hry ...",
-  "dialog_quitTheApp": "Chcete ukončit aplikaci?",
   "dialog_aboutDesc1": "Klon hry Entropy",
   "dialog_aboutDesc2": "Navštivte {homepage}, kde si můžete prohlédnout kód, nahlásit chyby a udělit hvězdičky!",
   "dialog_aboutDesc3": "Další nápovědu naleznete zde: {homepage}",
-  "dialog_overwriteGame": "Pokud zahájíte novou hru jednoho hráče, aktuální hra jednoho hráče bude smazána.",
+  "dialog_discordGroup" : "Chcete najít soupeře? Připojte se k naší Discord skupině, najděte si soupeře nebo sdílejte svou pozvánku.",
 
   "dialog_whichGroundSize": "Na jaké velikosti herního pole chcete hrát?",
   "dialog_groundSize5": "Úroveň pro začátečníky, trvá několik minut",

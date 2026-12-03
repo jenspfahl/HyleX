@@ -146,9 +146,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialog_initGame => 'Initialising new game ...';
 
   @override
-  String get dialog_quitTheApp => 'Do you want to close the app?';
-
-  @override
   String get dialog_aboutDesc1 => 'An Entropy clone';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Starting a new game will delete an ongoing single game.';
+  String get dialog_discordGroup => 'Want to find an opponent? Join our Discord group and find an opponent or share your invitation.';
 
   @override
   String get dialog_whichGroundSize => 'What size playing field would you like to play on?';

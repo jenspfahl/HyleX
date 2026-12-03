@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Oyun yükleniyor ...",
   "dialog_initGame": "Yeni oyun başlatılıyor ...",
-  "dialog_quitTheApp": "Uygulamadan çıkmak istiyor musunuz?",
   "dialog_aboutDesc1": "Bir Entropy klonu",
   "dialog_aboutDesc2": "Kodu incelemek, hata bildirmek ve yıldız vermek için {homepage} adresini ziyaret edin!",
   "dialog_aboutDesc3": "Daha fazla yardıma buradan ulaşabilirsiniz: {homepage}",
-  "dialog_overwriteGame": "Yeni bir tek oyunculu oyuna başlandığında, mevcut tek oyunculu oyun silinecektir.",
+  "dialog_discordGroup" : "Rakip mi arıyorsun? Discord grubumuza katıl, kendine bir rakip bul ya da davetini paylaş.",
 
   "dialog_whichGroundSize": "Hangi oyun alanı boyutunda oynamak istersiniz?",
   "dialog_groundSize5": "Başlangıç seviyesi, birkaç dakika sürer",

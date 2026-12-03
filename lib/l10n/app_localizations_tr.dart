@@ -146,9 +146,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dialog_initGame => 'Yeni oyun başlatılıyor ...';
 
   @override
-  String get dialog_quitTheApp => 'Uygulamadan çıkmak istiyor musunuz?';
-
-  @override
   String get dialog_aboutDesc1 => 'Bir Entropy klonu';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Yeni bir tek oyunculu oyuna başlandığında, mevcut tek oyunculu oyun silinecektir.';
+  String get dialog_discordGroup => 'Rakip mi arıyorsun? Discord grubumuza katıl, kendine bir rakip bul ya da davetini paylaş.';
 
   @override
   String get dialog_whichGroundSize => 'Hangi oyun alanı boyutunda oynamak istersiniz?';

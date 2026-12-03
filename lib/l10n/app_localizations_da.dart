@@ -146,9 +146,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get dialog_initGame => 'Starter nyt spil ...';
 
   @override
-  String get dialog_quitTheApp => 'Vil du lukke appen?';
-
-  @override
   String get dialog_aboutDesc1 => 'En Entropy-klon';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Hvis du starter et nyt singleplayer-spil, bliver det nuværende spil slettet.';
+  String get dialog_discordGroup => 'Vil du finde en modstander? Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.';
 
   @override
   String get dialog_whichGroundSize => 'Hvilken størrelse spilleplade vil du spille på?';

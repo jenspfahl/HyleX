@@ -146,9 +146,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialog_initGame => 'Inicializace nové hry ...';
 
   @override
-  String get dialog_quitTheApp => 'Chcete ukončit aplikaci?';
-
-  @override
   String get dialog_aboutDesc1 => 'Klon hry Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Pokud zahájíte novou hru jednoho hráče, aktuální hra jednoho hráče bude smazána.';
+  String get dialog_discordGroup => 'Chcete najít soupeře? Připojte se k naší Discord skupině, najděte si soupeře nebo sdílejte svou pozvánku.';
 
   @override
   String get dialog_whichGroundSize => 'Na jaké velikosti herního pole chcete hrát?';

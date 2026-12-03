@@ -746,10 +746,10 @@ class StartPageState extends State<StartPage> {
                   }, icon: const Icon(Icons.settings_outlined)),
 
                   IconButton(onPressed: () {
-                    ask(l10n.dialog_quitTheApp, l10n, () {
-                      SystemNavigator.pop();
+                    confirm(l10n.dialog_discordGroup, MaterialLocalizations.of(context), () {
+                      launchUrlString(DISCORD_SERVER, mode: LaunchMode.platformDefault);
                     });
-                  }, icon: const Icon(Icons.exit_to_app_outlined)),
+                  }, icon: const Icon(Icons.public, size: 32)),
 
                   IconButton(onPressed: () async {
                     final packageInfo = await PackageInfo.fromPlatform();

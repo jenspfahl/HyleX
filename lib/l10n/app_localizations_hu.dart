@@ -146,9 +146,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dialog_initGame => 'Új játék inicializálása ...';
 
   @override
-  String get dialog_quitTheApp => 'Be szeretnéd zárni az alkalmazást?';
-
-  @override
   String get dialog_aboutDesc1 => 'Egy Entropy-klón';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Ha új egyjátékos játékot indítasz, a jelenlegi egyjátékos játékod törlődik.';
+  String get dialog_discordGroup => 'Ellenfelet keresel? Csatlakozz Discord-csoportunkhoz, találj ellenfelet, vagy oszd meg a meghívódat.';
 
   @override
   String get dialog_whichGroundSize => 'Milyen játéktér-méreten szeretnél játszani?';

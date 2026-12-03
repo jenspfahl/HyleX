@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Caricamento gioco ...",
   "dialog_initGame" : "Inizializzazione nuova partita ...",
-  "dialog_quitTheApp" : "Vuoi uscire dall'app?",
   "dialog_aboutDesc1": "Un clone di Entropy",
   "dialog_aboutDesc2": "Visita {homepage} per dare un'occhiata al codice, segnalare bug e lasciare stelline!",
   "dialog_aboutDesc3": "Puoi trovare ulteriore aiuto qui: {homepage}",
-  "dialog_overwriteGame": "Se inizi una nuova partita singola, quella attuale verrà cancellata.",
+  "dialog_discordGroup" : "Vuoi trovare un avversario? Unisciti al nostro gruppo Discord per cercare un avversario o condividere il tuo invito.",
 
   "dialog_whichGroundSize": "Su che dimensione del tabellone vuoi giocare?",
   "dialog_groundSize5": "Livello principiante, dura pochi minuti",

@@ -146,9 +146,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dialog_initGame => 'Iniciando nueva partida...';
 
   @override
-  String get dialog_quitTheApp => '¿Quieres salir de la aplicación?';
-
-  @override
   String get dialog_aboutDesc1 => 'Un clon de Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Si empiezas una nueva partida individual, se borrará la partida actual.';
+  String get dialog_discordGroup => '¿Quieres encontrar un oponente? Únete a nuestro grupo de Discord para buscar a alguien contra quien jugar o comparte tu invitación.';
 
   @override
   String get dialog_whichGroundSize => '¿Con qué tamaño de tablero quieres jugar?';

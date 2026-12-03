@@ -146,9 +146,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dialog_initGame => '新しいゲームを初期化中...';
 
   @override
-  String get dialog_quitTheApp => 'アプリを終了しますか？';
-
-  @override
   String get dialog_aboutDesc1 => 'Entropy（エントロピー）のクローンゲーム';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => '新しいシングルプレイゲームを開始すると、現在のシングルプレイゲームのデータは削除されます。';
+  String get dialog_discordGroup => '対戦相手をお探しですか？Discordグループに参加して対戦相手を見つけるか、招待リンクを共有しましょう。';
 
   @override
   String get dialog_whichGroundSize => 'どのサイズの盤面でプレイしますか？';

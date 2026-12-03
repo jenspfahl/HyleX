@@ -146,9 +146,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dialog_initGame => 'מאתחל משחק חדש ...';
 
   @override
-  String get dialog_quitTheApp => 'האם ברצונך לסגור את האפליקציה?';
-
-  @override
   String get dialog_aboutDesc1 => 'שיבוט של המשחק Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'התחלת משחק יחיד חדש תמחק את המשחק הנוכחי.';
+  String get dialog_discordGroup => 'רוצים למצוא יריב? הצטרפו לקבוצת הדיסקורד שלנו כדי למצוא יריב או שתפו את ההזמנה שלכם.';
 
   @override
   String get dialog_whichGroundSize => 'באיזה גודל לוח תרצה לשחק?';

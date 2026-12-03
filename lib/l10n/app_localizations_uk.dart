@@ -146,9 +146,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dialog_initGame => 'Ініціалізація нової гри ...';
 
   @override
-  String get dialog_quitTheApp => 'Ви хочете закрити додаток?';
-
-  @override
   String get dialog_aboutDesc1 => 'Клон гри Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Початок нової одиночної гри видалить поточну одиночну гру.';
+  String get dialog_discordGroup => 'Хочете знайти суперника? Приєднуйтесь до нашої групи в Discord, щоб знайти опонента або поділитися своїм запрошенням.';
 
   @override
   String get dialog_whichGroundSize => 'На полі якого розміру ви хочете грати?';

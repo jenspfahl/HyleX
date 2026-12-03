@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "ゲームを読み込み中...",
   "dialog_initGame": "新しいゲームを初期化中...",
-  "dialog_quitTheApp": "アプリを終了しますか？",
   "dialog_aboutDesc1": "Entropy（エントロピー）のクローンゲーム",
   "dialog_aboutDesc2": "コードの確認、バグ報告、スターを付けるには {homepage} をご覧ください！",
   "dialog_aboutDesc3": "詳しいヘルプはこちら： {homepage}",
-  "dialog_overwriteGame": "新しいシングルプレイゲームを開始すると、現在のシングルプレイゲームのデータは削除されます。",
+  "dialog_discordGroup" : "対戦相手をお探しですか？Discordグループに参加して対戦相手を見つけるか、招待リンクを共有しましょう。",
 
   "dialog_whichGroundSize": "どのサイズの盤面でプレイしますか？",
   "dialog_groundSize5": "初心者向け（所要時間：数分）",

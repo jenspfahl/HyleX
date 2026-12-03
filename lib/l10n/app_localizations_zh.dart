@@ -146,9 +146,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dialog_initGame => '正在初始化新游戏...';
 
   @override
-  String get dialog_quitTheApp => '想退出应用吗？';
-
-  @override
   String get dialog_aboutDesc1 => '一个 Entropy 游戏克隆版';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => '开始新的单人游戏会把当前的单人游戏进度顶掉哦。';
+  String get dialog_discordGroup => '想找对手吗？加入我们的 Discord 群组，寻找对手或分享你的邀请链接。';
 
   @override
   String get dialog_whichGroundSize => '你想在多大的棋盘上玩？';

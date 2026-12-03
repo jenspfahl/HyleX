@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Ładowanie gry ...",
   "dialog_initGame": "Inicjowanie nowej gry ...",
-  "dialog_quitTheApp": "Czy chcesz zamknąć aplikację?",
   "dialog_aboutDesc1": "Klon gry Entropy",
   "dialog_aboutDesc2": "Odwiedź {homepage}, aby zobaczyć kod, zgłosić błędy i przyznać gwiazdki!",
   "dialog_aboutDesc3": "Więcej pomocy znajdziesz tutaj: {homepage}",
-  "dialog_overwriteGame": "Rozpoczęcie nowej gry jednoosobowej spowoduje usunięcie aktualnej gry jednoosobowej.",
+  "dialog_discordGroup" : "Chcesz znaleźć przeciwnika? Dołącz do naszej grupy na Discordzie, aby znaleźć rywala lub udostępnić swoje zaproszenie.",
 
   "dialog_whichGroundSize": "Na jakiej wielkości planszy chcesz grać?",
   "dialog_groundSize5": "Poziom początkujący, trwa kilka minut",

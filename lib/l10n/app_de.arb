@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Lade Spiel ...",
   "dialog_initGame" : "Initialisiere neues Spiel ...",
-  "dialog_quitTheApp" : "Willst du die App beenden?",
   "dialog_aboutDesc1": "Ein Entropy-Klon",
   "dialog_aboutDesc2": "Besuche {homepage}, um den Code anzusehen, Fehler zu melden und Sterne zu vergeben!",
   "dialog_aboutDesc3": "Weitergehende Hilfe bekommst du hier: {homepage}",
-  "dialog_overwriteGame": "Wenn in neues Einzelspiel begonnen wird, wird das aktuelle Einzelspiel gelöscht.",
+  "dialog_discordGroup" : "Möchtest du einen Gegner finden? Tritt unserer Discord-Gruppe bei, um einen Gegner zu suchen oder deine Einladung zu teilen.",
 
   "dialog_whichGroundSize": "Auf welcher Spielfeldgröße möchtest du spielen?",
   "dialog_groundSize5": "Anfängerlevel, dauert ein paar Minuten",

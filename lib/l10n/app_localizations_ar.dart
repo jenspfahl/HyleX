@@ -146,9 +146,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dialog_initGame => 'جاري بدء لعبة جديدة ...';
 
   @override
-  String get dialog_quitTheApp => 'عايز تقفل التطبيق؟';
-
-  @override
   String get dialog_aboutDesc1 => 'نسخة مستوحاة من لعبة Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'إذا بدأت لعبة فردية جديدة، اللعبة الحالية هتتمسح.';
+  String get dialog_discordGroup => 'هل ترغب في العثور على خصم؟ انضم إلى مجموعتنا على Discord لتجد خصماً أو شارك دعوتك.';
 
   @override
   String get dialog_whichGroundSize => 'عايز تلعب على ساحة بحجم كام؟';

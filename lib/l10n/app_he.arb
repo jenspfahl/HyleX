@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "טוען משחק ...",
   "dialog_initGame": "מאתחל משחק חדש ...",
-  "dialog_quitTheApp": "האם ברצונך לסגור את האפליקציה?",
   "dialog_aboutDesc1": "שיבוט של המשחק Entropy",
   "dialog_aboutDesc2": "בקר ב-{homepage} כדי לראות את הקוד, לדווח על באגים ולהעניק כוכבים!",
   "dialog_aboutDesc3": "לעזרה נוספת לחץ כאן: {homepage}",
-  "dialog_overwriteGame": "התחלת משחק יחיד חדש תמחק את המשחק הנוכחי.",
+  "dialog_discordGroup" : "רוצים למצוא יריב? הצטרפו לקבוצת הדיסקורד שלנו כדי למצוא יריב או שתפו את ההזמנה שלכם.",
 
   "dialog_whichGroundSize": "באיזה גודל לוח תרצה לשחק?",
   "dialog_groundSize5": "רמת מתחילים, לוקח מספר דקות",
