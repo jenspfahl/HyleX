@@ -33,12 +33,12 @@ class BackupRestoreService {
   BackupRestoreService._internal();
 
   Future<void> backup(
-      Function(String) successHandler,
+      Function(String filenamne, Uint8List fileData) successHandler,
       Function(String) errorHandler
       ) async {
     try {
 
-      final Directory tempDir = await getTemporaryDirectory();
+     /* final Directory tempDir = await getTemporaryDirectory();
       final basePath = "${tempDir.path}/hylex";
 
       int? version;
@@ -55,11 +55,12 @@ class BackupRestoreService {
         }
       }
 
-      final dstFile = await File(_getFullPath(basePath, version));
+      final dstFile = await File(_getFullPath(basePath, version));*/
 
       final user = await StorageService().loadUser();
-      final currentSinglePlay = await StorageService().loadCurrentSinglePlay(); // we miss the othe single plays
-      final allPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
+      final currentSinglePlay = await StorageService().loadCurrentSinglePlay(); // TODO  we miss the other single plays
+      final allSinglePlayHeaders = await StorageService().loadAllSinglePlayHeaders();
+      final allMultiPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
 
       final bitBuffer = BitBuffer();
       final writer = bitBuffer.writer();
@@ -67,13 +68,21 @@ class BackupRestoreService {
       writer.writeBits(export_file_magic, getBitsNeeded(export_file_magic));
       writer.writeInt(export_file_version);
       writeNullableObject(writer, user);
-      writeNullableObject(writer, currentSinglePlay);
-      writer.writeInt(allPlayHeaders.length);
 
-      for (int i = 0; i < allPlayHeaders.length; i++) {
-        final header = allPlayHeaders[i];
+      writeNullableObject(writer, currentSinglePlay);
+      writer.writeInt(allMultiPlayHeaders.length);
+      for (int i = 0; i < allMultiPlayHeaders.length; i++) {
+        final header = allMultiPlayHeaders[i];
         writeNullableObject(writer, header);
         final play = await StorageService().loadMultiPlayFromHeader(header);
+        writeNullableObject(writer, play);
+      }
+
+      writer.writeInt(allSinglePlayHeaders.length);
+      for (int i = 0; i < allSinglePlayHeaders.length; i++) {
+        final header = allSinglePlayHeaders[i];
+        writeNullableObject(writer, header);
+        final play = await StorageService().loadSinglePlayFromHeader(header);
         writeNullableObject(writer, play);
       }
 
@@ -99,9 +108,13 @@ class BackupRestoreService {
 
       debugPrint("serializedPrefs: $serializedPrefs");
 
-      await dstFile.writeAsString(data + "/" + signatureBase64 + "/" + serializedPrefs);
-      
-      successHandler(dstFile.path);
+      final fileContent = data + "/" + signatureBase64 + "/" + serializedPrefs;
+      //await dstFile.writeAsString(fileContent);
+
+      List<int> bytes = utf8.encode(fileContent);
+      Uint8List uint8List = Uint8List.fromList(bytes);
+
+      successHandler("hylex.backup", uint8List);
 
     } on Exception catch (e) {
       errorHandler("Cannot export data! " + e.toString());
@@ -113,11 +126,11 @@ class BackupRestoreService {
   Future<void> restore(Function() successHandler, Function(String) errorHandler) async {
 
     try {
-      final result = await FilePicker.platform.pickFiles();
+      PlatformFile? result = await FilePicker.pickFile();
 
       if (result != null) {
         try {
-          final source = File(result.files.single.path!);
+          final source = File(result.xFile.path);
           debugPrint("file to take from: ${source.path}");
 
           final all = await source.readAsString();
@@ -156,23 +169,38 @@ class BackupRestoreService {
           }
 
 
-          final playHeaders = reader.readInt();
-
-          debugPrint("Restored headers: $playHeaders");
-
-          for (int i = 0; i < playHeaders; i++) {
+          final multiPlayHeaders = reader.readInt();
+          debugPrint("Restored multiplay headers: $multiPlayHeaders");
+          for (int i = 0; i < multiPlayHeaders; i++) {
             final header = readNullableObject(reader, (map) => PlayHeader.fromJson(map)) as PlayHeader?;
             final play = readNullableObject(reader, (map) => Play.fromJson(map)) as Play?;
             debugPrint("Restored $i: $header");
             debugPrint("Restored $i: $play");
 
             if (header != null) {
-              StorageService().savePlayHeader(header);
+              StorageService().saveMultiPlayHeader(header);
             }
 
             if (play != null) {
               StorageService().savePlay(play);
             }
+          }
+
+
+          final singlePlayHeaders = reader.readInt();
+          debugPrint("Restored singleplay headers: $singlePlayHeaders");
+          for (int i = 0; i < singlePlayHeaders; i++) {
+            final header = readNullableObject(reader, (map) => PlayHeader.fromJson(map)) as PlayHeader?;
+            final play = readNullableObject(reader, (map) => Play.fromJson(map)) as Play?;
+            debugPrint("Restored $i: $header");
+            debugPrint("Restored $i: $play");
+
+            if (header != null && play != null) {
+              play.header = header;
+
+              StorageService().savePlay(play);
+            }
+
           }
 
           if (serializedPrefs != null) {
