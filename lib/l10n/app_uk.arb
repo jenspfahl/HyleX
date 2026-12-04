@@ -51,7 +51,7 @@
   "dialog_aboutDesc1": "Клон гри Entropy",
   "dialog_aboutDesc2": "Відвідайте {homepage}, щоб переглянути код, повідомити про помилки або поставити зірочку!",
   "dialog_aboutDesc3": "Додаткова допомога доступна тут: {homepage}",
-  "dialog_discordGroup" : "Хочете знайти суперника? Приєднуйтесь до нашої групи в Discord, щоб знайти опонента або поділитися своїм запрошенням.",
+  "dialog_discordGroup" : "Знайдіть свого наступного суперника в будь-якому куточку світу! Приєднуйтесь до нашої групи в Discord, щоб знайти опонента або поділитися своїм запрошенням.",
 
   "dialog_whichGroundSize": "На полі якого розміру ви хочете грати?",
   "dialog_groundSize5": "Рівень для початківців, триває кілька хвилин",
@@ -288,6 +288,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "Час початку гри; спочатку найстаріші",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Нещодавно зіграні",
   "singlePlayList_sortByRecentlyPlayedDesc" : "Останні зіграні однокористувацькі ігри відображаються зверху",
+  "dialog_deleteSinglePlay": "Ви впевнені, що хочете видалити цю однокористувацьку гру? Після видалення ви більше не зможете в неї грати!",
 
   "messaging_sendYourMove": "Надішліть свій запит або хід супернику.",
   "messaging_sendYourMoveAsMessage": "Як повідомлення",

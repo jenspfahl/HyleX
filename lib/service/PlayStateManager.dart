@@ -40,7 +40,7 @@ class PlayStateManager {
       header.state = header.playOpener! == PlayOpener.Invitor
           ? PlayState.InvitationAccepted_WaitForOpponent
           : PlayState.InvitationAccepted_ReadyToMove;
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
       return null;
     } on Exception catch (e) {
       print(e);
@@ -58,7 +58,7 @@ class PlayStateManager {
         header.playOpener = message.playOpenerDecision;
         header.opponentId = message.inviteeUserId;
         header.opponentName = message.inviteeUserName;
-        await StorageService().savePlayHeader(header);
+        await StorageService().saveMultiPlayHeader(header);
         return null;
       } on Exception catch (e) {
         print(e);
@@ -77,7 +77,7 @@ class PlayStateManager {
         if (message != null) {
           header.opponentId = message.userId;
         }
-        await StorageService().savePlayHeader(header);
+        await StorageService().saveMultiPlayHeader(header);
         return null;
       } on Exception catch (e) {
         print(e);
@@ -95,7 +95,7 @@ class PlayStateManager {
         user.achievements.incLostGame(role, header.dimension, play.multiPlay);
         StorageService().saveUser(user);
       }
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
       return null;
     } on Exception catch (e) {
       print(e);
@@ -118,7 +118,7 @@ class PlayStateManager {
             play.stats.getPoints(role), play.multiPlay);
         await StorageService().saveUser(user);
       }
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
       return null;
     } on Exception catch (e) {
       print(e);

@@ -829,6 +829,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get singlePlayList_sortByRecentlyPlayedDesc => 'En son oynanan tek oyunculu oyun en üstte görünür';
 
   @override
+  String get dialog_deleteSinglePlay => 'Bu tek oyunculu oyunu kaldırmak istediğinizden emin misiniz? Kaldırdıktan sonra artık oynayamayacaksınız!';
+
+  @override
   String get messaging_sendYourMove => 'Talebinizi veya hamlenizi rakibinize gönderin.';
 
   @override

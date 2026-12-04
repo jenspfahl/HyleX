@@ -288,6 +288,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "Oyunun başladığı zaman; en eskiden yeniye",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Son Oynananlar",
   "singlePlayList_sortByRecentlyPlayedDesc" : "En son oynanan tek oyunculu oyun en üstte görünür",
+  "dialog_deleteSinglePlay": "Bu tek oyunculu oyunu kaldırmak istediğinizden emin misiniz? Kaldırdıktan sonra artık oynayamayacaksınız!",
 
   "messaging_sendYourMove": "Talebinizi veya hamlenizi rakibinize gönderin.",
   "messaging_sendYourMoveAsMessage": "Mesaj olarak",

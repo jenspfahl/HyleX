@@ -222,15 +222,12 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                             IconButton(onPressed: () {
                               _updateHighlightedPlay(playHeader, false);
                               ask(
+                                  width: 300,
                                   icon: Icons.delete,
-                                  title: playHeader.getReadablePlayId(),
-                                  playHeader.state.isFinal
-                                      ? l10n.dialog_deleteFinalMatch(playHeader.getReadablePlayId())
-                                      : l10n.dialog_deleteOngoingMatch(playHeader.getReadablePlayId()),
+                                  title: playHeader.getTitle(l10n, languageCode, showDetails: false, asHtml: false),
+                                  l10n.dialog_deleteSinglePlay,
                                   l10n, () {
-                                setState(() {
-                                  StorageService().deleteSinglePlay(playHeader);
-                                });
+                                StorageService().deleteSinglePlay(playHeader).then((_) => setState(() {}));
                               });
                             }, icon: Icon(Icons.delete)),
                           ]),
@@ -290,7 +287,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
     final l10n = AppLocalizations.of(context)!;
 
     await showProgressDialog(l10n.dialog_loadingGame);
-    final play = await StorageService().loadSinglePlayAsCurrent(header);
+    final play = await StorageService().loadSinglePlayFromHeader(header);
     if (play == null) {
       return;
     }

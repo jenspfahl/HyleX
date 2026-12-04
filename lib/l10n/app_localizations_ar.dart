@@ -159,7 +159,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'هل ترغب في العثور على خصم؟ انضم إلى مجموعتنا على Discord لتجد خصماً أو شارك دعوتك.';
+  String get dialog_discordGroup => 'اعثر على خصمك القادم من أي مكان في العالم! انضم إلى مجموعتنا على Discord للعثور على خصم أو لمشاركة دعوتك.';
 
   @override
   String get dialog_whichGroundSize => 'عايز تلعب على ساحة بحجم كام؟';
@@ -827,6 +827,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى';
+
+  @override
+  String get dialog_deleteSinglePlay => 'هل أنت متأكد من رغبتك في إزالة لعبة اللاعب الفردي هذه؟ بعد الإزالة، لن تتمكن من لعبها بعد الآن!';
 
   @override
   String get messaging_sendYourMove => 'ابعت طلبك أو حركتك لخصمك.';

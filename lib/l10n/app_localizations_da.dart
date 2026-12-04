@@ -159,7 +159,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Vil du finde en modstander? Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.';
+  String get dialog_discordGroup => 'Find din næste modstander verden over! Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.';
 
   @override
   String get dialog_whichGroundSize => 'Hvilken størrelse spilleplade vil du spille på?';
@@ -827,6 +827,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'Det senest spillede singleplayer-spil vises øverst';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Er du sikker på, at du vil fjerne dette singleplayer-spil? Efter fjernelse vil du ikke længere kunne spille det!';
 
   @override
   String get messaging_sendYourMove => 'Send din anmodning eller dit træk til din modstander.';

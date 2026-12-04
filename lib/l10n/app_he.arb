@@ -288,6 +288,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "המועד שבו המשחק התחיל; מהישן ביותר לחדש ביותר",
   "singlePlayList_sortByRecentlyPlayedTitle" : "שוחקו לאחרונה",
   "singlePlayList_sortByRecentlyPlayedDesc" : "המשחק לשחקן יחיד ששוחק לאחרונה מופיע בראש הרשימה",
+  "dialog_deleteSinglePlay": "האם אתה בטוח שברצונך להסיר את משחק היחיד הזה? לאחר ההסרה, לא תוכל עוד לשחק בו!",
 
   "messaging_sendYourMove": "שלח את הבקשה או המהלך שלך ליריב.",
   "messaging_sendYourMoveAsMessage": "כהודעה",

@@ -159,7 +159,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Chcesz znaleźć przeciwnika? Dołącz do naszej grupy na Discordzie, aby znaleźć rywala lub udostępnić swoje zaproszenie.';
+  String get dialog_discordGroup => 'Znajdź kolejnego przeciwnika na całym świecie! Dołącz do naszej grupy na Discordzie, aby znaleźć rywala lub udostępnić własne zaproszenie.';
 
   @override
   String get dialog_whichGroundSize => 'Na jakiej wielkości planszy chcesz grać?';
@@ -827,6 +827,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'Najnowsze gry dla jednego gracza wyświetlane są na górze';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Czy na pewno chcesz usunąć tę grę dla jednego gracza? Po usunięciu nie będziesz już mógł w nią grać!';
 
   @override
   String get messaging_sendYourMove => 'Wyślij swoje zapytanie lub ruch do przeciwnika.';

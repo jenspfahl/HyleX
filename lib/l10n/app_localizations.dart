@@ -414,7 +414,7 @@ abstract class AppLocalizations {
   /// No description provided for @dialog_discordGroup.
   ///
   /// In en, this message translates to:
-  /// **'Want to find an opponent? Join our Discord group and find an opponent or share your invitation.'**
+  /// **'Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.'**
   String get dialog_discordGroup;
 
   /// No description provided for @dialog_whichGroundSize.
@@ -1658,6 +1658,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The most recently played single-player game appears at the top'**
   String get singlePlayList_sortByRecentlyPlayedDesc;
+
+  /// No description provided for @dialog_deleteSinglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!'**
+  String get dialog_deleteSinglePlay;
 
   /// No description provided for @messaging_sendYourMove.
   ///

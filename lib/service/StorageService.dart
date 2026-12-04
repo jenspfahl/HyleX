@@ -1,9 +1,6 @@
 import 'dart:convert';
 
-import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:hyle_x/model/common.dart';
-import 'package:hyle_x/ui/pages/single_player_matches.dart';
 
 import '../model/play.dart';
 import '../model/user.dart';
@@ -76,19 +73,18 @@ class StorageService {
     return PreferenceService().setString(key, jsonToSave);
   }
 
-  Future<bool> savePlayHeader(PlayHeader header) async {
+  Future<bool> saveMultiPlayHeader(PlayHeader header) async {
     if (enableMocking) return Future.value(true);
 
     final key = _getPlayHeaderKeyForMultiPlay(header.playId, false);
     var saved = await _saveRawPlayHeader(key, header);
 
     globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
-    globalSinglePlayerMatchesKey.currentState?.playHeaderChanged();
 
     return saved;
   }
 
-  Future<Play?> loadSinglePlayAsCurrent(PlayHeader header) async {
+  Future<Play?> loadSinglePlayFromHeader(PlayHeader header) async {
     if (enableMocking) return Future.value(null);
 
     final play = await _loadPlay(_getPlayKeyForSinglePlay(header.playId));
@@ -237,18 +233,19 @@ class StorageService {
   }
 
   Future<void> deleteSinglePlay(PlayHeader header) async {
-    PreferenceService().remove(_getPlayKeyForSinglePlay(header.playId));
-    PreferenceService().remove(_getPlayHeaderKeyForSinglePlay(header.playId));
+    await PreferenceService().remove(_getPlayKeyForSinglePlay(header.playId));
+    await PreferenceService().remove(_getPlayHeaderKeyForSinglePlay(header.playId));
     final currentHeader = await _loadPlayHeader(PreferenceService.DATA_CURRENT_PLAY_HEADER);
+    debugPrint("xxx currentHeader=${currentHeader?.playId} == ${header.playId}");
     if (currentHeader != null && currentHeader.playId == header.playId) {
-      _deleteCurrentSinglePlay();
+      await _deleteCurrentSinglePlay();
     }
   }
 
 
-  void _deleteCurrentSinglePlay() {
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY);
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY_HEADER);
+  Future<void> _deleteCurrentSinglePlay() async {
+    await PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY);
+    await PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY_HEADER);
   }
 
 }

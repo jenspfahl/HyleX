@@ -287,6 +287,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "按游戏开始时间排序；最早开始的排在前面",
   "singlePlayList_sortByRecentlyPlayedTitle" : "最近游玩",
   "singlePlayList_sortByRecentlyPlayedDesc" : "最近游玩过的单人游戏排在最上方",
+  "dialog_deleteSinglePlay": "您确定要删除此单人游戏吗？删除后，您将无法再玩此游戏！",
 
   "messaging_sendYourMove": "把你的请求或者走法发给对手。",
   "messaging_sendYourMoveAsMessage": "以文本消息发送",

@@ -826,7 +826,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get singlePlayList_sortByRecentlyPlayedTitle => '最近プレイしたゲーム';
 
   @override
-  String get singlePlayList_sortByRecentlyPlayedDesc => '最近プレイした順（新しいものが一番上に表示されます）';
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'The most recently played single-player game appears at the top';
+
+  @override
+  String get dialog_deleteSinglePlay => '「このシングルプレイヤーゲームを削除してもよろしいですか？削除後はプレイできなくなります！';
 
   @override
   String get messaging_sendYourMove => 'リクエストまたはあなたの着手を対戦相手に送信します。';

@@ -51,7 +51,7 @@
   "dialog_aboutDesc1": "Ein Entropy-Klon",
   "dialog_aboutDesc2": "Besuche {homepage}, um den Code anzusehen, Fehler zu melden und Sterne zu vergeben!",
   "dialog_aboutDesc3": "Weitergehende Hilfe bekommst du hier: {homepage}",
-  "dialog_discordGroup" : "Möchtest du einen Gegner finden? Tritt unserer Discord-Gruppe bei, um einen Gegner zu suchen oder deine Einladung zu teilen.",
+  "dialog_discordGroup" : "Finde deinen nächsten Gegner – weltweit! Tritt unserer Discord-Gruppe bei, um einen Gegner zu finden oder deine Einladung zu teilen.",
 
   "dialog_whichGroundSize": "Auf welcher Spielfeldgröße möchtest du spielen?",
   "dialog_groundSize5": "Anfängerlevel, dauert ein paar Minuten",
@@ -293,6 +293,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "Der Zeitpunkt des Spielbeginns, das älteste steht oben",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Zuletzt gespielt",
   "singlePlayList_sortByRecentlyPlayedDesc" : "Das zuletzt gespielte Einzelspiel steht oben",
+  "dialog_deleteSinglePlay": "Möchtest du dieses Einzelspieler-Spiel wirklich entfernen? Nach der Entfernung kannst du es nicht mehr spielen!",
 
   "messaging_sendYourMove": "Sende deine Anfrage oder deinen Zug an deinen Gegner.",
   "messaging_sendYourMoveAsMessage": "Als Nachricht",

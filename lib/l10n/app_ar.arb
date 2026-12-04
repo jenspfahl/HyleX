@@ -51,7 +51,7 @@
   "dialog_aboutDesc1": "نسخة مستوحاة من لعبة Entropy",
   "dialog_aboutDesc2": "زور {homepage} عشان تشوف الكود، تبلغ عن مشكلة أو تدينا نجمة!",
   "dialog_aboutDesc3": "تقدر تلاقي مساعدة أكتر هنا: {homepage}",
-  "dialog_discordGroup" : "هل ترغب في العثور على خصم؟ انضم إلى مجموعتنا على Discord لتجد خصماً أو شارك دعوتك.",
+  "dialog_discordGroup" : "اعثر على خصمك القادم من أي مكان في العالم! انضم إلى مجموعتنا على Discord للعثور على خصم أو لمشاركة دعوتك.",
 
   "dialog_whichGroundSize": "عايز تلعب على ساحة بحجم كام؟",
   "dialog_groundSize5": "مستوى المبتدئين، بتاخد كام دقيقة بس",
@@ -268,6 +268,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "وقت بدء اللعبة؛ الأقدم أولاً",
   "singlePlayList_sortByRecentlyPlayedTitle" : "لُعبت مؤخراً",
   "singlePlayList_sortByRecentlyPlayedDesc" : "تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى",
+  "dialog_deleteSinglePlay": "هل أنت متأكد من رغبتك في إزالة لعبة اللاعب الفردي هذه؟ بعد الإزالة، لن تتمكن من لعبها بعد الآن!",
 
   "matchList_title" : "مبارياتك",
   "matchList_nothingFound": "مافيش أي ألعاب محفوظة هنا!",

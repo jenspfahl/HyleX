@@ -159,7 +159,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Хотите найти соперника? Присоединяйтесь к нашей группе в Discord — там можно найти оппонента или поделиться своим приглашением.';
+  String get dialog_discordGroup => 'Найдите себе соперника в любой точке мира! Присоединяйтесь к нашей группе в Discord — там можно найти оппонента или поделиться своим приглашением.';
 
   @override
   String get dialog_whichGroundSize => 'На каком размере поля ты хочешь играть?';
@@ -827,6 +827,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'Последние запущенные одиночные игры — в начале списка';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Вы уверены, что хотите удалить эту однопользовательскую игру? После удаления вы больше не сможете в нее играть!';
 
   @override
   String get messaging_sendYourMove => 'Отправь свой запрос или ход сопернику.';

@@ -174,7 +174,8 @@ class MessageService {
         saveState,
         share,
         showAllOptions,
-        showPlayCreatedMessage: showPlayCreatedMessage
+        showPlayCreatedMessage: showPlayCreatedMessage,
+        round: initialMove != null && playOpener == PlayOpener.Invitee ? 1 : null
     );
   }
 
@@ -234,6 +235,7 @@ class MessageService {
         saveState,
         share,
         showAllOptions,
+        round: round
     );
   }
 
@@ -263,6 +265,7 @@ class MessageService {
         saveState,
         share,
         showAllOptions,
+        round: round
     );
   }
 
@@ -275,15 +278,16 @@ class MessageService {
       bool saveState,
       bool showAllOptions,
       bool showPlayCreatedMessage,
+      int? round
       ) {
 
     final l10n = AppLocalizations.of(rootContext)!;
 
     if (!showAllOptions && header.props[HeaderProps.rememberMessageSending] == "as_message") {
-      _shareAsMessage(rootContext, serializedMessage, getText, header, user, showPlayCreatedMessage, l10n);
+      _shareAsMessage(rootContext, serializedMessage, getText, header, round, user, showPlayCreatedMessage, l10n);
     }
     else if (!showAllOptions && header.props[HeaderProps.rememberMessageSending] == "as_qr_code") {
-      _shareAsQrCode(rootContext, serializedMessage, header, user, showPlayCreatedMessage);
+      _shareAsQrCode(rootContext, serializedMessage, header, round, user, showPlayCreatedMessage);
     }
     else {
     
@@ -342,18 +346,18 @@ class MessageService {
                                   header.props[HeaderProps.rememberMessageSending] = remember ? "as_message" : "";
                                   header.props[HeaderProps.signMessages] = signMessages;
                                   if (saveState) {
-                                    await StorageService().savePlayHeader(header);
+                                    await StorageService().saveMultiPlayHeader(header);
                                   }
 
                                   Navigator.of(statefulBuilderContext).pop("as_message");
-                                  _shareAsMessage(rootContext, serializedMessage, getText, header, user, showPlayCreatedMessage, l10n);
+                                  _shareAsMessage(rootContext, serializedMessage, getText, header, round, user, showPlayCreatedMessage, l10n);
                                 },
                                 languagePopupMenuItems,
                                 (popupId) {
                                   setState(() => _messageLanguage = popupId);
                                   if (header.props[HeaderProps.messageLanguage] != _messageLanguage) {
                                     header.props[HeaderProps.messageLanguage] = _messageLanguage;
-                                    StorageService().savePlayHeader(header);
+                                    StorageService().saveMultiPlayHeader(header);
                                   }
                                 },
                               )
@@ -365,11 +369,11 @@ class MessageService {
                                 header.props[HeaderProps.rememberMessageSending] = remember ? "as_message" : "";
                                 header.props[HeaderProps.signMessages] = signMessages;
                                 if (saveState) {
-                                  await StorageService().savePlayHeader(header);
+                                  await StorageService().saveMultiPlayHeader(header);
                                 }
 
                                 Navigator.of(statefulBuilderContext).pop("as_message");
-                                _shareAsMessage(rootContext, serializedMessage, getText, header, user, showPlayCreatedMessage, l10n);
+                                _shareAsMessage(rootContext, serializedMessage, getText, header, round, user, showPlayCreatedMessage, l10n);
                               },
                             ),
 
@@ -383,10 +387,10 @@ class MessageService {
                                       header.props[HeaderProps.signMessages] = signMessages;
 
                                       if (saveState) {
-                                        await StorageService().savePlayHeader(header);
+                                        await StorageService().saveMultiPlayHeader(header);
                                       }
                                       Navigator.of(statefulBuilderContext).pop("as_qr_code");
-                                      _shareAsQrCode(rootContext, serializedMessage, header, user, showPlayCreatedMessage);
+                                      _shareAsQrCode(rootContext, serializedMessage, header, round, user, showPlayCreatedMessage);
 
                                 }),
                             CheckboxListTile(
@@ -467,11 +471,13 @@ class MessageService {
       BuildContext context,
       SerializedMessage message,
       PlayHeader playHeader,
+      int? round,
       User user,
       bool showPlayCreatedMessage,
       ) {
 
     final l10n = AppLocalizations.of(context)!;
+    final roundIndicator = round != null ? "-(r$round)" : "";
 
     _signMessageIfNeeded(message, playHeader, user).then((_) {
       SmartDialog.show(builder: (_) {
@@ -488,7 +494,7 @@ class MessageService {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("[${playHeader.getReadablePlayId()}]", style: TextStyle(color: Colors.white)),
+                Text("[${playHeader.getReadablePlayId()}]$roundIndicator", style: TextStyle(color: Colors.white)),
                 Text(playHeader.opponentName != null
                     ? l10n.messaging_scanQrCodeFromOpponentWithName(playHeader.opponentName??"?")
                     : l10n.messaging_scanQrCodeFromOpponent, style: TextStyle(color: Colors.white)),
@@ -516,7 +522,8 @@ class MessageService {
       BuildContext context,
       SerializedMessage serializedMessage,
       String Function(AppLocalizations) getText,
-      PlayHeader playHeader, 
+      PlayHeader playHeader,
+      int? round,
       User user,
       bool showPlayCreatedMessage,
       AppLocalizations l10n,
@@ -530,7 +537,8 @@ class MessageService {
       final locale = Locale(language);
       final l10nForMessage = await AppLocalizations.delegate.load(locale);
       final text = getText(l10nForMessage);
-      final shareMessage = '[${playHeader.getReadablePlayId()}] $text\n${serializedMessage.toUrl()}';
+      final roundIndicator = round != null ? "-(r$round)" : "";
+      final shareMessage = '[${playHeader.getReadablePlayId()}]$roundIndicator $text\n${serializedMessage.toUrl()}';
 
       SharePlus.instance.share(
           ShareParams(text: shareMessage, subject: '$APP_NAME interaction'))
@@ -554,6 +562,7 @@ class MessageService {
       bool share,
       bool showAllOptions, {
         bool showPlayCreatedMessage = false,
+        int? round,
       }) async {
     
     if (enableMocking) {
@@ -562,12 +571,13 @@ class MessageService {
     }
 
     if (saveState) {
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
     }
 
     debugPrint(" >>>>>>> ${serializedMessage.toUrl()}");
     if (share && contextProvider != null) {
-      _share(header, user, serializedMessage, getText, contextProvider(), saveState, showAllOptions, showPlayCreatedMessage);
+      _share(header, user, serializedMessage, getText, contextProvider(),
+          saveState, showAllOptions, showPlayCreatedMessage, round);
     }
     return serializedMessage;
   }

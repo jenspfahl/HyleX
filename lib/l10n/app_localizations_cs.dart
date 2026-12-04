@@ -159,7 +159,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Chcete najít soupeře? Připojte se k naší Discord skupině, najděte si soupeře nebo sdílejte svou pozvánku.';
+  String get dialog_discordGroup => 'Najděte si dalšího soupeře kdekoli na světě! Připojte se k naší skupině na Discordu, najděte si soupeře nebo sdílejte svou pozvánku.';
 
   @override
   String get dialog_whichGroundSize => 'Na jaké velikosti herního pole chcete hrát?';
@@ -827,6 +827,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'Nejnověji hraná hra pro jednoho hráče se zobrazí nahoře';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Opravdu chcete tuto hru pro jednoho hráče odstranit? Po odstranění ji již nebudete moci hrát!';
 
   @override
   String get messaging_sendYourMove => 'Pošlete svou žádost nebo tah svému soupeři.';

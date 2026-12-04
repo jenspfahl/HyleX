@@ -159,7 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Want to find an opponent? Join our Discord group and find an opponent or share your invitation.';
+  String get dialog_discordGroup => 'Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.';
 
   @override
   String get dialog_whichGroundSize => 'What size playing field would you like to play on?';
@@ -827,6 +827,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'The most recently played single-player game appears at the top';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!';
 
   @override
   String get messaging_sendYourMove => 'Send your request or move to your opponent.';

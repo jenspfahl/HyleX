@@ -400,7 +400,7 @@ class StartPageState extends State<StartPage> {
             receivedInviteMessage,
             comContext,
             PlayState.InvitationPending);
-        StorageService().savePlayHeader(header).then((saved) {
+        StorageService().saveMultiPlayHeader(header).then((saved) {
           if (saved) {
             MessageService().showPlayCreatedDialog(context, _user, header, l10n);
           }
@@ -468,7 +468,7 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
       StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
@@ -496,7 +496,7 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
       MessageService().showMessageWithJumpOption(Icons.warning, l10n.messaging_matchDeclined(header.getReadablePlayId()), l10n, header, context, _user);
 
@@ -509,7 +509,7 @@ class StartPageState extends State<StartPage> {
       MoveMessage message) async {
 
     header.commContext.registerReceivedMessage(serializedMessage);
-    await StorageService().savePlayHeader(header);
+    await StorageService().saveMultiPlayHeader(header);
 
     StorageService().loadMultiPlayFromHeader(header).then((play) {
       if (play != null) {
@@ -532,7 +532,7 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
       StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
@@ -613,7 +613,7 @@ class StartPageState extends State<StartPage> {
                       }
                       else  {
                         final play = playHeaders.length == 1
-                          ? await StorageService().loadSinglePlayAsCurrent(playHeaders.first)
+                          ? await StorageService().loadSinglePlayFromHeader(playHeaders.first)
                           : await StorageService().loadCurrentSinglePlay(); // to be downward compatible
                         if (play != null) {
                           await showProgressDialog(l10n.dialog_loadingGame);
@@ -1099,7 +1099,7 @@ class StartPageState extends State<StartPage> {
       PlayMode playMode, PlayOpener playOpener, PlayHeader? predecessor) {
 
     final header = PlayHeader.multiPlayInvitor(playSize, playMode, playOpener);
-    StorageService().savePlayHeader(header);
+    StorageService().saveMultiPlayHeader(header);
 
     MessageService().sendRemoteOpponentInvitation(header, _user, () => context,
         showAllOptions: true,
@@ -1107,7 +1107,7 @@ class StartPageState extends State<StartPage> {
         .then((_) {
           if (predecessor != null) {
             predecessor.successorPlayId = header.playId;
-            StorageService().savePlayHeader(predecessor);
+            StorageService().saveMultiPlayHeader(predecessor);
           }
     });
   }
@@ -1556,7 +1556,7 @@ class StartPageState extends State<StartPage> {
             
                                     if (header != null) {
                                       header.props[HeaderProps.rememberMessageReading] = remember ? "from_qr_code" : "";
-                                      StorageService().savePlayHeader(header);
+                                      StorageService().saveMultiPlayHeader(header);
                                     }
             
                                     Navigator.of(context).pop();
@@ -1569,7 +1569,7 @@ class StartPageState extends State<StartPage> {
                                   () {
                                     if (header != null) {
                                       header.props[HeaderProps.rememberMessageReading] = remember ? "from_message" : "";
-                                      StorageService().savePlayHeader(header);
+                                      StorageService().saveMultiPlayHeader(header);
                                     }
                                     Navigator.of(context).pop();
                                     _readFromMessage();

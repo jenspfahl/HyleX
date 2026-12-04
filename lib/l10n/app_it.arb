@@ -51,7 +51,7 @@
   "dialog_aboutDesc1": "Un clone di Entropy",
   "dialog_aboutDesc2": "Visita {homepage} per dare un'occhiata al codice, segnalare bug e lasciare stelline!",
   "dialog_aboutDesc3": "Puoi trovare ulteriore aiuto qui: {homepage}",
-  "dialog_discordGroup" : "Vuoi trovare un avversario? Unisciti al nostro gruppo Discord per cercare un avversario o condividere il tuo invito.",
+  "dialog_discordGroup" : "Trova il tuo prossimo avversario in tutto il mondo! Unisciti al nostro gruppo Discord per cercare un avversario o condividere il tuo invito.",
 
   "dialog_whichGroundSize": "Su che dimensione del tabellone vuoi giocare?",
   "dialog_groundSize5": "Livello principiante, dura pochi minuti",
@@ -291,6 +291,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "Momento in cui è iniziata la partita; dalla più datata",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Giocate di recente",
   "singlePlayList_sortByRecentlyPlayedDesc" : "La partita in modalità singolo giocatore giocata più di recente appare in cima",
+  "dialog_deleteSinglePlay": "Sei sicuro di voler rimuovere questo gioco per giocatore singolo? Dopo la rimozione, non potrai più giocarci!",
 
   "messaging_sendYourMove": "Invia la tua richiesta o la tua mossa al tuo avversario.",
   "messaging_sendYourMoveAsMessage": "Come messaggio",

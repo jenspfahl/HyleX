@@ -159,7 +159,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Vous cherchez un adversaire ? Rejoignez notre groupe Discord pour en trouver un ou partagez votre invitation.';
+  String get dialog_discordGroup => 'Trouvez votre prochain adversaire aux quatre coins du monde ! Rejoignez notre groupe Discord pour trouver un adversaire ou partager votre invitation.';
 
   @override
   String get dialog_whichGroundSize => 'Quelle taille de plateau veux-tu ?';
@@ -827,6 +827,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'La partie en solo jouée le plus récemment s\'affiche en premier';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Êtes-vous sûr de vouloir supprimer ce jeu solo ? Après suppression, vous ne pourrez plus y jouer !';
 
   @override
   String get messaging_sendYourMove => 'Envoie ta demande ou ton coup à ton adversaire.';

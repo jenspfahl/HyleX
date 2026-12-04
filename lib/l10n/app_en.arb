@@ -53,7 +53,7 @@
   "dialog_aboutDesc1" : "An Entropy clone",
   "dialog_aboutDesc2" : "Visit {homepage} to view the code, report bugs and give stars!",
   "dialog_aboutDesc3": "Further help can be found here: {homepage}",
-  "dialog_discordGroup" : "Want to find an opponent? Join our Discord group and find an opponent or share your invitation.",
+  "dialog_discordGroup" : "Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.",
 
 
   "dialog_whichGroundSize": "What size playing field would you like to play on?",
@@ -300,6 +300,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "The time the game began; oldest first",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Recently Played",
   "singlePlayList_sortByRecentlyPlayedDesc" : "The most recently played single-player game appears at the top",
+  "dialog_deleteSinglePlay": "Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!",
 
   "messaging_sendYourMove": "Send your request or move to your opponent.",
   "messaging_sendYourMoveAsMessage": "As message",

@@ -15,7 +15,7 @@ final HYLEX_HOMEPAGE = 'hylex.jepfa.de';
 final GITHUB_HOMEPAGE = 'github.com';
 final GITHUB_HOMEPAGE_PATH = '/jenspfahl/hylex';
 final PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=de.jepfa.hyle_x";
-final DISCORD_SERVER = "https://discord.gg/ZqfV26qgMb";
+final DISCORD_SERVER = "https://discord.gg/p2mDKmskPe";
 
 var isDebug = kDebugMode;
 

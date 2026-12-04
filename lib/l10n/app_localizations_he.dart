@@ -829,6 +829,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String get singlePlayList_sortByRecentlyPlayedDesc => 'המשחק לשחקן יחיד ששוחק לאחרונה מופיע בראש הרשימה';
 
   @override
+  String get dialog_deleteSinglePlay => 'האם אתה בטוח שברצונך להסיר את משחק היחיד הזה? לאחר ההסרה, לא תוכל עוד לשחק בו!';
+
+  @override
   String get messaging_sendYourMove => 'שלח את הבקשה או המהלך שלך ליריב.';
 
   @override

@@ -159,7 +159,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get dialog_discordGroup => 'Ellenfelet keresel? Csatlakozz Discord-csoportunkhoz, találj ellenfelet, vagy oszd meg a meghívódat.';
+  String get dialog_discordGroup => 'Találj ellenfelet a világ bármely pontjáról! Csatlakozz Discord-csoportunkhoz, keress ellenfelet, vagy oszd meg a meghívódat.';
 
   @override
   String get dialog_whichGroundSize => 'Milyen játéktér-méreten szeretnél játszani?';
@@ -827,6 +827,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get singlePlayList_sortByRecentlyPlayedDesc => 'A legutóbb játszott egyjátékos játék kerül a lista élére';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Biztosan eltávolítod ezt az egyjátékos játékot? Az eltávolítás után többé nem fogod tudni játszani!';
 
   @override
   String get messaging_sendYourMove => 'Küldd el a kérésedet vagy a lépésedet az ellenfelednek.';

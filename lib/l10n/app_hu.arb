@@ -51,7 +51,7 @@
   "dialog_aboutDesc1": "Egy Entropy-klón",
   "dialog_aboutDesc2": "Látogasd meg a(z) {homepage} oldalt a kód megtekintéséhez, hibák bejelentéséhez vagy csillagadásához!",
   "dialog_aboutDesc3": "További segítségért keresd fel ezt az oldalt: {homepage}",
-  "dialog_discordGroup" : "Ellenfelet keresel? Csatlakozz Discord-csoportunkhoz, találj ellenfelet, vagy oszd meg a meghívódat.",
+  "dialog_discordGroup" : "Találj ellenfelet a világ bármely pontjáról! Csatlakozz Discord-csoportunkhoz, keress ellenfelet, vagy oszd meg a meghívódat.",
 
   "dialog_whichGroundSize": "Milyen játéktér-méreten szeretnél játszani?",
   "dialog_groundSize5": "Kezdő szint, pár percig tart",
@@ -289,6 +289,7 @@
   "singlePlayList_sortByCreatedAtDesc" : "A játék kezdésének időpontja; a legrégebbi elöl",
   "singlePlayList_sortByRecentlyPlayedTitle" : "Nemrég játszott",
   "singlePlayList_sortByRecentlyPlayedDesc" : "A legutóbb játszott egyjátékos játék kerül a lista élére",
+  "dialog_deleteSinglePlay": "Biztosan eltávolítod ezt az egyjátékos játékot? Az eltávolítás után többé nem fogod tudni játszani!",
 
   "messaging_sendYourMove": "Küldd el a kérésedet vagy a lépésedet az ellenfelednek.",
   "messaging_sendYourMoveAsMessage": "Üzenetként",

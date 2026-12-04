@@ -287,7 +287,7 @@
   "singlePlayList_sortByCreatedAtTitle" : "ゲーム開始日時",
   "singlePlayList_sortByCreatedAtDesc" : "ゲームを開始した日時（古い順）",
   "singlePlayList_sortByRecentlyPlayedTitle" : "最近プレイしたゲーム",
-  "singlePlayList_sortByRecentlyPlayedDesc" : "最近プレイした順（新しいものが一番上に表示されます）",
+  "dialog_deleteSinglePlay" : "「このシングルプレイヤーゲームを削除してもよろしいですか？削除後はプレイできなくなります！",
 
   "messaging_sendYourMove": "リクエストまたはあなたの着手を対戦相手に送信します。",
   "messaging_sendYourMoveAsMessage": "メッセージとして送信",

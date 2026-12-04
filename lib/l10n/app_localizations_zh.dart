@@ -829,6 +829,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get singlePlayList_sortByRecentlyPlayedDesc => '最近游玩过的单人游戏排在最上方';
 
   @override
+  String get dialog_deleteSinglePlay => '您确定要删除此单人游戏吗？删除后，您将无法再玩此游戏！';
+
+  @override
   String get messaging_sendYourMove => '把你的请求或者走法发给对手。';
 
   @override
