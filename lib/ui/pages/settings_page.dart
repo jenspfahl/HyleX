@@ -217,12 +217,11 @@ class _SettingsPageState extends State<SettingsPage> {
 
 
                          await FilePicker.saveFile(
-                          //dialogTitle: 'Please select an output file:',
                           fileName: filename,
                           bytes: data,
                         ).then((result) {
                           if (result != null) {
-                            toastInfo(context, l10n.done + "!" + result.toString());
+                            toastInfo(context, l10n.done + "!");
                           }
                         });
                       },

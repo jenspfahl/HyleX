@@ -745,10 +745,20 @@ class StartPageState extends State<StartPage> {
                     });
                   }, icon: const Icon(Icons.settings_outlined)),
 
-                  IconButton(onPressed: () {
-                    confirm(l10n.dialog_discordGroup, MaterialLocalizations.of(context), () {
+                  IconButton(onPressed: () async {
+                    bool alreadyShown = (await PreferenceService().getBool(PreferenceService.DATA_DISCORD_LINK_OPENED)) ?? false;
+                    if (alreadyShown) {
                       launchUrlString(DISCORD_SERVER, mode: LaunchMode.platformDefault);
-                    });
+                    }
+                    else {
+                      confirm(l10n.dialog_discordGroup,
+                          MaterialLocalizations.of(context), () {
+                            launchUrlString(DISCORD_SERVER, mode: LaunchMode.platformDefault);
+                            PreferenceService().setBool(
+                                PreferenceService.DATA_DISCORD_LINK_OPENED,
+                                true);
+                          });
+                    }
                   }, icon: const Icon(Icons.public, size: 32)),
 
                   IconButton(onPressed: () async {

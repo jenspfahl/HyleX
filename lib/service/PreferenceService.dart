@@ -35,6 +35,7 @@ class PreferenceService {
   static final DATA_LOGO_COLOR_E = '$DATA_LOGO_COLOR_PREFIX/e';
 
   static final DATA_NOTIFICATION_PROPS = 'data/notificationProperties';
+  static final DATA_DISCORD_LINK_OPENED = 'data/discordLinkOpened';
 
   static final PREF_PREFIX = 'pref';
   static final PREF_ANIMATE_MOVES = '$PREF_PREFIX/animateMoves';
