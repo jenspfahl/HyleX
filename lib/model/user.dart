@@ -60,8 +60,6 @@ class User {
         return false;
       }
       await Future.delayed(const Duration(milliseconds: 100));
-      debugPrint("id l: ${id.length}");
-      debugPrint("seed l: ${userSeed.length}");
       return id.length != userPubicKey || userSeed.length != userPrivateKey;
     } );
   }

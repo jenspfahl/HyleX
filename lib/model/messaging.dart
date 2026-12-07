@@ -382,13 +382,33 @@ class FullStateMessage extends Message {
 
     writeBase64String(writer, user.id, userIdLength);
     writeBase64String(writer, header.opponentId??"", userIdLength);
+    final opponentName = header.opponentName??"";
+    writeBase64String(writer, opponentName, opponentName.length);
 
     writeEnum(writer, PlayState.values, header.state);
-    writeRound(writer, header.currentRound, header.dimension);
+    writeRound(writer, header.currentRound, header.maxRounds);
+    writeEnum(writer, Actor.values, header.actor);
+    writeNullableBool(writer, header.rolesSwapped);
 
     play.journal.forEach((move) {
       writeMove(writer, move, header.dimension);
     });
+
+    final firstMessageSignature = header
+        .commContext
+        .messageHistory
+        .first
+        .serializedMessage
+        .signature;
+    final lastMessageSignature = header
+        .commContext
+        .messageHistory
+        .last
+        .serializedMessage
+        .signature;
+    writeBase64String(writer, firstMessageSignature, firstMessageSignature.length);
+    writeBase64String(writer, lastMessageSignature, lastMessageSignature.length);
+
   }
 
   @override
@@ -565,6 +585,11 @@ class SerializedMessage {
 }
 
 
+/**
+ * Takes the signature from the previous message and the current payload and sgins it.
+ * If there was no previous message (so the firs message in the communication context), use the user seed.
+ * Takes the first 6 bytes for the SHA256 output.
+ */
 List<int> createSignature(
     List<int> blob,
     {
@@ -680,6 +705,44 @@ void writeInt(BitBufferWriter writer, int value, int maxValueExclusively) {
 int readInt(BitBufferReader reader, int maxValueExclusively) {
   return reader.readInt(signed: false, bits: getBitsNeeded(maxValueExclusively - 1));
 }
+
+
+/**
+ * write a boolean flag
+ *
+ * bits needed: 1
+ * <value(1)>
+ */
+void writeBool(BitBufferWriter writer, bool value) {
+  writer.writeBit(value);
+}
+
+bool readBool(BitBufferReader reader) {
+  return reader.readBit();
+}
+
+/**
+ * write a nullable boolean flag
+ *
+ * bits needed: 2
+ * <isNull(1)><value(1)>
+ */
+void writeNullableBool(BitBufferWriter writer, bool? nullableValue) {
+  final isNull = nullableValue == null;
+  writer.writeBit(isNull);
+  if (!isNull) {
+    writeBool(writer, nullableValue);
+  }
+}
+
+bool? readNullableBool(BitBufferReader reader) {
+  final isNull = reader.readBit();
+  if (isNull) {
+    return null;
+  }
+  else {
+    return readBool(reader);
+  }}
 
 
 /**
@@ -892,10 +955,10 @@ int readVersion(BitBufferReader reader) {
  */
 writeString(BitBufferWriter writer, String string, int maxLength) {
   if (maxLength > 63) {
-    throw Exception("max length too long");
+    throw Exception("max length too long: maxLength");
   }
-  if (maxLength <= 0) {
-    throw Exception("max length too short");
+  if (maxLength < 0) {
+    throw Exception("max length too short: $maxLength");
   }
   string = normalizeString(string, maxLength);
 

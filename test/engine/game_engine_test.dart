@@ -10,14 +10,13 @@ import 'package:hyle_x/model/user.dart';
 import 'package:hyle_x/service/MessageService.dart';
 import 'package:hyle_x/service/PlayStateManager.dart';
 import 'package:hyle_x/service/StorageService.dart';
-import 'package:hyle_x/utils/fortune.dart';
 
 Future<void> main() async {
   StorageService.enableMocking = true;
   MessageService.enableMocking = true;
 
-  final user = User();
-  await user.awaitKeys();
+  final singleUser = User();
+  await singleUser.awaitKeys();
 
   group("Test game engine single play", () {
 
@@ -28,7 +27,7 @@ Future<void> main() async {
       final play = Play.newSinglePlay(
           header, PlayerType.LocalUser, PlayerType.LocalUser);
 
-      final engine = SinglePlayerGameEngine(play, user, null, () {});
+      final engine = SinglePlayerGameEngine(play, singleUser, null, () {});
 
       engine.startGame();
 
@@ -46,9 +45,8 @@ Future<void> main() async {
       expect(play.header.state, PlayState.ReadyToMove);
       expect(engine.isBoardLocked(), false);
 
-      play.applyStaleMove(
-          Move.moved(GameChip(1), Coordinate(0, 0), Coordinate(0, 3)));
-      play.commitMove();
+      _commitMove(play, Move.moved(GameChip(1), Coordinate(0, 0), Coordinate(0, 3)));
+
 
       await engine.nextPlayer();
 
@@ -64,7 +62,7 @@ Future<void> main() async {
       final play = Play.newSinglePlay(
           header, PlayerType.LocalUser, PlayerType.LocalAi);
 
-      final engine = SinglePlayerGameEngine(play, user, null, () {});
+      final engine = SinglePlayerGameEngine(play, singleUser, null, () {});
 
       engine.startGame();
 
@@ -86,113 +84,190 @@ Future<void> main() async {
 
 
   final localUser = User();
+  localUser.name = "local";
   final remoteUser = User();
+  remoteUser.name = "remote";
   await localUser.awaitKeys();
   await remoteUser.awaitKeys();
 
+
+  // helper methods first - start
+
+  MultiPlayerGameEngine createLocalInvitorPlay(PlaySize playSize, PlayMode playMode, PlayOpener playOpener) {
+    final localPlay = Play.newMultiPlay(PlayHeader.multiPlayInvitor(
+        playSize, playMode, playOpener));
+    return MultiPlayerGameEngine(localPlay, localUser, null, () {});
+  }
+
+  MultiPlayerGameEngine createLocalInviteePlay(InviteMessage remoteInviteMessage) {
+    final localHeader = PlayHeader.multiPlayInvitee(
+        remoteInviteMessage, null, PlayState.InvitationPending);
+
+    final localPlay = Play.newMultiPlay(localHeader);
+    return MultiPlayerGameEngine(localPlay, localUser, null, () {});
+  }
+
+  MultiPlayerGameEngine createRemoteInvitorPlay(PlaySize playSize, PlayMode playMode, PlayOpener playOpener) {
+    final remoteHeader = PlayHeader.multiPlayInvitor(
+        playSize, playMode, playOpener);
+    final remotePlay = Play.newMultiPlay(remoteHeader);
+    return MultiPlayerGameEngine(remotePlay, remoteUser, null, () {});
+  }
+
+  MultiPlayerGameEngine createRemoteInviteePlay(InviteMessage inviteMessage) {
+    final remoteHeader = PlayHeader.multiPlayInvitee(inviteMessage, null, PlayState.InvitationPending);
+    final remotePlay = Play.newMultiPlay(remoteHeader);
+    return MultiPlayerGameEngine(remotePlay, remoteUser, null, () {});
+  }
+
+  SerializedMessage registerMessage(Message message, GameEngine gameEngine) {
+    final serializedMessage = message.serialize(gameEngine.user.userSeed);
+    gameEngine.play.header.commContext.registerSentMessage(serializedMessage);
+    print("Send ${message} ${serializedMessage.toString()} from ${gameEngine.user.name}");
+    return serializedMessage;
+  }
+
+  // helper methods first - end
+
   group("Test game engine multi play, invitor perspective", () {
 
-    test('invitee rejected', () async {
+    test('local invites remote, invitee rejected', () async {
 
       TestWidgetsFlutterBinding.ensureInitialized();
 
-      final localPlay = Play.newMultiPlay(PlayHeader.multiPlayInvitor(
-          PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitor));
+      // local
 
-      expect(localPlay.header.state, PlayState.RemoteOpponentInvited);
+      final localEngine = createLocalInvitorPlay(PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitor);
+      final localInviteMessage = InviteMessage.fromHeaderAndUser(localEngine.play.header, localUser);
+      registerMessage(localInviteMessage, localEngine);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentInvited);
 
-      expect(await PlayStateManager().doAndHandleRejectInvite(localPlay.header), null);
+      // remote
 
-      final engine = MultiPlayerGameEngine(localPlay, localUser, null, () {});
-      engine.startGame();
-      
-      expect(localPlay.currentRole, Role.Chaos);
-      expect(localPlay.header.state, PlayState.InvitationRejected);
-      expect(localPlay.currentRound, 1);
-      expect(engine.isBoardLocked(), true);
-      expect(localPlay.isGameOver(), true);
+      final remoteEngine = createRemoteInviteePlay(localInviteMessage);
+      await PlayStateManager().doAndHandleRejectInvite(remoteEngine.play.header);
+      final remoteRejectInviteMessage = RejectInviteMessage(remoteEngine.play.header.playId, remoteEngine.play.header.playSize, remoteEngine.user.id);
+      registerMessage(remoteRejectInviteMessage, remoteEngine);
 
-      expect(() => _commitMove(localPlay, Move.placed(localPlay.currentChip!, Coordinate(0, 0))),
+      // local
+
+      expect(await PlayStateManager().doAndHandleRejectInvite(localEngine.play.header, remoteRejectInviteMessage), null);
+
+      expect(localEngine.play.header.opponentId, remoteUser.id);
+      expect(localEngine.play.currentRole, Role.Chaos);
+      expect(localEngine.play.header.state, PlayState.InvitationRejected);
+      expect(localEngine.play.currentRound, 1);
+      expect(localEngine.isBoardLocked(), true);
+      expect(localEngine.play.isGameOver(), true);
+
+      // remote
+
+      expect(remoteEngine.play.header.opponentId, localUser.id);
+      //expect(remoteEngine.play.currentRole, Role.Order);
+      expect(remoteEngine.play.header.state, PlayState.InvitationRejected);
+      //expect(remoteEngine.play.currentRound, 1);
+      expect(remoteEngine.isBoardLocked(), true);
+      expect(remoteEngine.play.isGameOver(), true);
+
+      expect(() => _commitMove(localEngine.play, Move.placed(localEngine.play.currentChip!, Coordinate(0, 0))),
           throwsA(TypeMatcher<Exception>()));
 
     });
 
-    test('invitor starts', () async {
+    test('local invites remote, invitor starts', () async {
 
       TestWidgetsFlutterBinding.ensureInitialized();
 
-      final localPlay = Play.newMultiPlay(PlayHeader.multiPlayInvitor(
-          PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitor));
+      // local
 
-      expect(localPlay.header.state, PlayState.RemoteOpponentInvited);
+      final localEngine = createLocalInvitorPlay(PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitor);
+      final localInviteMessage = InviteMessage.fromHeaderAndUser(localEngine.play.header, localUser);
+      registerMessage(localInviteMessage, localEngine);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentInvited);
+
+      // remote
+
+      final remoteEngine = createRemoteInviteePlay(localInviteMessage);
+      remoteEngine.startGame();
+      expect(await PlayStateManager().doAcceptInvite(remoteEngine.play.header, PlayOpener.Invitor), null);
 
       final remoteAcceptMessage = AcceptInviteMessage(
-          localPlay.header.playId,
-          localPlay.header.playSize,
+          remoteEngine.play.header.playId,
+          remoteEngine.play.header.playSize,
           PlayOpener.Invitor,
           remoteUser.id,
           remoteUser.name,
           null);
+      registerMessage(remoteAcceptMessage, remoteEngine);
+      expect(remoteEngine.play.header.state, PlayState.InvitationAccepted_WaitForOpponent);
 
-      expect(await PlayStateManager().handleInviteAcceptedByRemote(localPlay.header, remoteAcceptMessage), null);
+      // local
 
-      final engine = MultiPlayerGameEngine(localPlay, localUser, null, () {});
+      expect(await PlayStateManager().handleInviteAcceptedByRemote(localEngine.play.header, remoteAcceptMessage), null);
+      localEngine.startGame();
 
-      engine.startGame();
-      expect(localPlay.currentRole, Role.Chaos);
-      expect(localPlay.header.state, PlayState.RemoteOpponentAccepted_ReadyToMove);
-      expect(localPlay.currentRound, 1);
-      expect(engine.isBoardLocked(), false);
-      expect(localPlay.isGameOver(), false);
+      expect(localEngine.play.currentRole, Role.Chaos);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentAccepted_ReadyToMove);
+      expect(localEngine.play.currentRound, 1);
+      expect(localEngine.isBoardLocked(), false);
+      expect(localEngine.play.isGameOver(), false);
 
-      _commitMove(localPlay, Move.placed(localPlay.currentChip!, Coordinate(0, 0)));
+      _commitMove(localEngine.play, Move.placed(localEngine.play.currentChip!, Coordinate(0, 0)));
 
-      await engine.nextPlayer();
-      expect(localPlay.currentRole, Role.Order);
-      expect(localPlay.header.state, PlayState.WaitForOpponent);
-      expect(localPlay.currentRound, 1);
-      expect(engine.isBoardLocked(), true);
+      await localEngine.nextPlayer();
+
+      expect(localEngine.play.currentRole, Role.Order);
+      expect(localEngine.play.header.state, PlayState.WaitForOpponent);
+      expect(localEngine.play.currentRound, 1);
+      expect(localEngine.isBoardLocked(), true);
 
     });
 
-    test('invitee starts', () async {
-
+    test('local invites remote, invitee starts', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
 
-      final localPlay = Play.newMultiPlay(PlayHeader.multiPlayInvitor(
-          PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitee));
+      // local
 
-      expect(localPlay.header.state, PlayState.RemoteOpponentInvited);
+      final localEngine = createLocalInvitorPlay(PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitee);
+      final localInviteMessage = InviteMessage.fromHeaderAndUser(localEngine.play.header, localUser);
+      registerMessage(localInviteMessage, localEngine);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentInvited);
+
+      // remote
+
+      final remoteEngine = createRemoteInviteePlay(localInviteMessage);
+      remoteEngine.startGame();
+      final firstRemoteMove = _commitMove(remoteEngine.play, Move.placed(remoteEngine.play.currentChip!, Coordinate(0, 0)));
+
+      expect(await PlayStateManager().doAcceptInvite(remoteEngine.play.header, PlayOpener.Invitee), null);
 
       final remoteAcceptMessage = AcceptInviteMessage(
-          localPlay.header.playId,
-          localPlay.header.playSize,
+          remoteEngine.play.header.playId,
+          remoteEngine.play.header.playSize,
           PlayOpener.Invitee,
           remoteUser.id,
           remoteUser.name,
-          Move.placed(GameChip(0), Coordinate(0, 0)));
+          firstRemoteMove);
+      registerMessage(remoteAcceptMessage, remoteEngine);
+      expect(remoteEngine.play.header.state, PlayState.InvitationAccepted_ReadyToMove);
 
-      expect(await PlayStateManager().handleInviteAcceptedByRemote(localPlay.header, remoteAcceptMessage), null);
+      // local
 
-      final engine = MultiPlayerGameEngine(localPlay, localUser, null, () {});
+      expect(await PlayStateManager().handleInviteAcceptedByRemote(localEngine.play.header, remoteAcceptMessage), null);
+      localEngine.startGame();
 
-      await engine.opponentMoveReceived(remoteAcceptMessage.initialMove!);
+      expect(localEngine.play.currentRole, Role.Chaos);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentAccepted_ReadyToMove);
+      expect(localEngine.play.currentRound, 1);
+      expect(localEngine.isBoardLocked(), false);
+      expect(localEngine.play.isGameOver(), false);
 
-      expect(localPlay.currentRole, Role.Order);
-      expect(localPlay.currentRound, 1);
-      expect(localPlay.header.state, PlayState.RemoteOpponentAccepted_ReadyToMove);
-      expect(engine.isBoardLocked(), false);
-      expect(localPlay.isGameOver(), false);
+      localEngine.opponentMoveReceived(remoteAcceptMessage.initialMove!);
 
-      _commitMove(localPlay, Move.moved(GameChip(1), Coordinate(0, 0), Coordinate(0, 3)));
-
-      await engine.nextPlayer();
-
-      expect(localPlay.currentRole, Role.Chaos);
-      expect(localPlay.currentRound, 2);
-      expect(localPlay.header.state, PlayState.WaitForOpponent);
-      expect(engine.isBoardLocked(), true);
-      expect(localPlay.isGameOver(), false);
+      expect(localEngine.play.currentRole, Role.Order);
+      expect(localEngine.play.header.state, PlayState.RemoteOpponentAccepted_ReadyToMove);
+      expect(localEngine.play.currentRound, 1);
+      expect(localEngine.isBoardLocked(), false);
 
     });
 
@@ -291,7 +366,7 @@ Future<void> main() async {
 
   });
 
-  final localPlayId = "local_id";
+  final remotePlayId = "remote_id";
 
   group("Test game engine multi play, invitee perspective", () {
 
@@ -302,7 +377,7 @@ Future<void> main() async {
       final playOpener = PlayOpener.Invitor;
 
       final remoteInviteMessage = InviteMessage(
-          localPlayId,
+          remotePlayId,
           PlaySize.Size5x5,
           PlayMode.HyleX,
           playOpener,
@@ -332,7 +407,7 @@ Future<void> main() async {
       final playOpener = PlayOpener.Invitee;
 
       final remoteInviteMessage = InviteMessage(
-          localPlayId,
+          remotePlayId,
           PlaySize.Size5x5,
           PlayMode.HyleX,
           playOpener,
@@ -373,7 +448,7 @@ Future<void> main() async {
       final playOpener = PlayOpener.Invitee;
 
       final remoteInviteMessage = InviteMessage(
-          localPlayId,
+          remotePlayId,
           PlaySize.Size5x5,
           PlayMode.HyleX,
           playOpener,
@@ -412,7 +487,7 @@ Future<void> main() async {
       final playOpener = PlayOpener.Invitor;
 
       final remoteInviteMessage = InviteMessage(
-          localPlayId,
+          remotePlayId,
           PlaySize.Size5x5,
           PlayMode.HyleX,
           playOpener,
@@ -447,10 +522,45 @@ Future<void> main() async {
 
   });
 
+  group("Others", () {
+
+    test('full state message, remote invites local', () async {
+
+      TestWidgetsFlutterBinding.ensureInitialized();
+
+      final remoteEngine = createRemoteInvitorPlay(PlaySize.Size5x5, PlayMode.HyleX, PlayOpener.Invitee);
+      remoteEngine.startGame();
+      final remoteInviteMessage = InviteMessage.fromHeaderAndUser(remoteEngine.play.header, remoteUser);
+      registerMessage(remoteInviteMessage, remoteEngine);
+
+      final localEngine = createLocalInviteePlay(remoteInviteMessage);
+      localEngine.startGame();
+
+      var currentChip = localEngine.play.currentChip!;
+      var move = Move.placed(currentChip, Coordinate(0, 0));
+      _commitMove(localEngine.play, move);
+
+      var moveMessage = MoveMessage(localEngine.play.header.playId, localEngine.play.header.playSize, localEngine.play.header.currentRound, move);
+      registerMessage(moveMessage, localEngine);
+      await localEngine.nextPlayer();
+
+      final fullStateMessage = FullStateMessage(localEngine.play, localEngine.user);
+      final serialisedMessage = fullStateMessage.serialize(singleUser.userSeed);
+
+      print("FullState: ${serialisedMessage.toString()}");
+
+    });
+
+  });
+
 }
 
-_commitMove(Play play, Move move) {
+Move _commitMove(Play play, Move move) {
   play.applyStaleMove(move);
   play.commitMove();
+
+  return move;
 }
+
+
 

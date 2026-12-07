@@ -104,7 +104,8 @@ class MessageService {
 
     }
   }
-  
+
+
   Future<SerializedMessage> sendRemoteOpponentInvitation(
       PlayHeader header,
       User user,
@@ -266,6 +267,31 @@ class MessageService {
         share,
         showAllOptions,
         round: round
+    );
+  }
+
+  Future<SerializedMessage> sendFullStateMessage(
+      Play play,
+      User user,
+      BuildContext Function()? contextProvider,
+      {
+        bool saveState = true,
+        bool share = true,
+        bool showAllOptions = false,
+      }) async {
+
+    final fullMessage = FullStateMessage(play, user);
+    final serializedMessage = fullMessage.serialize(user.userSeed);
+
+    return _saveAndShare(
+        serializedMessage,
+        play.header,
+        user,
+        (l10n) =>  "Full match state",
+        contextProvider,
+        saveState,
+        share,
+        showAllOptions,
     );
   }
 

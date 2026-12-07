@@ -186,9 +186,6 @@ abstract class GameEngine extends ChangeNotifier {
 
   resignGame();
 
-  String getFullPlayAsUrl() => FullStateMessage(play, user).serialize(user.userSeed).toUrl();
-
-
 }
 
 class SinglePlayerGameEngine extends GameEngine {

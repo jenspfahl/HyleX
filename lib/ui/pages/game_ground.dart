@@ -209,14 +209,6 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                     onTap: () {
                       showAlertDialog(_getGameTitle(true), icon: null);
                     },
-                    onLongPress: () {
-                      if (isDebug) {
-                        final fullPlayAsUrl = gameEngine.getFullPlayAsUrl();
-                        showAlertDialog(fullPlayAsUrl, icon: null);
-                        debugPrint(fullPlayAsUrl);
-                        debugPrint(fullPlayAsUrl.length.toString());
-                      }
-                    },
                     child: Text(
                       _getGameTitle(false),
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
@@ -435,6 +427,10 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                               }
                             }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
                           }
+                          else if (item == 5) {
+                            MessageService().sendFullStateMessage(
+                                gameEngine.play, widget.user, () => context, showAllOptions: true);
+                          }
                         },
                         itemBuilder: (context) => [
                           PopupMenuItem<int>(value: 0, child: Text(l10n.matchMenu_matchInfo)),
@@ -448,6 +444,8 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                             PopupMenuItem<int>(value: 3, child: Text(l10n.matchMenu_showReadingOptions)),
                           if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal)
                             PopupMenuItem<int>(value: 4, child: Text(l10n.matchMenu_redoLastMessage)),
+                          if (gameEngine.play.journal.isNotEmpty)
+                            PopupMenuItem<int>(value: 5, child: Text("Share full match state")),
                         ],
                       ),
                   ],
