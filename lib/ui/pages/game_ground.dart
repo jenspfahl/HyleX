@@ -444,7 +444,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                             PopupMenuItem<int>(value: 3, child: Text(l10n.matchMenu_showReadingOptions)),
                           if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal)
                             PopupMenuItem<int>(value: 4, child: Text(l10n.matchMenu_redoLastMessage)),
-                          if (gameEngine.play.journal.isNotEmpty)
+                          if (isDebug && gameEngine.play.journal.isNotEmpty)
                             PopupMenuItem<int>(value: 5, child: Text("Share full match state")),
                         ],
                       ),

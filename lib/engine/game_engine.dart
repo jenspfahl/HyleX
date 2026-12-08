@@ -359,7 +359,7 @@ class MultiPlayerGameEngine extends GameEngine {
       if (play.currentPlayer == PlayerType.RemoteUser && !play.waitForOpponent) {
         play.waitForOpponent = true;
         shareGameMove(false);
-        _takeSnapshot(play);
+        Future.delayed(Duration(milliseconds: 800), () => _takeSnapshot(play)); // wait to get the commcontext saved after message sharing
       }
       else {
         play.waitForOpponent = false;

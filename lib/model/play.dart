@@ -290,6 +290,8 @@ class PlayHeader {
       this.opponentName
       ) {
     _state = state;
+    createdAt = DateTime.now();
+    _touch();
   }
 
   PlayHeader.fromJson(Map<String, dynamic> map) {

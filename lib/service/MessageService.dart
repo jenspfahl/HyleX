@@ -278,7 +278,7 @@ class MessageService {
         bool saveState = true,
         bool share = true,
         bool showAllOptions = false,
-      }) async {
+      }) {
 
     final fullMessage = FullStateMessage(play, user);
     final serializedMessage = fullMessage.serialize(user.userSeed);

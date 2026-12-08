@@ -284,7 +284,28 @@ class StartPageState extends State<StartPage> {
 
     try {
       debugPrint("received: [$playId] ${extractOperation.name}");
-      if (extractOperation == Operation.SendInvite) {
+      if (extractOperation == Operation.FullState) {
+        showAlertDialog('Not yet implemented!'); return;
+        if (header != null) {
+          showAlertDialog("Cannot restore the full state of ${header.getReadablePlayId()}, because it already exists. ");
+        }
+        else {
+          final (message, error) = await serializedMessage.deserialize(null, null, l10n); //TODO cannot verify auth sig, no opponentId
+          if (message != null) {
+            final inviteMessage = message as FullStateMessage;
+            if (inviteMessage.user.id == _user.id) {
+              showAlertDialog(l10n.error_cannotReactToOwnInvitation);
+            }
+            else {
+              //TODO
+            }
+          }
+          else if (error != null) {
+            showAlertDialog(error);
+          }
+        }
+      }
+      else if (extractOperation == Operation.SendInvite) {
         if (header != null) {
           MessageService().showMessageWithJumpOption(Icons.warning, l10n.error_alreadyReactedToInvite(header.getReadablePlayId()), l10n, header, context, _user);
         }

@@ -129,10 +129,10 @@ class StorageService {
     return keys.length;
   }
 
-  Future<PlayHeader?> loadMultiPlayHeader(String playId) async {
+  Future<PlayHeader?> loadMultiPlayHeader(String playId, {bool asSnapshot = false}) async {
     if (enableMocking) return Future.value(null);
 
-    final key = _getPlayHeaderKeyForMultiPlay(playId, false);
+    final key = _getPlayHeaderKeyForMultiPlay(playId, asSnapshot);
     return _loadPlayHeader(key);
   }
 
