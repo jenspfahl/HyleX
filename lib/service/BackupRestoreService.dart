@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hyle_x/model/messaging.dart';
 import 'package:hyle_x/service/StorageService.dart';
+import 'package:hyle_x/utils/dates.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../model/play.dart';
@@ -24,7 +25,8 @@ class BackupRestoreService {
   static const KEY_VALUE_SEPARATOR_REPLACEMENT = "#";
 
   static const int export_file_magic = 5952965291224;
-  static const int export_file_version = 1;
+  static const int initial_export_file_version = 1;
+  static const int export_file_version_with_many_single_plays = 2;
 
   factory BackupRestoreService() {
     return _service;
@@ -38,27 +40,8 @@ class BackupRestoreService {
       ) async {
     try {
 
-     /* final Directory tempDir = await getTemporaryDirectory();
-      final basePath = "${tempDir.path}/hylex";
-
-      int? version;
-      while(await File(_getFullPath(basePath, version)).exists()) {
-        if (version == null) {
-          version = 1;
-        }
-        else {
-          version++;
-        }
-        if (version > 100000) {
-          errorHandler('Cannot create backup file!');
-          return;
-        }
-      }
-
-      final dstFile = await File(_getFullPath(basePath, version));*/
-
       final user = await StorageService().loadUser();
-      final currentSinglePlay = await StorageService().loadCurrentSinglePlay(); // TODO  we miss the other single plays
+      final currentSinglePlay = await StorageService().loadCurrentSinglePlay();
       final allSinglePlayHeaders = await StorageService().loadAllSinglePlayHeaders();
       final allMultiPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
 
@@ -66,10 +49,12 @@ class BackupRestoreService {
       final writer = bitBuffer.writer();
 
       writer.writeBits(export_file_magic, getBitsNeeded(export_file_magic));
-      writer.writeInt(export_file_version);
+      writer.writeInt(export_file_version_with_many_single_plays);
       writeNullableObject(writer, user);
 
       writeNullableObject(writer, currentSinglePlay);
+      writeNullableObject(writer, currentSinglePlay?.header);
+
       writer.writeInt(allMultiPlayHeaders.length);
       for (int i = 0; i < allMultiPlayHeaders.length; i++) {
         final header = allMultiPlayHeaders[i];
@@ -114,7 +99,7 @@ class BackupRestoreService {
       List<int> bytes = utf8.encode(fileContent);
       Uint8List uint8List = Uint8List.fromList(bytes);
 
-      successHandler("hylex.backup", uint8List);
+      successHandler("hylex_${formatToIsoDate(DateTime.now())}.backup", uint8List);
 
     } on Exception catch (e) {
       errorHandler("Cannot export data! " + e.toString());
@@ -152,20 +137,31 @@ class BackupRestoreService {
           final magic = reader.readBits(getBitsNeeded(export_file_magic));
           if (magic != export_file_magic) throw Exception("This is not a HyleX backup file");
           final version = reader.readInt();
-          if (version != export_file_version) throw Exception("Unsupported version of HyleX backup file: $version");
+          if (version > export_file_version_with_many_single_plays) throw Exception("Unsupported version of HyleX backup file: $version");
+
+          debugPrint("version: $version");
 
           final user = readNullableObject(reader, (map) => User.fromJson(map)) as User?;
           final currentSinglePlay = readNullableObject(reader, (map) => Play.fromJson(map)) as Play?;
+          PlayHeader? currentSinglePlayHeader;
+          if (version >= export_file_version_with_many_single_plays) {
+            currentSinglePlayHeader = readNullableObject(reader, (map) => PlayHeader.fromJson(map)) as PlayHeader?;
+          }
 
           debugPrint("Restored: $user");
           debugPrint("Restored: $currentSinglePlay");
 
           if (user != null) {
-            StorageService().saveUser(user);
+            await StorageService().saveUser(user);
           }
 
           if (currentSinglePlay != null) {
-            StorageService().savePlay(currentSinglePlay);
+
+            // this is a fix from version 1: We never stored the play header of the current single play, so we ignore missing current single plays
+            if (currentSinglePlayHeader != null) {
+              currentSinglePlay.header = currentSinglePlayHeader;
+              await StorageService().savePlay(currentSinglePlay);
+            }
           }
 
 
@@ -177,30 +173,30 @@ class BackupRestoreService {
             debugPrint("Restored $i: $header");
             debugPrint("Restored $i: $play");
 
-            if (header != null) {
-              StorageService().saveMultiPlayHeader(header);
-            }
-
-            if (play != null) {
-              StorageService().savePlay(play);
+            if (header != null && play != null) {
+              play.header = header;
+              await StorageService().savePlay(play);
             }
           }
 
 
-          final singlePlayHeaders = reader.readInt();
-          debugPrint("Restored singleplay headers: $singlePlayHeaders");
-          for (int i = 0; i < singlePlayHeaders; i++) {
-            final header = readNullableObject(reader, (map) => PlayHeader.fromJson(map)) as PlayHeader?;
-            final play = readNullableObject(reader, (map) => Play.fromJson(map)) as Play?;
-            debugPrint("Restored $i: $header");
-            debugPrint("Restored $i: $play");
+          if (version >= export_file_version_with_many_single_plays) {
+            final singlePlayHeaders = reader.readInt();
+            debugPrint("Restored single play headers: $singlePlayHeaders");
+            for (int i = 0; i < singlePlayHeaders; i++) {
+              final header = readNullableObject(
+                  reader, (map) => PlayHeader.fromJson(map)) as PlayHeader?;
+              final play = readNullableObject(
+                  reader, (map) => Play.fromJson(map)) as Play?;
+              debugPrint("Restored $i: $header");
+              debugPrint("Restored $i: $play");
 
-            if (header != null && play != null) {
-              play.header = header;
+              if (header != null && play != null) {
+                play.header = header;
 
-              StorageService().savePlay(play);
+                await StorageService().savePlay(play);
+              }
             }
-
           }
 
           if (serializedPrefs != null) {
@@ -289,7 +285,5 @@ class BackupRestoreService {
   String _unmaskKey(String maskedKey) => maskedKey.replaceAll("_", "/");
 
 
-  String _getFullPath(String basePath, int? version) =>
-      version != null ? "$basePath ($version).$extension" : "$basePath.$extension";
 }
 

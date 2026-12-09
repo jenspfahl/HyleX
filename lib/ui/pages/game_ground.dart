@@ -394,7 +394,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                     ),
                     if (gameEngine.play.isMultiplayerPlay)
                       PopupMenuButton<int>(
-                        onSelected: (item) {
+                        onSelected: (item) async {
                           if (item == 0) {
                             _showGameDetails(gameEngine.play, gameEngine.user);
                           }
@@ -414,18 +414,19 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                                 header: gameEngine.play.header);
                           }
                           else if (item == 4) {
-                            confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
-                              final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
-                              if (latestSnapshot != null) {
+                            final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
+                            if (latestSnapshot != null) {
+                              confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
                                 await StorageService().savePlay(latestSnapshot);
                                 gameEngine.play = latestSnapshot;
                                 setState(() {});
                                 toastInfo(context, l10n.done);
-                              }
-                              else {
-                                showAlertDialog("No last state to use to repair current state!");
-                              }
-                            }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
+
+                              }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
+                            }
+                            else {
+                              showAlertDialog("No last state to use to repair current state!");
+                            }
                           }
                           else if (item == 5) {
                             MessageService().sendFullStateMessage(
@@ -442,7 +443,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                           if (gameEngine.play.header.props[HeaderProps.rememberMessageReading] != null
                               && !gameEngine.play.isGameOver())
                             PopupMenuItem<int>(value: 3, child: Text(l10n.matchMenu_showReadingOptions)),
-                          if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal)
+                          if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal && gameEngine.isBoardLocked())
                             PopupMenuItem<int>(value: 4, child: Text(l10n.matchMenu_redoLastMessage)),
                           if (isDebug && gameEngine.play.journal.isNotEmpty)
                             PopupMenuItem<int>(value: 5, child: Text("Share full match state")),

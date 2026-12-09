@@ -2,6 +2,12 @@ import 'package:intl/intl.dart';
 
 import '../l10n/app_localizations.dart';
 
+String formatToIsoDate(DateTime dateTime) {
+
+  final DateFormat dateFormatter = DateFormat('d-MM-yyyy');
+  return dateFormatter.format(dateTime);
+}
+
 String formatToDateTime(DateTime dateTime, String languageCode) {
 
   final DateFormat dateFormatter = DateFormat.yMd(languageCode);
