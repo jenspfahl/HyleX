@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Завантаження гри ...",
   "dialog_initGame": "Ініціалізація нової гри ...",
-  "dialog_quitTheApp": "Ви хочете закрити додаток?",
   "dialog_aboutDesc1": "Клон гри Entropy",
   "dialog_aboutDesc2": "Відвідайте {homepage}, щоб переглянути код, повідомити про помилки або поставити зірочку!",
   "dialog_aboutDesc3": "Додаткова допомога доступна тут: {homepage}",
-  "dialog_overwriteGame": "Початок нової одиночної гри видалить поточну одиночну гру.",
+  "dialog_discordGroup" : "Знайдіть свого наступного суперника в будь-якому куточку світу! Приєднуйтесь до нашої групи в Discord, щоб знайти опонента або поділитися своїм запрошенням.",
 
   "dialog_whichGroundSize": "На полі якого розміру ви хочете грати?",
   "dialog_groundSize5": "Рівень для початківців, триває кілька хвилин",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "Створено новий матч {playId}.",
   "dialog_goToMatch": "Перейти до матчу",
+
+  "dialog_experienceLevel": "Наскільки ви досвідчені в цій грі? Комп'ютер дає вам перевагу, якщо ви ще не експерт.",
+  "dialog_experienceLevel_beginner": "Я ніколи раніше не грав у цю гру.",
+  "dialog_experienceLevel_intermediate": "Я знаю цю гру і грав у неї кілька разів.",
+  "dialog_experienceLevel_expert": "Я експерт з Hyle – не зволікайте!",
+
 
   "gameTitle_againstComputer": "Одиночна гра",
   "gameTitle_alternate": "Почергова одиночна гра",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches": "Виграні матчі",
   "matchListGroup_lostMatches": "Програні матчі",
   "matchListGroup_rejectedMatches": "Відхилені запрошення на матч",
+
+  "singlePlayList_title" : "Ваші однокористувацькі ігри",
+  "singlePlayList_nothingFound": "Збережених ігор не знайдено!",
+  "singlePlayList_errorDuringLoading" : "Не вдалося завантажити збережені ігри!",
+  "singlePlayList_sortBy" : "Сортувати однокористувацькі ігри за",
+  "singlePlayList_sortByCreatedAtTitle" : "Початок гри",
+  "singlePlayList_sortByCreatedAtDesc" : "Час початку гри; спочатку найстаріші",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Нещодавно зіграні",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Останні зіграні однокористувацькі ігри відображаються зверху",
+  "dialog_deleteSinglePlay": "Ви впевнені, що хочете видалити цю однокористувацьку гру? Після видалення ви більше не зможете в неї грати!",
 
   "messaging_sendYourMove": "Надішліть свій запит або хід супернику.",
   "messaging_sendYourMoveAsMessage": "Як повідомлення",

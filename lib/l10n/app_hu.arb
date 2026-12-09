@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Játék betöltése ...",
   "dialog_initGame": "Új játék inicializálása ...",
-  "dialog_quitTheApp": "Be szeretnéd zárni az alkalmazást?",
   "dialog_aboutDesc1": "Egy Entropy-klón",
   "dialog_aboutDesc2": "Látogasd meg a(z) {homepage} oldalt a kód megtekintéséhez, hibák bejelentéséhez vagy csillagadásához!",
   "dialog_aboutDesc3": "További segítségért keresd fel ezt az oldalt: {homepage}",
-  "dialog_overwriteGame": "Ha új egyjátékos játékot indítasz, a jelenlegi egyjátékos játékod törlődik.",
+  "dialog_discordGroup" : "Találj ellenfelet a világ bármely pontjáról! Csatlakozz Discord-csoportunkhoz, keress ellenfelet, vagy oszd meg a meghívódat.",
 
   "dialog_whichGroundSize": "Milyen játéktér-méreten szeretnél játszani?",
   "dialog_groundSize5": "Kezdő szint, pár percig tart",
@@ -103,6 +102,13 @@
 
   "dialog_matchCreated": "Új mérkőzés létrehozva: {playId}.",
   "dialog_goToMatch": "Ugrás a mérkőzésre",
+
+  "dialog_experienceLevel": "Mennyire vagy tapasztalt ebben a játékban? A számítógép előnyt ad, ha még nem vagy szakértő.",
+
+  "dialog_experienceLevel_beginner": "Még soha nem játszottam ezzel a játékkal.",
+  "dialog_experienceLevel_intermediate": "Ismerem a játékot, és már többször is játszottam vele.",
+  "dialog_experienceLevel_expert": "Hyle szakértő vagyok – ne fogd vissza magad!",
+
 
   "gameTitle_againstComputer": "Egyjátékos mód",
   "gameTitle_alternate": "Váltakozó egyjátékos mód",
@@ -274,6 +280,16 @@
   "matchListGroup_wonMatches": "Megnyert mérkőzések",
   "matchListGroup_lostMatches": "Elveszített mérkőzések",
   "matchListGroup_rejectedMatches": "Elutasított meghívások",
+
+  "singlePlayList_title" : "Egyjátékos játékaid",
+  "singlePlayList_nothingFound": "Nem található mentett játék!",
+  "singlePlayList_errorDuringLoading" : "Nem sikerült betölteni a mentett játékokat!",
+  "singlePlayList_sortBy" : "Egyjátékos játékok rendezése:",
+  "singlePlayList_sortByCreatedAtTitle" : "Játék kezdete",
+  "singlePlayList_sortByCreatedAtDesc" : "A játék kezdésének időpontja; a legrégebbi elöl",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Nemrég játszott",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "A legutóbb játszott egyjátékos játék kerül a lista élére",
+  "dialog_deleteSinglePlay": "Biztosan eltávolítod ezt az egyjátékos játékot? Az eltávolítás után többé nem fogod tudni játszani!",
 
   "messaging_sendYourMove": "Küldd el a kérésedet vagy a lépésedet az ellenfelednek.",
   "messaging_sendYourMoveAsMessage": "Üzenetként",

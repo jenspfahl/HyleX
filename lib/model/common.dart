@@ -26,6 +26,30 @@ enum Role {
   Role get opponentRole => this == Role.Chaos ? Role.Order : Role.Chaos;
 }
 
+enum SinglePlayType {
+  HumanIsOrder,
+  HumanIsChaos,
+  HumanIsOrderAndChaos,
+  HumanJustObserves;
+
+  static SinglePlayType fromPlayerTypes(PlayerType chaosPlayer, PlayerType orderPlayer) {
+    if (chaosPlayer == PlayerType.LocalUser && orderPlayer == PlayerType.LocalAi) {
+      return SinglePlayType.HumanIsChaos;
+    }
+    else if (chaosPlayer == PlayerType.LocalAi && orderPlayer == PlayerType.LocalUser) {
+      return SinglePlayType.HumanIsOrder;
+    }
+    else if (chaosPlayer == PlayerType.LocalUser && orderPlayer == PlayerType.LocalUser) {
+      return SinglePlayType.HumanIsOrderAndChaos;
+    }
+    else if (chaosPlayer == PlayerType.LocalAi && orderPlayer == PlayerType.LocalAi) {
+      return SinglePlayType.HumanJustObserves;
+    }
+    else throw Exception("Unrecognised single game setup");
+  }
+}
+
+
 // Who sent the initial invite?
 enum Actor {
   // for single play
@@ -98,8 +122,7 @@ enum PlayOpener {
   InviteeChooses,  //10
   unused11,  //11
   // stuck to 2 bits, don't add more
-
-} 
+}
 
 enum PlaySize {
   Size5x5(5, 20), //000

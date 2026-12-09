@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Lade Spiel ...",
   "dialog_initGame" : "Initialisiere neues Spiel ...",
-  "dialog_quitTheApp" : "Willst du die App beenden?",
   "dialog_aboutDesc1": "Ein Entropy-Klon",
   "dialog_aboutDesc2": "Besuche {homepage}, um den Code anzusehen, Fehler zu melden und Sterne zu vergeben!",
   "dialog_aboutDesc3": "Weitergehende Hilfe bekommst du hier: {homepage}",
-  "dialog_overwriteGame": "Wenn in neues Einzelspiel begonnen wird, wird das aktuelle Einzelspiel gelöscht.",
+  "dialog_discordGroup" : "Finde deinen nächsten Gegner – weltweit! Tritt unserer Discord-Gruppe bei, um einen Gegner zu finden oder deine Einladung zu teilen.",
 
   "dialog_whichGroundSize": "Auf welcher Spielfeldgröße möchtest du spielen?",
   "dialog_groundSize5": "Anfängerlevel, dauert ein paar Minuten",
@@ -104,6 +103,15 @@
 
   "dialog_matchCreated": "Neues Match {playId} erstellt.",
   "dialog_goToMatch": "Gehe zu Match",
+
+  "dialog_experienceLevel": "Wie erfahren bist du in diesem Spiel? Der Computer gewährt dir einen Vorteil, falls du noch kein Experte bist.",
+  "dialog_experienceLevel_beginner": "Ich habe dieses Spiel noch nie zuvor gespielt.",
+  "dialog_experienceLevel_intermediate": "Ich kenne das Spiel und habe es schon mehrmals gespielt.",
+  "dialog_experienceLevel_expert": "Ich bin ein Hyle-Experte – schone mich nicht!",
+
+  "experienceLevel_beginner": "Anfänger",
+  "experienceLevel_intermediate": "Fortgeschrittener",
+  "experienceLevel_expert": "Experte",
 
   "gameTitle_againstComputer": "Einzelspiel",
   "gameTitle_alternate": "Abwechselndes Einzelspiel",
@@ -276,6 +284,16 @@
   "matchListGroup_wonMatches" : "Gewonnene Matches",
   "matchListGroup_lostMatches" : "Verlorene Matches",
   "matchListGroup_rejectedMatches" : "Abgelehnte Match-Einladungen",
+
+  "singlePlayList_title" : "Deine Einzelspiele",
+  "singlePlayList_nothingFound": "Keine gespeicherten Spielstände vorhanden!",
+  "singlePlayList_errorDuringLoading" : "Gespeicherte Spielstände können nicht geladen werden!",
+  "singlePlayList_sortBy" : "Einzelspiele sortieren nach",
+  "singlePlayList_sortByCreatedAtTitle" : "Spielbeginn",
+  "singlePlayList_sortByCreatedAtDesc" : "Der Zeitpunkt des Spielbeginns, das älteste steht oben",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Zuletzt gespielt",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Das zuletzt gespielte Einzelspiel steht oben",
+  "dialog_deleteSinglePlay": "Möchtest du dieses Einzelspieler-Spiel wirklich entfernen? Nach der Entfernung kannst du es nicht mehr spielen!",
 
   "messaging_sendYourMove": "Sende deine Anfrage oder deinen Zug an deinen Gegner.",
   "messaging_sendYourMoveAsMessage": "Als Nachricht",

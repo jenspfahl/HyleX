@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:hyle_x/model/chip.dart';
 import 'package:hyle_x/model/stats.dart';
 import 'package:hyle_x/model/stock.dart';
+import 'package:hyle_x/utils/dates.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import '../engine/ai/ai.dart';
@@ -214,6 +215,7 @@ enum HeaderProps {
 class PlayHeader {
 
   late String playId;
+  String? playName;
   late PlaySize playSize;
   PlayMode playMode = PlayMode.HyleX;
   PlayState _state = PlayState.Initialised;
@@ -224,22 +226,25 @@ class PlayHeader {
   // multi player attributes
   late Actor actor;
   PlayOpener? playOpener;
+  SinglePlayType? singlePlayType;
   CommunicationContext commContext = CommunicationContext();
   String? opponentId;
   String? opponentName;
+  DateTime? createdAt;
   DateTime? lastTimestamp;
   String? successorPlayId;
 
   PlayHeader.singlePlay(
-      this.playSize) {
+      this.playSize, this.singlePlayType) {
     playId = generateRandomString(playIdLength);
     actor = Actor.Single;
+    createdAt = DateTime.now();
     _touch();
   }
-  
+
   PlayHeader.multiPlayInvitor(
-      this.playSize, 
-      this.playMode, 
+      this.playSize,
+      this.playMode,
       this.playOpener) {
     playId = generateRandomString(playIdLength);
     actor = Actor.Invitor;
@@ -247,9 +252,10 @@ class PlayHeader {
     if (playMode == PlayMode.Classic) {
       rolesSwapped = false;
     }
+    createdAt = DateTime.now();
     _touch();
   }
-  
+
   PlayHeader.multiPlayInvitee(
       InviteMessage inviteMessage,
       CommunicationContext? comContext,
@@ -268,6 +274,7 @@ class PlayHeader {
     if (playMode == PlayMode.Classic) {
       rolesSwapped = false;
     }
+    createdAt = DateTime.now();
     _touch();
   }
 
@@ -283,11 +290,14 @@ class PlayHeader {
       this.opponentName
       ) {
     _state = state;
+    createdAt = DateTime.now();
+    _touch();
   }
 
   PlayHeader.fromJson(Map<String, dynamic> map) {
 
     playId = map['playId'];
+    if (map['playName'] != null) playName = map['playName'];
     successorPlayId = map['successorPlayId'];
 
     playSize = PlaySize.values.firstWhere((p) => p.name == map['playSize']);
@@ -299,6 +309,10 @@ class PlayHeader {
 
     if (map['playOpener'] != null) {
       playOpener = PlayOpener.values.firstWhere((p) => p.name == map['playOpener']);
+    }
+
+    if (map['singlePlayType'] != null) {
+      singlePlayType = SinglePlayType.values.firstWhere((p) => p.name == map['singlePlayType']);
     }
 
     commContext.roundTripSignature = map['roundTripSignature'];
@@ -334,13 +348,18 @@ class PlayHeader {
     opponentId = map['opponentId'];
     opponentName = map['opponentName'];
 
+    final _createdAt = map['createdAt'];
+    if (_createdAt != null) {
+      createdAt = DateTime.parse(_createdAt);
+    }
+
     final lastChange = map['lastChange'];
     if (lastChange != null) {
       lastTimestamp = DateTime.parse(lastChange);
     }
 
 
-    
+
   }
 
   PlayState get state {
@@ -353,26 +372,55 @@ class PlayHeader {
     _touch();
   }
 
-  String getTitle(AppLocalizations l10n, {
-    bool showOpponentDetails = true,
+  String getTitle(AppLocalizations l10n, String languageCode, {
+    bool showDetails = true,
     bool asHtml = false,
   }) {
-    var playId = getReadablePlayId();
-    if (asHtml) {
-      playId = "<b>$playId</b>";
-    }
-    var text = playId;
-    if (showOpponentDetails && opponentName != null) {
-      text = l10n.gameTitle_playAgainstOpponent(opponentName!, playId);
-    }
-    else if (showOpponentDetails && opponentId != null) {
-      text = l10n.gameTitle_playAgainstOpponent(toReadableUserId(opponentId!), playId);
-    }
-    if (asHtml) {
-      text = "<p>$text</p>";
-    }
+    if (singlePlayType != null) {
+      var text = singlePlayType == SinglePlayType.HumanIsChaos || singlePlayType == SinglePlayType.HumanIsOrder
+          ? l10n.gameTitle_againstComputer
+          : singlePlayType == SinglePlayType.HumanIsOrderAndChaos
+          ? l10n.gameTitle_alternate
+          : singlePlayType == SinglePlayType.HumanJustObserves
+          ? l10n.gameTitle_automatic
+          : "";
 
-    return text;
+      if (asHtml) {
+        text = "<b>$text</b>";
+      }
+
+      if (showDetails && createdAt != null) {
+        var createdAtAsString = format(createdAt!, l10n, languageCode, showTodayOrYesterdayString: true);
+        if (asHtml) {
+          createdAtAsString = "<p>$createdAtAsString</p>";
+          return text + createdAtAsString;
+        }
+        else {
+          return text + " - " + createdAtAsString;
+
+        }
+      }
+      return text;
+    }
+    else {
+      var playId = getReadablePlayId();
+      if (asHtml) {
+        playId = "<b>$playId</b>";
+      }
+      var text = playId;
+      if (showDetails && opponentName != null) {
+        text = l10n.gameTitle_playAgainstOpponent(opponentName!, playId);
+      }
+      else if (showDetails && opponentId != null) {
+        text = l10n.gameTitle_playAgainstOpponent(
+            toReadableUserId(opponentId!), playId);
+      }
+      if (asHtml) {
+        text = "<p>$text</p>";
+      }
+
+      return text;
+    }
   }
 
   _touch() {
@@ -381,6 +429,7 @@ class PlayHeader {
 
   Map<String, dynamic> toJson() => {
     "playId" : playId,
+    "playName" : playName,
     "playSize" : playSize.name,
     "playMode" : playMode.name,
     "state" : _state.name,
@@ -396,7 +445,9 @@ class PlayHeader {
 
     if (opponentId != null) "opponentId" : opponentId,
     if (opponentName != null) "opponentName" : opponentName,
+    if (createdAt != null) "createdAt" : createdAt!.toIso8601String(),
     if (lastTimestamp != null) "lastChange" : lastTimestamp!.toIso8601String(),
+    if (singlePlayType != null) "singlePlayType" : singlePlayType!.name,
     "successorPlayId" : successorPlayId,
 
   };
@@ -410,6 +461,16 @@ class PlayHeader {
 
   Role? getLocalRoleForMultiPlay() {
     return actor.getActorRoleFor(playOpener);
+  }
+
+  Role? getRoleForSinglePlay() {
+    if (singlePlayType == SinglePlayType.HumanIsChaos) {
+      return Role.Chaos;
+    }
+    else if (singlePlayType == SinglePlayType.HumanIsOrder) {
+      return Role.Order;
+    }
+    return null;
   }
 
   @override
@@ -462,8 +523,6 @@ class Play {
   late PlayerType _chaosPlayer;
   late PlayerType _orderPlayer;
 
-  Ai? chaosAi;
-  Ai? orderAi;
 
   DateTime startDate = DateTime.timestamp();
   DateTime? endDate;
@@ -534,7 +593,6 @@ class Play {
       return Move.fromJson(value);
     }));
 
-    _initAis();
   }
 
   PlayerType get chaosPlayer => _chaosPlayer;
@@ -607,10 +665,6 @@ class Play {
     _stock = Stock(chips);
     nextChip();
 
-
-    if (!multiPlay) {
-      _initAis();
-    }
   }
 
   Map<String, dynamic> toJson() => {
@@ -824,11 +878,6 @@ class Play {
     return _currentRole;
   }
 
-  void _initAis() {
-    chaosAi = DefaultChaosAi();
-    orderAi = DefaultOrderAi();
-
-  }
 
   int get currentRound => header.currentRound;
   Stats get stats => _stats;
@@ -897,66 +946,6 @@ class Play {
           || header.state.isFinal;
     }
     throw Exception("Unknown play mode ${header.playMode} for isGameOver");
-  }
-
-  startThinking(
-      Function(Load) aiProgressListener,
-      Function(Move) nextMoveHandler,
-      Function(SendPort) aiControlHandlerReceived) async {
-
-    final resultPort = ReceivePort();
-    resultPort.listen((message) {
-
-      if (message is Move) {
-        nextMoveHandler(message);
-
-        // close this stream
-        resultPort.close();
-      }
-      else if (message is Load) {
-        aiProgressListener(message);
-      }
-      else if (message is SendPort) {
-        aiControlHandlerReceived(message);
-      }
-    });
-    debugPrint("Spawn main");
-    final sendPort = resultPort.sendPort;
-    Isolate.spawn(_startThinking, [sendPort, this]);
-    debugPrint("End spawn main");
-  }
-
-
-
-  void _startThinking(List<dynamic> args) {
-    SendPort sendPort = args[0];
-    Play play = args[1];
-
-    final controlPort = ReceivePort();
-    sendPort.send(controlPort.sendPort);
-
-    controlPort.listen((message) {
-      if (message == 'KILL') {
-        debugPrint("Killing AI...");
-        Isolate.current.kill(priority:  Isolate.immediate);
-      }
-    });
-
-    final start = DateTime.now().millisecondsSinceEpoch;
-    if (play.currentRole == Role.Chaos) {
-      play.chaosAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Chaos move: $time ms");
-      });
-    }
-    else { // _currentRole == Role.Order
-      play.orderAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Order move: $time ms");
-      });
-    }
   }
 
   void reset() {

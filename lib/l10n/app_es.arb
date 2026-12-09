@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Cargando juego...",
   "dialog_initGame" : "Iniciando nueva partida...",
-  "dialog_quitTheApp" : "¿Quieres salir de la aplicación?",
   "dialog_aboutDesc1": "Un clon de Entropy",
   "dialog_aboutDesc2": "¡Visita {homepage} para ver el código, reportar errores y dejar unas estrellitas!",
   "dialog_aboutDesc3": "Consigue más ayuda aquí: {homepage}",
-  "dialog_overwriteGame": "Si empiezas una nueva partida individual, se borrará la partida actual.",
+  "dialog_discordGroup" : "¡Encuentra a tu próximo oponente en cualquier parte del mundo! Únete a nuestro grupo de Discord para buscar un oponente o compartir tu invitación.",
 
   "dialog_whichGroundSize": "¿Con qué tamaño de tablero quieres jugar?",
   "dialog_groundSize5": "Nivel principiante, dura un par de minutos",
@@ -103,6 +102,15 @@
 
   "dialog_matchCreated": "Nuevo enfrentamiento {playId} creado.",
   "dialog_goToMatch": "Ir al enfrentamiento",
+
+  "dialog_experienceLevel": "¿Qué nivel de experiencia tienes en este juego? El ordenador te ofrecerá una ventaja si aún no eres un experto.",
+  "dialog_experienceLevel_beginner": "Nunca he jugado a este juego antes.",
+  "dialog_experienceLevel_intermediate": "Conozco el juego y ya he jugado varias veces.",
+  "dialog_experienceLevel_expert": "Soy un experto: ¡no tengas piedad!",
+
+  "experienceLevel_beginner": "Principiante",
+  "experienceLevel_intermediate": "Avanzado",
+  "experienceLevel_expert": "Experto",
 
   "gameTitle_againstComputer": "Partida individual",
   "gameTitle_alternate": "Partida individual alterna",
@@ -274,6 +282,16 @@
   "matchListGroup_wonMatches" : "Enfrentamientos ganados",
   "matchListGroup_lostMatches" : "Enfrentamientos perdidos",
   "matchListGroup_rejectedMatches" : "Invitaciones rechazadas",
+
+  "singlePlayList_title" : "Tus partidas para un solo jugador",
+  "singlePlayList_nothingFound": "¡No se han encontrado partidas guardadas!",
+  "singlePlayList_errorDuringLoading" : "¡No se han podido cargar las partidas guardadas!",
+  "singlePlayList_sortBy" : "Ordenar partidas para un solo jugador por",
+  "singlePlayList_sortByCreatedAtTitle" : "Inicio de la partida",
+  "singlePlayList_sortByCreatedAtDesc" : "Momento en que comenzó la partida; de la más antigua a la más reciente",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Jugadas recientemente",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "La partida para un solo jugador jugada más recientemente aparece al principio",
+  "dialog_deleteSinglePlay": "¿Estás seguro de que quieres eliminar este juego para un jugador? Después de eliminarlo, ¡ya no podrás jugarlo!",
 
   "messaging_sendYourMove": "Envía tu propuesta o movimiento a tu rival.",
   "messaging_sendYourMoveAsMessage": "Como mensaje",

@@ -27,22 +27,24 @@ if (flutterVersionName == null) {
 
 android {
     namespace = "de.jepfa.hyle_x"
-    compileSdk = flutter.compileSdkVersion
+
+
+    compileSdkVersion 37 // flutter.compileSdkVersion
     ndkVersion "29.0.14206865"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
         coreLibraryDesugaringEnabled true
-
     }
+
 
     defaultConfig {
         applicationId = "de.jepfa.hyle_x"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdk = flutter.minSdkVersion
-        targetSdk = 36
+        targetSdk = 37
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
     }
@@ -61,16 +63,7 @@ flutter {
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.3.0"
-    constraints {
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.0") {
-            because("kotlin-stdlib-jdk7 is now a part of kotlin-stdlib and to not fail builds due duplicate classes")
-        }
-        implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.0") {
-            because("kotlin-stdlib-jdk8 is now a part of kotlin-stdlib and to not fail builds due duplicate classes")
-        }
-    }
-
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:2.4.21"
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 }
 

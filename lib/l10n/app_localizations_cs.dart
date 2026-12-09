@@ -146,9 +146,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get dialog_initGame => 'Inicializace nové hry ...';
 
   @override
-  String get dialog_quitTheApp => 'Chcete ukončit aplikaci?';
-
-  @override
   String get dialog_aboutDesc1 => 'Klon hry Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Pokud zahájíte novou hru jednoho hráče, aktuální hra jednoho hráče bude smazána.';
+  String get dialog_discordGroup => 'Najděte si dalšího soupeře kdekoli na světě! Připojte se k naší skupině na Discordu, najděte si soupeře nebo sdílejte svou pozvánku.';
 
   @override
   String get dialog_whichGroundSize => 'Na jaké velikosti herního pole chcete hrát?';
@@ -286,6 +283,27 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Přejít na zápas';
+
+  @override
+  String get dialog_experienceLevel => 'Jak moc jste v této hře zkušení? Počítač vám dává výhodu, pokud ještě nejste expertem.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Tuto hru jsem nikdy předtím nehrál.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Hru znám a hrál jsem ji několikrát.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Jsem expert na Hyle – neváhejte!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Hra jednoho hráče';
@@ -785,6 +803,33 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Odmítnuté pozvánky k zápasu';
+
+  @override
+  String get singlePlayList_title => 'Vaše hry pro jednoho hráče';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nebyly nalezeny žádné uložené hry!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Uložené hry se nepodařilo načíst!';
+
+  @override
+  String get singlePlayList_sortBy => 'Seřadit hry pro jednoho hráče podle';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Začátek hry';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Čas zahájení hry; od nejstarších';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Nedávno hrané';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Nejnověji hraná hra pro jednoho hráče se zobrazí nahoře';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Opravdu chcete tuto hru pro jednoho hráče odstranit? Po odstranění ji již nebudete moci hrát!';
 
   @override
   String get messaging_sendYourMove => 'Pošlete svou žádost nebo tah svému soupeři.';

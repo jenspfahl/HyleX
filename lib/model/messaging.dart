@@ -65,10 +65,7 @@ class CommunicationContext {
   void registerSentMessage(SerializedMessage serializedMessage) {
     this.roundTripSignature = serializedMessage.signature;
     debugPrint("saving roundTripSignature ${this.roundTripSignature}");
-    final lastMessage = messageHistory.isNotEmpty
-        ? messageHistory[messageHistory.length - 1]
-        : null;
-
+    final lastMessage = messageHistory.lastOrNull;
     if (lastMessage == null || lastMessage.serializedMessage != serializedMessage) {
       messageHistory.add(ChannelMessage(Channel.Out, serializedMessage));
     }
@@ -79,10 +76,7 @@ class CommunicationContext {
     this.predecessorMessage = serializedMessage;
     debugPrint("saving predecessorMessage: ${this.predecessorMessage}");
 
-    final lastMessage = messageHistory.isNotEmpty
-        ? messageHistory[messageHistory.length - 1]
-        : null;
-
+    final lastMessage = messageHistory.lastOrNull;
     if (lastMessage == null || lastMessage.serializedMessage != serializedMessage) {
       messageHistory.add(ChannelMessage(Channel.In, serializedMessage));
     }
@@ -364,13 +358,48 @@ class FullStateMessage extends Message {
       this.user,
       ): super(play.header.playId, play.header.playSize);
 
+  /**
+   * Deserializes from the perspective of the creator of the message
+   */
   factory FullStateMessage.deserialize(
-      BitBufferReader reader, Play play, User user) {
+      BitBufferReader reader, String playId, PlaySize playSize) {
 
-    return FullStateMessage(
-      play, user
-      // TODO readInt(reader, maxRound),
-    );
+    final playMode = readEnum(reader, PlayMode.values);
+    final playOpener = readNullableEnum(reader, PlayOpener.values);
+
+    final userId = readBase64String(reader, userIdLength);
+    final opponentId = readBase64String(reader, userIdLength);
+    final opponentName = readString(reader);
+
+    final playState = readEnum(reader, PlayState.values);
+    final currentRound = readRound(reader, maxRound);
+    final actor = readEnum(reader, Actor.values);
+    final rolesSwapped = readNullableBool(reader);
+
+    final journalSize = readInt(reader, 512);
+    final moves = [];
+    for (int i = 0; i < journalSize; i++) {
+      final move = readMove(reader, playSize.dimension);
+      moves.add(move);
+    }
+
+    final preSignature = readBase64String(reader, 16);
+    final roundTripSignature = readBase64String(reader, 16);
+    final isStateShareable = readBool(reader);
+
+    final user = User();
+    user.id = userId;
+
+    final header = PlayHeader.internal(
+        playId, playSize, playMode, playState, currentRound, actor, playOpener, opponentId, opponentName);
+    final play = Play.newMultiPlay(header);
+    moves.forEach((move) {
+      play.applyStaleMove(move);
+      play.commitMove();
+      play.nextPlayer();
+    });
+
+    return FullStateMessage(play, user);
   }
 
   @override
@@ -382,13 +411,26 @@ class FullStateMessage extends Message {
 
     writeBase64String(writer, user.id, userIdLength);
     writeBase64String(writer, header.opponentId??"", userIdLength);
+    final opponentName = header.opponentName??"";
+    writeString(writer, opponentName, opponentName.length);
 
     writeEnum(writer, PlayState.values, header.state);
-    writeRound(writer, header.currentRound, header.dimension);
+    writeRound(writer, header.currentRound, maxRound);
+    writeEnum(writer, Actor.values, header.actor);
+    writeNullableBool(writer, header.rolesSwapped);
 
+    writeInt(writer, play.journal.length, 512);
     play.journal.forEach((move) {
       writeMove(writer, move, header.dimension);
     });
+
+    final preSignature = header
+        .commContext.predecessorMessage?.signature??"";
+    final roundTripSignature = header
+        .commContext.roundTripSignature??"";
+    writeBase64String(writer, preSignature, 16);
+    writeBase64String(writer, roundTripSignature, 16);
+    writeBool(writer, header.isStateShareable());
   }
 
   @override
@@ -472,20 +514,22 @@ class SerializedMessage {
   }
 
   Future<(Message?, String?)> deserialize(
-      CommunicationContext comContext,
+      CommunicationContext? comContext,
       String? remotePublicKey,
       AppLocalizations l10n
       ) async {
 
     final payloadBuffer = _createBufferFromPayload();
 
-    final errorMessage = _validateSignature(
-        payloadBuffer,
-        comContext,
-        l10n,
-        comparingSignatureBase64: signature);
-    if (errorMessage != null) {
-      return (null, errorMessage);
+    if (comContext != null) {
+      final errorMessage = _validateSignature(
+          payloadBuffer,
+          comContext,
+          l10n,
+          comparingSignatureBase64: signature);
+      if (errorMessage != null) {
+        return (null, errorMessage);
+      }
     }
 
     final reader = payloadBuffer.reader();
@@ -504,7 +548,7 @@ class SerializedMessage {
       Operation.RejectInvite => (RejectInviteMessage.deserialize(reader, playId, playSize), null),
       Operation.Move => (MoveMessage.deserialize(reader, playId, playSize), null),
       Operation.Resign => (ResignMessage.deserialize(reader, playId, playSize), null),
-      //TODO Operation.FullState => (FullStateMessage.deserialize(reader, playId, playSize), null),
+      Operation.FullState => (FullStateMessage.deserialize(reader, playId, playSize), null),
       _ => throw Exception("Unsupported operation: $operation"),
     };
 
@@ -565,6 +609,11 @@ class SerializedMessage {
 }
 
 
+/**
+ * Takes the signature from the previous message and the current payload and signs it.
+ * If there was no previous message (so the firs message in the communication context), use the user seed.
+ * Takes the first 6 bytes for the SHA256 output.
+ */
 List<int> createSignature(
     List<int> blob,
     {
@@ -680,6 +729,44 @@ void writeInt(BitBufferWriter writer, int value, int maxValueExclusively) {
 int readInt(BitBufferReader reader, int maxValueExclusively) {
   return reader.readInt(signed: false, bits: getBitsNeeded(maxValueExclusively - 1));
 }
+
+
+/**
+ * write a boolean flag
+ *
+ * bits needed: 1
+ * <value(1)>
+ */
+void writeBool(BitBufferWriter writer, bool value) {
+  writer.writeBit(value);
+}
+
+bool readBool(BitBufferReader reader) {
+  return reader.readBit();
+}
+
+/**
+ * write a nullable boolean flag
+ *
+ * bits needed: 2
+ * <isNull(1)><value(1)>
+ */
+void writeNullableBool(BitBufferWriter writer, bool? nullableValue) {
+  final isNull = nullableValue == null;
+  writer.writeBit(isNull);
+  if (!isNull) {
+    writeBool(writer, nullableValue);
+  }
+}
+
+bool? readNullableBool(BitBufferReader reader) {
+  final isNull = reader.readBit();
+  if (isNull) {
+    return null;
+  }
+  else {
+    return readBool(reader);
+  }}
 
 
 /**
@@ -892,10 +979,10 @@ int readVersion(BitBufferReader reader) {
  */
 writeString(BitBufferWriter writer, String string, int maxLength) {
   if (maxLength > 63) {
-    throw Exception("max length too long");
+    throw Exception("max length too long: maxLength");
   }
-  if (maxLength <= 0) {
-    throw Exception("max length too short");
+  if (maxLength < 0) {
+    throw Exception("max length too short: $maxLength");
   }
   string = normalizeString(string, maxLength);
 

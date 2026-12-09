@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "ゲームを読み込み中...",
   "dialog_initGame": "新しいゲームを初期化中...",
-  "dialog_quitTheApp": "アプリを終了しますか？",
   "dialog_aboutDesc1": "Entropy（エントロピー）のクローンゲーム",
   "dialog_aboutDesc2": "コードの確認、バグ報告、スターを付けるには {homepage} をご覧ください！",
   "dialog_aboutDesc3": "詳しいヘルプはこちら： {homepage}",
-  "dialog_overwriteGame": "新しいシングルプレイゲームを開始すると、現在のシングルプレイゲームのデータは削除されます。",
+  "dialog_discordGroup" : "対戦相手をお探しですか？Discordグループに参加して対戦相手を見つけるか、招待リンクを共有しましょう。",
 
   "dialog_whichGroundSize": "どのサイズの盤面でプレイしますか？",
   "dialog_groundSize5": "初心者向け（所要時間：数分）",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "新しいマッチ {playId} が作成されました。",
   "dialog_goToMatch": "マッチへ移動",
+
+  "dialog_experienceLevel": "このゲームの経験はどのくらいですか？まだエキスパートでない場合は、コンピューターが有利にしてくれます。",
+  "dialog_experienceLevel_beginner": "このゲームは初めてです。",
+  "dialog_experienceLevel_intermediate": "このゲームはよく知っていて、何度もプレイしています。",
+  "dialog_experienceLevel_expert": "私はハイルのエキスパートです。遠慮なくどうぞ！",
+
 
   "gameTitle_againstComputer": "シングルプレイ",
   "gameTitle_alternate": "交代制シングルプレイ",
@@ -274,6 +279,15 @@
   "matchListGroup_wonMatches": "勝利したマッチ",
   "matchListGroup_lostMatches": "敗北したマッチ",
   "matchListGroup_rejectedMatches": "辞退された/した招待",
+
+  "singlePlayList_title" : "シングルプレイのゲーム",
+  "singlePlayList_nothingFound": "保存されたゲームは見つかりませんでした！",
+  "singlePlayList_errorDuringLoading" : "保存されたゲームを読み込めませんでした！",
+  "singlePlayList_sortBy" : "シングルプレイのゲームの並べ替え",
+  "singlePlayList_sortByCreatedAtTitle" : "ゲーム開始日時",
+  "singlePlayList_sortByCreatedAtDesc" : "ゲームを開始した日時（古い順）",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "最近プレイしたゲーム",
+  "dialog_deleteSinglePlay" : "「このシングルプレイヤーゲームを削除してもよろしいですか？削除後はプレイできなくなります！",
 
   "messaging_sendYourMove": "リクエストまたはあなたの着手を対戦相手に送信します。",
   "messaging_sendYourMoveAsMessage": "メッセージとして送信",

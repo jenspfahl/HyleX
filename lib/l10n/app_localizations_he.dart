@@ -146,9 +146,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get dialog_initGame => 'מאתחל משחק חדש ...';
 
   @override
-  String get dialog_quitTheApp => 'האם ברצונך לסגור את האפליקציה?';
-
-  @override
   String get dialog_aboutDesc1 => 'שיבוט של המשחק Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'התחלת משחק יחיד חדש תמחק את המשחק הנוכחי.';
+  String get dialog_discordGroup => 'רוצים למצוא יריב? הצטרפו לקבוצת הדיסקורד שלנו כדי למצוא יריב או שתפו את ההזמנה שלכם.';
 
   @override
   String get dialog_whichGroundSize => 'באיזה גודל לוח תרצה לשחק?';
@@ -286,6 +283,27 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'עבור למשחק';
+
+  @override
+  String get dialog_experienceLevel => 'כמה מנוסה אתה במשחק הזה? המחשב נותן לך יתרון אם אתה עדיין לא מומחה.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'מעולם לא שיחקתי במשחק הזה קודם.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'אני מכיר את המשחק ושיחקתי בו מספר פעמים.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'אני מומחה הייל - אל תתאפקו!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'שחקן יחיד';
@@ -785,6 +803,33 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'הזמנות למשחק שנדחו';
+
+  @override
+  String get singlePlayList_title => 'המשחקים שלך לשחקן יחיד';
+
+  @override
+  String get singlePlayList_nothingFound => 'לא נמצאו משחקים שמורים!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'לא ניתן לטעון משחקים שמורים!';
+
+  @override
+  String get singlePlayList_sortBy => 'מיין משחקים לשחקן יחיד לפי';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'תחילת המשחק';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'המועד שבו המשחק התחיל; מהישן ביותר לחדש ביותר';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'שוחקו לאחרונה';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'המשחק לשחקן יחיד ששוחק לאחרונה מופיע בראש הרשימה';
+
+  @override
+  String get dialog_deleteSinglePlay => 'האם אתה בטוח שברצונך להסיר את משחק היחיד הזה? לאחר ההסרה, לא תוכל עוד לשחק בו!';
 
   @override
   String get messaging_sendYourMove => 'שלח את הבקשה או המהלך שלך ליריב.';

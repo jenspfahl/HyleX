@@ -146,9 +146,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dialog_initGame => 'Initialising new game ...';
 
   @override
-  String get dialog_quitTheApp => 'Do you want to close the app?';
-
-  @override
   String get dialog_aboutDesc1 => 'An Entropy clone';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Starting a new game will delete an ongoing single game.';
+  String get dialog_discordGroup => 'Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.';
 
   @override
   String get dialog_whichGroundSize => 'What size playing field would you like to play on?';
@@ -286,6 +283,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Go to match';
+
+  @override
+  String get dialog_experienceLevel => 'How experienced are you with this game? The computer will give you an advantage if you aren\'t an expert yet.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'I have never played this game before.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'I am familiar with the game and have played it several times.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'I am an expert—don\'t go easy on me!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Single Game';
@@ -785,6 +803,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Declined match invitations';
+
+  @override
+  String get singlePlayList_title => 'Your Single-Player Games';
+
+  @override
+  String get singlePlayList_nothingFound => 'No saved games found!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Unable to load saved games!';
+
+  @override
+  String get singlePlayList_sortBy => 'Sort single-player games by';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Game Start';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'The time the game began; oldest first';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Recently Played';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'The most recently played single-player game appears at the top';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!';
 
   @override
   String get messaging_sendYourMove => 'Send your request or move to your opponent.';

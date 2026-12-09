@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Ładowanie gry ...",
   "dialog_initGame": "Inicjowanie nowej gry ...",
-  "dialog_quitTheApp": "Czy chcesz zamknąć aplikację?",
   "dialog_aboutDesc1": "Klon gry Entropy",
   "dialog_aboutDesc2": "Odwiedź {homepage}, aby zobaczyć kod, zgłosić błędy i przyznać gwiazdki!",
   "dialog_aboutDesc3": "Więcej pomocy znajdziesz tutaj: {homepage}",
-  "dialog_overwriteGame": "Rozpoczęcie nowej gry jednoosobowej spowoduje usunięcie aktualnej gry jednoosobowej.",
+  "dialog_discordGroup" : "Znajdź kolejnego przeciwnika na całym świecie! Dołącz do naszej grupy na Discordzie, aby znaleźć rywala lub udostępnić własne zaproszenie.",
 
   "dialog_whichGroundSize": "Na jakiej wielkości planszy chcesz grać?",
   "dialog_groundSize5": "Poziom początkujący, trwa kilka minut",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "Utworzono nowy mecz {playId}.",
   "dialog_goToMatch": "Przejdź do meczu",
+
+  "dialog_experienceLevel": "Jakie masz doświadczenie w tej grze? Jeśli nie jesteś jeszcze ekspertem, komputer przyzna ci pewną przewagę.",
+  "dialog_experienceLevel_beginner": "Nigdy wcześniej nie grałem w tę grę.",
+  "dialog_experienceLevel_intermediate": "Znam tę grę i grałem w nią już kilka razy.",
+  "dialog_experienceLevel_expert": "Jestem ekspertem – nie oszczędzaj mnie!",
+
 
   "gameTitle_againstComputer": "Gra jednoosobowa",
   "gameTitle_alternate": "Naprzemienna gra jednoosobowa",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches": "Wygrane mecze",
   "matchListGroup_lostMatches": "Przegrane mecze",
   "matchListGroup_rejectedMatches": "Odrzucone zaproszenia do meczu",
+
+  "singlePlayList_title" : "Twoje gry dla jednego gracza",
+  "singlePlayList_nothingFound": "Nie znaleziono zapisanych gier!",
+  "singlePlayList_errorDuringLoading" : "Nie udało się wczytać zapisanych gier!",
+  "singlePlayList_sortBy" : "Sortuj gry dla jednego gracza według",
+  "singlePlayList_sortByCreatedAtTitle" : "Rozpoczęcie gry",
+  "singlePlayList_sortByCreatedAtDesc" : "Czas rozpoczęcia gry; najpierw najstarsze",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Ostatnio grane",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Najnowsze gry dla jednego gracza wyświetlane są na górze",
+  "dialog_deleteSinglePlay": "Czy na pewno chcesz usunąć tę grę dla jednego gracza? Po usunięciu nie będziesz już mógł w nią grać!",
 
   "messaging_sendYourMove": "Wyślij swoje zapytanie lub ruch do przeciwnika.",
   "messaging_sendYourMoveAsMessage": "Jako wiadomość",

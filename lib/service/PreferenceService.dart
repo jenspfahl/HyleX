@@ -35,6 +35,7 @@ class PreferenceService {
   static final DATA_LOGO_COLOR_E = '$DATA_LOGO_COLOR_PREFIX/e';
 
   static final DATA_NOTIFICATION_PROPS = 'data/notificationProperties';
+  static final DATA_DISCORD_LINK_OPENED = 'data/discordLinkOpened';
 
   static final PREF_PREFIX = 'pref';
   static final PREF_ANIMATE_MOVES = '$PREF_PREFIX/animateMoves';
@@ -42,6 +43,7 @@ class PreferenceService {
   static final PREF_SHOW_HINTS = '$PREF_PREFIX/showHints';
   static final PREF_SHOW_POINTS = '$PREF_PREFIX/showPoints';
   static final PREF_SHOW_CHIP_ERRORS = '$PREF_PREFIX/showChipErrors';
+  static final PREF_SINGLE_PLAY_SORT_ORDER = '$PREF_PREFIX/singlePlaySortOrder';
   static final PREF_MATCH_SORT_ORDER = '$PREF_PREFIX/matchSortOrder';
   static final PREF_SIGN_ALL_MESSAGES = '$PREF_PREFIX/signAllMessages';
   static final PREF_SEND_MESSAGE_IN_DIFFERENT_LANGUAGES = '$PREF_PREFIX/sendMessagesInDifferentLanguages';

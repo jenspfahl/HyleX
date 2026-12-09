@@ -393,12 +393,6 @@ abstract class AppLocalizations {
   /// **'Initialising new game ...'**
   String get dialog_initGame;
 
-  /// No description provided for @dialog_quitTheApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you want to close the app?'**
-  String get dialog_quitTheApp;
-
   /// No description provided for @dialog_aboutDesc1.
   ///
   /// In en, this message translates to:
@@ -417,11 +411,11 @@ abstract class AppLocalizations {
   /// **'Further help can be found here: {homepage}'**
   String dialog_aboutDesc3(Object homepage);
 
-  /// No description provided for @dialog_overwriteGame.
+  /// No description provided for @dialog_discordGroup.
   ///
   /// In en, this message translates to:
-  /// **'Starting a new game will delete an ongoing single game.'**
-  String get dialog_overwriteGame;
+  /// **'Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.'**
+  String get dialog_discordGroup;
 
   /// No description provided for @dialog_whichGroundSize.
   ///
@@ -644,6 +638,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to match'**
   String get dialog_goToMatch;
+
+  /// No description provided for @dialog_experienceLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'How experienced are you with this game? The computer will give you an advantage if you aren\'t an expert yet.'**
+  String get dialog_experienceLevel;
+
+  /// No description provided for @dialog_experienceLevel_beginner.
+  ///
+  /// In en, this message translates to:
+  /// **'I have never played this game before.'**
+  String get dialog_experienceLevel_beginner;
+
+  /// No description provided for @dialog_experienceLevel_intermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'I am familiar with the game and have played it several times.'**
+  String get dialog_experienceLevel_intermediate;
+
+  /// No description provided for @dialog_experienceLevel_expert.
+  ///
+  /// In en, this message translates to:
+  /// **'I am an expert—don\'t go easy on me!'**
+  String get dialog_experienceLevel_expert;
+
+  /// No description provided for @experienceLevel_beginner.
+  ///
+  /// In en, this message translates to:
+  /// **'Beginner'**
+  String get experienceLevel_beginner;
+
+  /// No description provided for @experienceLevel_intermediate.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get experienceLevel_intermediate;
+
+  /// No description provided for @experienceLevel_expert.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert'**
+  String get experienceLevel_expert;
 
   /// No description provided for @gameTitle_againstComputer.
   ///
@@ -1574,6 +1610,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Declined match invitations'**
   String get matchListGroup_rejectedMatches;
+
+  /// No description provided for @singlePlayList_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Single-Player Games'**
+  String get singlePlayList_title;
+
+  /// No description provided for @singlePlayList_nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved games found!'**
+  String get singlePlayList_nothingFound;
+
+  /// No description provided for @singlePlayList_errorDuringLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load saved games!'**
+  String get singlePlayList_errorDuringLoading;
+
+  /// No description provided for @singlePlayList_sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort single-player games by'**
+  String get singlePlayList_sortBy;
+
+  /// No description provided for @singlePlayList_sortByCreatedAtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Start'**
+  String get singlePlayList_sortByCreatedAtTitle;
+
+  /// No description provided for @singlePlayList_sortByCreatedAtDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The time the game began; oldest first'**
+  String get singlePlayList_sortByCreatedAtDesc;
+
+  /// No description provided for @singlePlayList_sortByRecentlyPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Played'**
+  String get singlePlayList_sortByRecentlyPlayedTitle;
+
+  /// No description provided for @singlePlayList_sortByRecentlyPlayedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The most recently played single-player game appears at the top'**
+  String get singlePlayList_sortByRecentlyPlayedDesc;
+
+  /// No description provided for @dialog_deleteSinglePlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!'**
+  String get dialog_deleteSinglePlay;
 
   /// No description provided for @messaging_sendYourMove.
   ///

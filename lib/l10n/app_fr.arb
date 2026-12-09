@@ -48,12 +48,10 @@
 
   "dialog_loadingGame" : "Chargement du jeu...",
   "dialog_initGame" : "Initialisation d'une nouvelle partie...",
-  "dialog_quitTheApp" : "Tu veux quitter l'application ?",
   "dialog_aboutDesc1": "Un clone d'Entropy",
   "dialog_aboutDesc2": "Visite {homepage} pour voir le code, signaler des bugs et laisser des étoiles !",
   "dialog_aboutDesc3": "Tu trouveras de l'aide supplémentaire ici : {homepage}",
-  "dialog_overwriteGame": "Si tu commences une nouvelle partie en solo, la partie en cours sera supprimée.",
-
+  "dialog_discordGroup" : "Trouvez votre prochain adversaire aux quatre coins du monde ! Rejoignez notre groupe Discord pour trouver un adversaire ou partager votre invitation.",
   "dialog_whichGroundSize": "Quelle taille de plateau veux-tu ?",
   "dialog_groundSize5": "Niveau débutant, dure quelques minutes",
   "dialog_groundSize7": "La taille d'origine d'Entropy",
@@ -103,6 +101,15 @@
 
   "dialog_matchCreated": "Nouveau match {playId} créé.",
   "dialog_goToMatch": "Aller au match",
+
+  "dialog_experienceLevel": "Quel est votre niveau d'expérience dans ce jeu ? L'ordinateur vous accordera un avantage si vous n'êtes pas encore un expert.",
+  "dialog_experienceLevel_beginner": "Je n'ai jamais joué à ce jeu auparavant.",
+  "dialog_experienceLevel_intermediate": "Je connais le jeu et j'y ai déjà joué plusieurs fois.",
+  "dialog_experienceLevel_expert": "Je suis un expert – ne me faites pas de cadeau !",
+
+  "experienceLevel_beginner": "Débutant",
+  "experienceLevel_intermediate": "Avancé",
+  "experienceLevel_expert": "Expert",
 
   "gameTitle_againstComputer": "Partie solo",
   "gameTitle_alternate": "Partie solo alternée",
@@ -274,6 +281,16 @@
   "matchListGroup_wonMatches" : "Matches gagnés",
   "matchListGroup_lostMatches" : "Matches perdus",
   "matchListGroup_rejectedMatches" : "Invitations refusées",
+
+  "singlePlayList_title" : "Vos parties en solo",
+  "singlePlayList_nothingFound": "Aucune partie sauvegardée trouvée !",
+  "singlePlayList_errorDuringLoading" : "Impossible de charger les parties sauvegardées !",
+  "singlePlayList_sortBy" : "Trier les parties en solo par",
+  "singlePlayList_sortByCreatedAtTitle" : "Début de la partie",
+  "singlePlayList_sortByCreatedAtDesc" : "Date de début de la partie ; des plus anciennes aux plus récentes",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Jouées récemment",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "La partie en solo jouée le plus récemment s'affiche en premier",
+  "dialog_deleteSinglePlay": "Êtes-vous sûr de vouloir supprimer ce jeu solo ? Après suppression, vous ne pourrez plus y jouer !",
 
   "messaging_sendYourMove": "Envoie ta demande ou ton coup à ton adversaire.",
   "messaging_sendYourMoveAsMessage": "Comme message",

@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Загрузка игры...",
   "dialog_initGame" : "Создание новой игры...",
-  "dialog_quitTheApp" : "Хочешь выйти из приложения?",
   "dialog_aboutDesc1": "Клон игры Entropy",
   "dialog_aboutDesc2": "Загляни на {homepage}, чтобы посмотреть код, сообщить об ошибках или поставить звёздочку!",
   "dialog_aboutDesc3": "Дополнительную помощь можно найти здесь: {homepage}",
-  "dialog_overwriteGame": "Если начать новую одиночную игру, текущая игра будет стёрта.",
+  "dialog_discordGroup" : "Найдите себе соперника в любой точке мира! Присоединяйтесь к нашей группе в Discord — там можно найти оппонента или поделиться своим приглашением.",
 
   "dialog_whichGroundSize": "На каком размере поля ты хочешь играть?",
   "dialog_groundSize5": "Уровень для новичков, займёт пару минут",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "Создан новый матч {playId}.",
   "dialog_goToMatch": "Перейти к матчу",
+
+  "dialog_experienceLevel": "Насколько хорошо вы знакомы с этой игрой? Компьютер предоставит вам преимущество, если вы еще не эксперт.",
+  "dialog_experienceLevel_beginner": "Я никогда раньше не играл в эту игру.",
+  "dialog_experienceLevel_intermediate": "Я знаком с игрой и уже играл в нее несколько раз.",
+  "dialog_experienceLevel_expert": "Я — настоящий эксперт: не щадите меня!",
+
 
   "gameTitle_againstComputer": "Одиночная игра",
   "gameTitle_alternate": "Одиночная игра по очереди",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches" : "Выигранные матчи",
   "matchListGroup_lostMatches" : "Проигранные матчи",
   "matchListGroup_rejectedMatches" : "Отклонённые приглашения",
+
+  "singlePlayList_title" : "Ваши одиночные игры",
+  "singlePlayList_nothingFound": "Сохраненные игры не найдены!",
+  "singlePlayList_errorDuringLoading" : "Не удалось загрузить сохраненные игры!",
+  "singlePlayList_sortBy" : "Сортировать одиночные игры по",
+  "singlePlayList_sortByCreatedAtTitle" : "Начало игры",
+  "singlePlayList_sortByCreatedAtDesc" : "Время начала игры; сначала самые старые",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Недавно запущенные",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Последние запущенные одиночные игры — в начале списка",
+  "dialog_deleteSinglePlay": "Вы уверены, что хотите удалить эту однопользовательскую игру? После удаления вы больше не сможете в нее играть!",
 
   "messaging_sendYourMove": "Отправь свой запрос или ход сопернику.",
   "messaging_sendYourMoveAsMessage": "Как сообщение",

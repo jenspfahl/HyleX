@@ -146,9 +146,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dialog_initGame => 'Yeni oyun başlatılıyor ...';
 
   @override
-  String get dialog_quitTheApp => 'Uygulamadan çıkmak istiyor musunuz?';
-
-  @override
   String get dialog_aboutDesc1 => 'Bir Entropy klonu';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Yeni bir tek oyunculu oyuna başlandığında, mevcut tek oyunculu oyun silinecektir.';
+  String get dialog_discordGroup => 'Rakip mi arıyorsun? Discord grubumuza katıl, kendine bir rakip bul ya da davetini paylaş.';
 
   @override
   String get dialog_whichGroundSize => 'Hangi oyun alanı boyutunda oynamak istersiniz?';
@@ -286,6 +283,27 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Maça Git';
+
+  @override
+  String get dialog_experienceLevel => 'Bu oyunda ne kadar deneyimlisin? Henüz uzman değilsen, bilgisayar sana bir avantaj sağlayacaktır.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Bu oyunu daha önce hiç oynamadım.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Oyunu biliyorum ve daha önce birkaç kez oynadım.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Ben bir uzmanım; bana karşı hiç acıma!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Tek Oyunculu';
@@ -785,6 +803,33 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Reddedilen Maç Davetleri';
+
+  @override
+  String get singlePlayList_title => 'Tek Oyunculu Oyunlarınız';
+
+  @override
+  String get singlePlayList_nothingFound => 'Kayıtlı oyun bulunamadı!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Kayıtlı oyunlar yüklenemedi!';
+
+  @override
+  String get singlePlayList_sortBy => 'Tek oyunculu oyunları şuna göre sırala:';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Oyun Başlangıcı';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Oyunun başladığı zaman; en eskiden yeniye';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Son Oynananlar';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'En son oynanan tek oyunculu oyun en üstte görünür';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Bu tek oyunculu oyunu kaldırmak istediğinizden emin misiniz? Kaldırdıktan sonra artık oynayamayacaksınız!';
 
   @override
   String get messaging_sendYourMove => 'Talebinizi veya hamlenizi rakibinize gönderin.';

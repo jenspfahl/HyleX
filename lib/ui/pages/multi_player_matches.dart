@@ -134,7 +134,7 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
         ),
         body: SafeArea(
           child: FutureBuilder<List<PlayHeader>>(
-              future: StorageService().loadAllPlayHeaders(),
+              future: StorageService().loadAllMultiPlayHeaders(),
               builder: (BuildContext context,
                   AsyncSnapshot<List<PlayHeader>> snapshot) {
                 if (snapshot.hasData && snapshot.data!.isNotEmpty) {
@@ -369,7 +369,7 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                               child: Container(
                               //  color: Colors.red,
                                 child: Html(
-                                    data: " " + playHeader.getTitle(l10n, showOpponentDetails: _sortOrder != SortOrder.BY_OPPONENT, asHtml: true),
+                                    data: " " + playHeader.getTitle(l10n, languageCode, showDetails: _sortOrder != SortOrder.BY_OPPONENT, asHtml: true),
                                     style: {
                                       "p": Style(
                                           fontSize: FontSize(16),
@@ -443,7 +443,7 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                                       : l10n.dialog_deleteOngoingMatch(playHeader.getReadablePlayId()),
                                   l10n, () {
                                 setState(() {
-                                  StorageService().deletePlayHeaderAndPlay(playHeader.playId);
+                                  StorageService().deleteMultiPlayHeaderAndPlay(playHeader.playId);
                                 });
                               });
                             }, icon: Icon(Icons.delete)),
@@ -521,7 +521,7 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
     final l10n = AppLocalizations.of(context)!;
 
     await showProgressDialog(l10n.dialog_loadingGame);
-    final play = await StorageService().loadPlayFromHeader(header);
+    final play = await StorageService().loadMultiPlayFromHeader(header);
     Navigator.push(context,
         MaterialPageRoute(builder: (context) {
           return HyleXGround(

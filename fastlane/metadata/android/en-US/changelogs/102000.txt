@@ -1,0 +1,4 @@
+* add handicap for beginners
+* support many single play games
+* add Discord channel invitation link
+* fix restore backup files

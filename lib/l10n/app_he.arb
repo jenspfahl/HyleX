@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "טוען משחק ...",
   "dialog_initGame": "מאתחל משחק חדש ...",
-  "dialog_quitTheApp": "האם ברצונך לסגור את האפליקציה?",
   "dialog_aboutDesc1": "שיבוט של המשחק Entropy",
   "dialog_aboutDesc2": "בקר ב-{homepage} כדי לראות את הקוד, לדווח על באגים ולהעניק כוכבים!",
   "dialog_aboutDesc3": "לעזרה נוספת לחץ כאן: {homepage}",
-  "dialog_overwriteGame": "התחלת משחק יחיד חדש תמחק את המשחק הנוכחי.",
+  "dialog_discordGroup" : "רוצים למצוא יריב? הצטרפו לקבוצת הדיסקורד שלנו כדי למצוא יריב או שתפו את ההזמנה שלכם.",
 
   "dialog_whichGroundSize": "באיזה גודל לוח תרצה לשחק?",
   "dialog_groundSize5": "רמת מתחילים, לוקח מספר דקות",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "משחק חדש {playId} נוצר.",
   "dialog_goToMatch": "עבור למשחק",
+
+  "dialog_experienceLevel": "כמה מנוסה אתה במשחק הזה? המחשב נותן לך יתרון אם אתה עדיין לא מומחה.",
+  "dialog_experienceLevel_beginner": "מעולם לא שיחקתי במשחק הזה קודם.",
+  "dialog_experienceLevel_intermediate": "אני מכיר את המשחק ושיחקתי בו מספר פעמים.",
+  "dialog_experienceLevel_expert": "אני מומחה הייל - אל תתאפקו!",
+
 
   "gameTitle_againstComputer": "שחקן יחיד",
   "gameTitle_alternate": "משחק יחיד לסירוגין",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches": "משחקים שניצחת",
   "matchListGroup_lostMatches": "משחקים שהפסדת",
   "matchListGroup_rejectedMatches": "הזמנות למשחק שנדחו",
+
+  "singlePlayList_title" : "המשחקים שלך לשחקן יחיד",
+  "singlePlayList_nothingFound": "לא נמצאו משחקים שמורים!",
+  "singlePlayList_errorDuringLoading" : "לא ניתן לטעון משחקים שמורים!",
+  "singlePlayList_sortBy" : "מיין משחקים לשחקן יחיד לפי",
+  "singlePlayList_sortByCreatedAtTitle" : "תחילת המשחק",
+  "singlePlayList_sortByCreatedAtDesc" : "המועד שבו המשחק התחיל; מהישן ביותר לחדש ביותר",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "שוחקו לאחרונה",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "המשחק לשחקן יחיד ששוחק לאחרונה מופיע בראש הרשימה",
+  "dialog_deleteSinglePlay": "האם אתה בטוח שברצונך להסיר את משחק היחיד הזה? לאחר ההסרה, לא תוכל עוד לשחק בו!",
 
   "messaging_sendYourMove": "שלח את הבקשה או המהלך שלך ליריב.",
   "messaging_sendYourMoveAsMessage": "כהודעה",

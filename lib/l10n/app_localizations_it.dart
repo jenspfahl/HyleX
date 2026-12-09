@@ -146,9 +146,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get dialog_initGame => 'Inizializzazione nuova partita ...';
 
   @override
-  String get dialog_quitTheApp => 'Vuoi uscire dall\'app?';
-
-  @override
   String get dialog_aboutDesc1 => 'Un clone di Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Se inizi una nuova partita singola, quella attuale verrà cancellata.';
+  String get dialog_discordGroup => 'Trova il tuo prossimo avversario in tutto il mondo! Unisciti al nostro gruppo Discord per cercare un avversario o condividere il tuo invito.';
 
   @override
   String get dialog_whichGroundSize => 'Su che dimensione del tabellone vuoi giocare?';
@@ -286,6 +283,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Vai al match';
+
+  @override
+  String get dialog_experienceLevel => 'Quanto sei esperto in questo gioco? Il computer ti offrirà un vantaggio se non sei ancora un esperto.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Non ho mai giocato a questo gioco prima d\'ora.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Conosco il gioco e ci ho già giocato diverse volte.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Sono un esperto: non risparmiarmi!';
+
+  @override
+  String get experienceLevel_beginner => 'Principiante';
+
+  @override
+  String get experienceLevel_intermediate => 'Avanzato';
+
+  @override
+  String get experienceLevel_expert => 'Esperto';
 
   @override
   String get gameTitle_againstComputer => 'Partita singola';
@@ -785,6 +803,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Inviti rifiutati';
+
+  @override
+  String get singlePlayList_title => 'Le tue partite in modalità singolo giocatore';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nessuna partita salvata trovata!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Impossibile caricare le partite salvate!';
+
+  @override
+  String get singlePlayList_sortBy => 'Ordina le partite in modalità singolo giocatore per';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Inizio partita';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Momento in cui è iniziata la partita; dalla più datata';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Giocate di recente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partita in modalità singolo giocatore giocata più di recente appare in cima';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Sei sicuro di voler rimuovere questo gioco per giocatore singolo? Dopo la rimozione, non potrai più giocarci!';
 
   @override
   String get messaging_sendYourMove => 'Invia la tua richiesta o la tua mossa al tuo avversario.';

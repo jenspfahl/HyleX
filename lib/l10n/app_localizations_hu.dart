@@ -146,9 +146,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get dialog_initGame => 'Új játék inicializálása ...';
 
   @override
-  String get dialog_quitTheApp => 'Be szeretnéd zárni az alkalmazást?';
-
-  @override
   String get dialog_aboutDesc1 => 'Egy Entropy-klón';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Ha új egyjátékos játékot indítasz, a jelenlegi egyjátékos játékod törlődik.';
+  String get dialog_discordGroup => 'Találj ellenfelet a világ bármely pontjáról! Csatlakozz Discord-csoportunkhoz, keress ellenfelet, vagy oszd meg a meghívódat.';
 
   @override
   String get dialog_whichGroundSize => 'Milyen játéktér-méreten szeretnél játszani?';
@@ -286,6 +283,27 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Ugrás a mérkőzésre';
+
+  @override
+  String get dialog_experienceLevel => 'Mennyire vagy tapasztalt ebben a játékban? A számítógép előnyt ad, ha még nem vagy szakértő.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Még soha nem játszottam ezzel a játékkal.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Ismerem a játékot, és már többször is játszottam vele.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Hyle szakértő vagyok – ne fogd vissza magad!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Egyjátékos mód';
@@ -785,6 +803,33 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Elutasított meghívások';
+
+  @override
+  String get singlePlayList_title => 'Egyjátékos játékaid';
+
+  @override
+  String get singlePlayList_nothingFound => 'Nem található mentett játék!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Nem sikerült betölteni a mentett játékokat!';
+
+  @override
+  String get singlePlayList_sortBy => 'Egyjátékos játékok rendezése:';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Játék kezdete';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'A játék kezdésének időpontja; a legrégebbi elöl';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Nemrég játszott';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'A legutóbb játszott egyjátékos játék kerül a lista élére';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Biztosan eltávolítod ezt az egyjátékos játékot? Az eltávolítás után többé nem fogod tudni játszani!';
 
   @override
   String get messaging_sendYourMove => 'Küldd el a kérésedet vagy a lépésedet az ellenfelednek.';

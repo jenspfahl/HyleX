@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "Henter spil ...",
   "dialog_initGame" : "Starter nyt spil ...",
-  "dialog_quitTheApp" : "Vil du lukke appen?",
   "dialog_aboutDesc1": "En Entropy-klon",
   "dialog_aboutDesc2": "Besøg {homepage} for at se koden, melde fejl eller give stjerner!",
   "dialog_aboutDesc3": "Du kan få mere hjælp her: {homepage}",
-  "dialog_overwriteGame": "Hvis du starter et nyt singleplayer-spil, bliver det nuværende spil slettet.",
+  "dialog_discordGroup" : "Find din næste modstander verden over! Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.",
 
   "dialog_whichGroundSize": "Hvilken størrelse spilleplade vil du spille på?",
   "dialog_groundSize5": "Begynderniveau, tager et par minutter",
@@ -103,6 +102,15 @@
 
   "dialog_matchCreated": "Nyt match {playId} oprettet.",
   "dialog_goToMatch": "Gå til match",
+
+  "dialog_experienceLevel": "Hvor erfaren er du i dette spil? Computeren giver dig en fordel, hvis du endnu ikke er ekspert.",
+  "dialog_experienceLevel_beginner": "Jeg har aldrig spillet dette spil før.",
+  "dialog_experienceLevel_intermediate": "Jeg kender spillet og har spillet det flere gange.",
+  "dialog_experienceLevel_expert": "Jeg er en Hyle-ekspert – hold dig ikke tilbage!",
+
+  "experienceLevel_beginner": "Begynder",
+  "experienceLevel_intermediate": "Mellemniveau",
+  "experienceLevel_expert": "Ekspert",
 
   "gameTitle_againstComputer": "Singleplayer",
   "gameTitle_alternate": "Skiftende singleplayer",
@@ -274,6 +282,16 @@
   "matchListGroup_wonMatches" : "Vundne matcher",
   "matchListGroup_lostMatches" : "Tabte matcher",
   "matchListGroup_rejectedMatches" : "Afviste invitationer",
+
+  "singlePlayList_title" : "Dine singleplayer-spil",
+  "singlePlayList_nothingFound": "Ingen gemte spil fundet!",
+  "singlePlayList_errorDuringLoading" : "Kunne ikke indlæse gemte spil!",
+  "singlePlayList_sortBy" : "Sortér singleplayer-spil efter",
+  "singlePlayList_sortByCreatedAtTitle" : "Spilstart",
+  "singlePlayList_sortByCreatedAtDesc" : "Tidspunktet, hvor spillet startede; ældste først",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Senest spillet",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Det senest spillede singleplayer-spil vises øverst",
+  "dialog_deleteSinglePlay": "Er du sikker på, at du vil fjerne dette singleplayer-spil? Efter fjernelse vil du ikke længere kunne spille det!",
 
   "messaging_sendYourMove": "Send din anmodning eller dit træk til din modstander.",
   "messaging_sendYourMoveAsMessage": "Som besked",

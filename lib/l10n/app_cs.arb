@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Načítání hry ...",
   "dialog_initGame": "Inicializace nové hry ...",
-  "dialog_quitTheApp": "Chcete ukončit aplikaci?",
   "dialog_aboutDesc1": "Klon hry Entropy",
   "dialog_aboutDesc2": "Navštivte {homepage}, kde si můžete prohlédnout kód, nahlásit chyby a udělit hvězdičky!",
   "dialog_aboutDesc3": "Další nápovědu naleznete zde: {homepage}",
-  "dialog_overwriteGame": "Pokud zahájíte novou hru jednoho hráče, aktuální hra jednoho hráče bude smazána.",
+  "dialog_discordGroup" : "Najděte si dalšího soupeře kdekoli na světě! Připojte se k naší skupině na Discordu, najděte si soupeře nebo sdílejte svou pozvánku.",
 
   "dialog_whichGroundSize": "Na jaké velikosti herního pole chcete hrát?",
   "dialog_groundSize5": "Úroveň pro začátečníky, trvá několik minut",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "Nový zápas {playId} byl vytvořen.",
   "dialog_goToMatch": "Přejít na zápas",
+
+  "dialog_experienceLevel": "Jak moc jste v této hře zkušení? Počítač vám dává výhodu, pokud ještě nejste expertem.",
+  "dialog_experienceLevel_beginner": "Tuto hru jsem nikdy předtím nehrál.",
+  "dialog_experienceLevel_intermediate": "Hru znám a hrál jsem ji několikrát.",
+  "dialog_experienceLevel_expert": "Jsem expert na Hyle – neváhejte!",
+
 
   "gameTitle_againstComputer": "Hra jednoho hráče",
   "gameTitle_alternate": "Střídavá hra jednoho hráče",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches": "Vyhrané zápasy",
   "matchListGroup_lostMatches": "Prohrané zápasy",
   "matchListGroup_rejectedMatches": "Odmítnuté pozvánky k zápasu",
+
+  "singlePlayList_title" : "Vaše hry pro jednoho hráče",
+  "singlePlayList_nothingFound": "Nebyly nalezeny žádné uložené hry!",
+  "singlePlayList_errorDuringLoading" : "Uložené hry se nepodařilo načíst!",
+  "singlePlayList_sortBy" : "Seřadit hry pro jednoho hráče podle",
+  "singlePlayList_sortByCreatedAtTitle" : "Začátek hry",
+  "singlePlayList_sortByCreatedAtDesc" : "Čas zahájení hry; od nejstarších",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Nedávno hrané",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "Nejnověji hraná hra pro jednoho hráče se zobrazí nahoře",
+  "dialog_deleteSinglePlay": "Opravdu chcete tuto hru pro jednoho hráče odstranit? Po odstranění ji již nebudete moci hrát!",
 
   "messaging_sendYourMove": "Pošlete svou žádost nebo tah svému soupeři.",
   "messaging_sendYourMoveAsMessage": "Jako zprávu",

@@ -12,6 +12,7 @@ import 'package:hyle_x/service/PreferenceService.dart';
 import 'package:hyle_x/service/StorageService.dart';
 import 'package:hyle_x/ui/pages/multi_player_matches.dart';
 import 'package:hyle_x/ui/pages/remotetest/remote_test_widget.dart';
+import 'package:hyle_x/ui/pages/single_player_matches.dart';
 import 'package:hyle_x/ui/pages/start_page.dart';
 import 'package:hyle_x/utils/dates.dart';
 import 'package:hyle_x/utils/fortune.dart';
@@ -173,6 +174,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
         debugPrint("update UI");
       });
       globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
+      globalSinglePlayerMatchesKey.currentState?.playHeaderChanged();
     }
   }
 
@@ -205,18 +207,10 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                   leadingWidth: 25,
                   title: GestureDetector(
                     onTap: () {
-                      showAlertDialog(_getGameTitle(), icon: null);
-                    },
-                    onLongPress: () {
-                      if (isDebug) {
-                        final fullPlayAsUrl = gameEngine.getFullPlayAsUrl();
-                        showAlertDialog(fullPlayAsUrl, icon: null);
-                        debugPrint(fullPlayAsUrl);
-                        debugPrint(fullPlayAsUrl.length.toString());
-                      }
+                      showAlertDialog(_getGameTitle(true), icon: null);
                     },
                     child: Text(
-                      _getGameTitle(),
+                      _getGameTitle(false),
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
                   ),
                   actions: [
@@ -400,7 +394,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                     ),
                     if (gameEngine.play.isMultiplayerPlay)
                       PopupMenuButton<int>(
-                        onSelected: (item) {
+                        onSelected: (item) async {
                           if (item == 0) {
                             _showGameDetails(gameEngine.play, gameEngine.user);
                           }
@@ -420,18 +414,23 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                                 header: gameEngine.play.header);
                           }
                           else if (item == 4) {
-                            confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
-                              final latestSnapshot = await StorageService().loadPlayFromHeader(gameEngine.play.header, asSnapshot: true);
-                              if (latestSnapshot != null) {
+                            final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
+                            if (latestSnapshot != null) {
+                              confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
                                 await StorageService().savePlay(latestSnapshot);
                                 gameEngine.play = latestSnapshot;
                                 setState(() {});
                                 toastInfo(context, l10n.done);
-                              }
-                              else {
-                                showAlertDialog("No last state to use to repair current state!");
-                              }
-                            }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
+
+                              }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
+                            }
+                            else {
+                              showAlertDialog("No last state to use to repair current state!");
+                            }
+                          }
+                          else if (item == 5) {
+                            MessageService().sendFullStateMessage(
+                                gameEngine.play, widget.user, () => context, showAllOptions: true);
                           }
                         },
                         itemBuilder: (context) => [
@@ -444,8 +443,10 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                           if (gameEngine.play.header.props[HeaderProps.rememberMessageReading] != null
                               && !gameEngine.play.isGameOver())
                             PopupMenuItem<int>(value: 3, child: Text(l10n.matchMenu_showReadingOptions)),
-                          if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal)
+                          if (gameEngine.play.lastMoveFromJournal != null && !gameEngine.play.header.state.isFinal && gameEngine.isBoardLocked())
                             PopupMenuItem<int>(value: 4, child: Text(l10n.matchMenu_redoLastMessage)),
+                          if (isDebug && gameEngine.play.journal.isNotEmpty)
+                            PopupMenuItem<int>(value: 5, child: Text("Share full match state")),
                         ],
                       ),
                   ],
@@ -557,15 +558,12 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     );
   }
 
-  String _getGameTitle() {
+  String _getGameTitle(bool showDetails) {
 
-    return gameEngine.play.isMultiplayerPlay
-                        ? gameEngine.play.header.getTitle(l10n)
-                        : gameEngine.play.isFullAutomaticPlay
-                          ? l10n.gameTitle_automatic
-                          : gameEngine.play.isBothSidesSinglePlay
-                            ? l10n.gameTitle_alternate
-                            : l10n.gameTitle_againstComputer;
+    final currentLocale = Localizations.localeOf(context);
+    final languageCode = currentLocale.languageCode;
+
+    return gameEngine.play.header.getTitle(l10n, languageCode, showDetails: showDetails);
   }
 
   Widget _buildJournalEvent((int, Move) e) {

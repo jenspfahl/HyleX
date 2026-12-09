@@ -146,9 +146,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dialog_initGame => 'Initialisation d\'une nouvelle partie...';
 
   @override
-  String get dialog_quitTheApp => 'Tu veux quitter l\'application ?';
-
-  @override
   String get dialog_aboutDesc1 => 'Un clone d\'Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Si tu commences une nouvelle partie en solo, la partie en cours sera supprimée.';
+  String get dialog_discordGroup => 'Trouvez votre prochain adversaire aux quatre coins du monde ! Rejoignez notre groupe Discord pour trouver un adversaire ou partager votre invitation.';
 
   @override
   String get dialog_whichGroundSize => 'Quelle taille de plateau veux-tu ?';
@@ -286,6 +283,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Aller au match';
+
+  @override
+  String get dialog_experienceLevel => 'Quel est votre niveau d\'expérience dans ce jeu ? L\'ordinateur vous accordera un avantage si vous n\'êtes pas encore un expert.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Je n\'ai jamais joué à ce jeu auparavant.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Je connais le jeu et j\'y ai déjà joué plusieurs fois.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Je suis un expert – ne me faites pas de cadeau !';
+
+  @override
+  String get experienceLevel_beginner => 'Débutant';
+
+  @override
+  String get experienceLevel_intermediate => 'Avancé';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Partie solo';
@@ -785,6 +803,33 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Invitations refusées';
+
+  @override
+  String get singlePlayList_title => 'Vos parties en solo';
+
+  @override
+  String get singlePlayList_nothingFound => 'Aucune partie sauvegardée trouvée !';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Impossible de charger les parties sauvegardées !';
+
+  @override
+  String get singlePlayList_sortBy => 'Trier les parties en solo par';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Début de la partie';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Date de début de la partie ; des plus anciennes aux plus récentes';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Jouées récemment';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partie en solo jouée le plus récemment s\'affiche en premier';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Êtes-vous sûr de vouloir supprimer ce jeu solo ? Après suppression, vous ne pourrez plus y jouer !';
 
   @override
   String get messaging_sendYourMove => 'Envoie ta demande ou ton coup à ton adversaire.';

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:hyle_x/model/common.dart';
 
 import '../model/play.dart';
 import '../model/user.dart';
@@ -46,21 +45,25 @@ class StorageService {
   Future<bool> savePlay(Play play, {bool asSnapshot = false}) async {
     if (enableMocking) return Future.value(true);
 
-    final headerKey = play.multiPlay
-        ? _getPlayHeaderKey(play.header.playId, asSnapshot)
-        : PreferenceService.DATA_CURRENT_PLAY_HEADER;
+    if (play.multiPlay) {
+      final results = await Future.wait([
+        _saveRawPlayHeader(_getPlayHeaderKeyForMultiPlay(play.header.playId, asSnapshot), play.header),
+        _saveRawPlay(_getPlayKeyForMultiPlay(play.header.playId, asSnapshot), play),
+      ]);
 
-    final key = play.multiPlay
-        ? _getPlayKey(play.header.playId, asSnapshot)
-        : PreferenceService.DATA_CURRENT_PLAY;
+      return !results.any((e) => !e);
+    }
+    else {
+      final results = await Future.wait([
+        _saveRawPlayHeader(PreferenceService.DATA_CURRENT_PLAY_HEADER, play.header),
+        _saveRawPlay(PreferenceService.DATA_CURRENT_PLAY, play),
+        _saveRawPlayHeader(_getPlayHeaderKeyForSinglePlay(play.header.playId), play.header),
+        _saveRawPlay(_getPlayKeyForSinglePlay(play.header.playId), play),
+      ]);
 
+      return !results.any((e) => !e);
+    }
 
-    final results = await Future.wait([
-        _saveRawPlayHeader(headerKey, play.header),
-        _saveRawPlay(key, play),
-    ]);
-
-    return !results.any((e) => !e);
   }
 
   Future<bool> _saveRawPlay(String key, Play play) {
@@ -70,15 +73,24 @@ class StorageService {
     return PreferenceService().setString(key, jsonToSave);
   }
 
-  Future<bool> savePlayHeader(PlayHeader header) async {
+  Future<bool> saveMultiPlayHeader(PlayHeader header) async {
     if (enableMocking) return Future.value(true);
 
-    final key = _getPlayHeaderKey(header.playId, false);
+    final key = _getPlayHeaderKeyForMultiPlay(header.playId, false);
     var saved = await _saveRawPlayHeader(key, header);
 
     globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
 
     return saved;
+  }
+
+  Future<Play?> loadSinglePlayFromHeader(PlayHeader header) async {
+    if (enableMocking) return Future.value(null);
+
+    final play = await _loadPlay(_getPlayKeyForSinglePlay(header.playId));
+    if (play == null) return null;
+    play.header = header;
+    return play;
   }
 
   Future<Play?> loadCurrentSinglePlay() async {
@@ -91,59 +103,77 @@ class StorageService {
     return play;
   }
 
-  Future<PlayHeader?> loadPlayHeader(String playId) async {
+  Future<List<PlayHeader>> loadAllSinglePlayHeaders() async {
+    if (enableMocking) return Future.value([]);
+
+    debugPrint("Load all single headers");
+    final keys = await PreferenceService().getKeysWithPrefix(PreferenceService.DATA_CURRENT_PLAY_HEADER + "/");
+
+    if (keys.isEmpty) {
+      return Future.value(<PlayHeader>[]);
+    }
+    final futures = keys
+        .map((key) => _loadPlayHeader(key));
+
+    final headers = await Future.wait(futures);
+
+    return headers.nonNulls.where((header) => !header.state.isFinal).toList();
+
+  }
+
+  Future<int> getAmountSinglePlays() async {
+    if (enableMocking) return Future.value(0);
+
+    final keys = await PreferenceService().getKeysWithPrefix(PreferenceService.DATA_CURRENT_PLAY_HEADER + "/"); // add / to ignore current
+    debugPrint("xxxx $keys");
+    return keys.length;
+  }
+
+  Future<PlayHeader?> loadMultiPlayHeader(String playId, {bool asSnapshot = false}) async {
     if (enableMocking) return Future.value(null);
 
-    final key = _getPlayHeaderKey(playId, false);
+    final key = _getPlayHeaderKeyForMultiPlay(playId, asSnapshot);
     return _loadPlayHeader(key);
   }
 
-  Future<Play?> loadPlayFromHeader(PlayHeader header, {bool asSnapshot = false}) async {
+  Future<Play?> loadMultiPlayFromHeader(PlayHeader header, {bool asSnapshot = false}) async {
     if (enableMocking) return Future.value(null);
 
-    debugPrint("Load play from header $header");
-    final reloadedHeader = await _loadPlayHeader(_getPlayHeaderKey(header.playId, asSnapshot));
+    debugPrint("Load multiplay from header $header");
+    final reloadedHeader = await _loadPlayHeader(_getPlayHeaderKeyForMultiPlay(header.playId, asSnapshot));
     if (reloadedHeader == null) {
       return Future.value(null);
     }
-    final play = await _loadPlay(_getPlayKey(header.playId, asSnapshot));
+    final play = await _loadPlay(_getPlayKeyForMultiPlay(header.playId, asSnapshot));
     play?.header = reloadedHeader;
     return play;
   }
 
-  Future<List<PlayHeader>> loadAllPlayHeaders() async {
+  Future<List<PlayHeader>> loadAllMultiPlayHeaders() async {
     if (enableMocking) return Future.value([]);
 
-    debugPrint("Load all headers");
+    debugPrint("Load all multiplay headers");
     final keys = await PreferenceService().getKeysWithPrefix(PreferenceService.DATA_PLAY_HEADER_PREFIX);
 
     if (keys.isEmpty) {
       return Future.value(<PlayHeader>[]);
     }
     final futures = keys
-        .map((key) => PreferenceService().getString(key));
+        .map((key) => _loadPlayHeader(key));
 
-    final values = await Future.wait(futures);
+    final headers = await Future.wait(futures);
 
-    return values
-        .where((value) => value != null)
-        .map((json) {
-          final map = jsonDecode(json!);
-          _getPrettyJSONString(map);
-          return PlayHeader.fromJson(map);
-        })
-        .toList();
-
+    return headers.nonNulls.toList();
 
   }
 
-  Future<void> deletePlayHeaderAndPlay(String playId) async {
+  Future<void> deleteMultiPlayHeaderAndPlay(String playId) async {
     if (enableMocking) return Future.value(null);
 
-    final headerKey = _getPlayHeaderKey(playId, false);
-    final playKey = _getPlayKey(playId, false);
-    final headerSnapshotKey = _getPlayHeaderKey(playId, true);
-    final playSnapshotKey = _getPlayKey(playId, true);
+    final headerKey = _getPlayHeaderKeyForMultiPlay(playId, false);
+    final playKey = _getPlayKeyForMultiPlay(playId, false);
+    final headerSnapshotKey = _getPlayHeaderKeyForMultiPlay(playId, true);
+    final playSnapshotKey = _getPlayKeyForMultiPlay(playId, true);
 
     await Future.wait([
       PreferenceService().remove(headerKey),
@@ -160,11 +190,17 @@ class StorageService {
     return PreferenceService().setString(key, jsonToSave);
   }
 
-  String _getPlayKey(String playId, bool asSnapshot) => '${asSnapshot
+  String _getPlayHeaderKeyForSinglePlay(String playId) =>
+      '${PreferenceService.DATA_CURRENT_PLAY_HEADER}/$playId';
+
+  String _getPlayKeyForSinglePlay(String playId) =>
+      '${PreferenceService.DATA_CURRENT_PLAY}/$playId';
+
+  String _getPlayKeyForMultiPlay(String playId, bool asSnapshot) => '${asSnapshot
       ? PreferenceService.DATA_PLAY_SNAPSHOT_PREFIX
       : PreferenceService.DATA_PLAY_PREFIX}/$playId';
 
-  String _getPlayHeaderKey(String playId, bool asSnapshot) => '${asSnapshot
+  String _getPlayHeaderKeyForMultiPlay(String playId, bool asSnapshot) => '${asSnapshot
       ? PreferenceService.DATA_PLAY_SNAPSHOT_HEADER_PREFIX
       : PreferenceService.DATA_PLAY_HEADER_PREFIX}/$playId';
 
@@ -194,6 +230,22 @@ class StorageService {
   String _getPrettyJSONString(jsonObject){
     var encoder = const JsonEncoder.withIndent("     ");
     return encoder.convert(jsonObject);
+  }
+
+  Future<void> deleteSinglePlay(PlayHeader header) async {
+    await PreferenceService().remove(_getPlayKeyForSinglePlay(header.playId));
+    await PreferenceService().remove(_getPlayHeaderKeyForSinglePlay(header.playId));
+    final currentHeader = await _loadPlayHeader(PreferenceService.DATA_CURRENT_PLAY_HEADER);
+    debugPrint("xxx currentHeader=${currentHeader?.playId} == ${header.playId}");
+    if (currentHeader != null && currentHeader.playId == header.playId) {
+      await _deleteCurrentSinglePlay();
+    }
+  }
+
+
+  Future<void> _deleteCurrentSinglePlay() async {
+    await PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY);
+    await PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY_HEADER);
   }
 
 }

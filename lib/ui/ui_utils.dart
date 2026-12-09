@@ -2,8 +2,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:hyle_x/engine/game_engine.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import '../l10n/app_localizations.dart';
 import '../model/common.dart';

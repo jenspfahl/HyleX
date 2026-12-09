@@ -146,9 +146,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dialog_initGame => 'Ініціалізація нової гри ...';
 
   @override
-  String get dialog_quitTheApp => 'Ви хочете закрити додаток?';
-
-  @override
   String get dialog_aboutDesc1 => 'Клон гри Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Початок нової одиночної гри видалить поточну одиночну гру.';
+  String get dialog_discordGroup => 'Знайдіть свого наступного суперника в будь-якому куточку світу! Приєднуйтесь до нашої групи в Discord, щоб знайти опонента або поділитися своїм запрошенням.';
 
   @override
   String get dialog_whichGroundSize => 'На полі якого розміру ви хочете грати?';
@@ -286,6 +283,27 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Перейти до матчу';
+
+  @override
+  String get dialog_experienceLevel => 'Наскільки ви досвідчені в цій грі? Комп\'ютер дає вам перевагу, якщо ви ще не експерт.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Я ніколи раніше не грав у цю гру.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Я знаю цю гру і грав у неї кілька разів.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Я експерт з Hyle – не зволікайте!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Одиночна гра';
@@ -785,6 +803,33 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Відхилені запрошення на матч';
+
+  @override
+  String get singlePlayList_title => 'Ваші однокористувацькі ігри';
+
+  @override
+  String get singlePlayList_nothingFound => 'Збережених ігор не знайдено!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Не вдалося завантажити збережені ігри!';
+
+  @override
+  String get singlePlayList_sortBy => 'Сортувати однокористувацькі ігри за';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Початок гри';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Час початку гри; спочатку найстаріші';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Нещодавно зіграні';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Останні зіграні однокористувацькі ігри відображаються зверху';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Ви впевнені, що хочете видалити цю однокористувацьку гру? Після видалення ви більше не зможете в неї грати!';
 
   @override
   String get messaging_sendYourMove => 'Надішліть свій запит або хід супернику.';

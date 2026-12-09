@@ -48,11 +48,10 @@
 
   "dialog_loadingGame" : "جاري تحميل اللعبة ...",
   "dialog_initGame" : "جاري بدء لعبة جديدة ...",
-  "dialog_quitTheApp" : "عايز تقفل التطبيق؟",
   "dialog_aboutDesc1": "نسخة مستوحاة من لعبة Entropy",
   "dialog_aboutDesc2": "زور {homepage} عشان تشوف الكود، تبلغ عن مشكلة أو تدينا نجمة!",
   "dialog_aboutDesc3": "تقدر تلاقي مساعدة أكتر هنا: {homepage}",
-  "dialog_overwriteGame": "إذا بدأت لعبة فردية جديدة، اللعبة الحالية هتتمسح.",
+  "dialog_discordGroup" : "اعثر على خصمك القادم من أي مكان في العالم! انضم إلى مجموعتنا على Discord للعثور على خصم أو لمشاركة دعوتك.",
 
   "dialog_whichGroundSize": "عايز تلعب على ساحة بحجم كام؟",
   "dialog_groundSize5": "مستوى المبتدئين، بتاخد كام دقيقة بس",
@@ -103,6 +102,11 @@
 
   "dialog_matchCreated": "تم إنشاء مباراة جديدة {playId}.",
   "dialog_goToMatch": "الذهاب إلى المباراة",
+
+  "dialog_experienceLevel": "ما مدى خبرتك في هذه اللعبة؟ سيمنحك الحاسوب أفضلية إذا لم تكن خبيراً بعد.",
+  "dialog_experienceLevel_beginner": "لم ألعب هذه اللعبة من قبل.",
+  "dialog_experienceLevel_intermediate": "أعرف اللعبة وقد لعبتها عدة مرات.",
+  "dialog_experienceLevel_expert": "أنا خبير في هذه اللعبة - لا تترفق بي!",
 
   "gameTitle_againstComputer": "لعب فردي",
   "gameTitle_alternate": "لعب فردي متبادل",
@@ -255,6 +259,16 @@
   "matchMenu_lastActivity": "آخر نشاط في",
   "matchMenu_finishedAt": "انتهت في",
   "matchMenu_status": "حالة اللعبة",
+
+  "singlePlayList_title" : "ألعابك الفردية",
+  "singlePlayList_nothingFound": "لم يتم العثور على ألعاب محفوظة!",
+  "singlePlayList_errorDuringLoading" : "تعذر تحميل الألعاب المحفوظة!",
+  "singlePlayList_sortBy" : "ترتيب الألعاب الفردية حسب",
+  "singlePlayList_sortByCreatedAtTitle" : "بدء اللعبة",
+  "singlePlayList_sortByCreatedAtDesc" : "وقت بدء اللعبة؛ الأقدم أولاً",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "لُعبت مؤخراً",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى",
+  "dialog_deleteSinglePlay": "هل أنت متأكد من رغبتك في إزالة لعبة اللاعب الفردي هذه؟ بعد الإزالة، لن تتمكن من لعبها بعد الآن!",
 
   "matchList_title" : "مبارياتك",
   "matchList_nothingFound": "مافيش أي ألعاب محفوظة هنا!",

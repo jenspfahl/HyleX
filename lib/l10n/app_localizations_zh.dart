@@ -146,9 +146,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dialog_initGame => '正在初始化新游戏...';
 
   @override
-  String get dialog_quitTheApp => '想退出应用吗？';
-
-  @override
   String get dialog_aboutDesc1 => '一个 Entropy 游戏克隆版';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => '开始新的单人游戏会把当前的单人游戏进度顶掉哦。';
+  String get dialog_discordGroup => '想找对手吗？加入我们的 Discord 群组，寻找对手或分享你的邀请链接。';
 
   @override
   String get dialog_whichGroundSize => '你想在多大的棋盘上玩？';
@@ -286,6 +283,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => '前往对局';
+
+  @override
+  String get dialog_experienceLevel => '你玩这个游戏的经验如何？如果你还不是专家，电脑会给你一些优势。';
+
+  @override
+  String get dialog_experienceLevel_beginner => '我以前从未玩过这个游戏。';
+
+  @override
+  String get dialog_experienceLevel_intermediate => '我了解这个游戏，并且玩过好几次。';
+
+  @override
+  String get dialog_experienceLevel_expert => '我是海尔专家——放马过来！';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => '单人游戏';
@@ -785,6 +803,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => '已拒绝的对局邀请';
+
+  @override
+  String get singlePlayList_title => '您的单人游戏';
+
+  @override
+  String get singlePlayList_nothingFound => '未找到存档！';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '无法加载存档！';
+
+  @override
+  String get singlePlayList_sortBy => '单人游戏排序方式';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => '游戏开始时间';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => '按游戏开始时间排序；最早开始的排在前面';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => '最近游玩';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => '最近游玩过的单人游戏排在最上方';
+
+  @override
+  String get dialog_deleteSinglePlay => '您确定要删除此单人游戏吗？删除后，您将无法再玩此游戏！';
 
   @override
   String get messaging_sendYourMove => '把你的请求或者走法发给对手。';

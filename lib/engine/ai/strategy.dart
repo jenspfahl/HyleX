@@ -27,11 +27,67 @@ abstract class Strategy {
   Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener);
 }
 
-class MinimaxStrategy extends Strategy {
-  MinimaxStrategy();
+class RandomStrategy extends Strategy {
+
+  late double skipMoveProbabilty;
+
+  RandomStrategy({required this.skipMoveProbabilty});
 
   @override
   Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
+    final currentRole = play.currentRole;
+
+    if (currentRole == Role.Chaos) {
+      final freeSpots = play.matrix.streamFreeSpots();
+      if (freeSpots.isEmpty || play.currentChip == null) {
+        return Move.skipped();
+      }
+      final where = freeSpots.first.where; // freeSports is already shuffled
+      debugPrint("AI: random move for ${currentRole.name} is place ${play.currentChip} on $where");
+      return Move.placed(play.currentChip!, where);
+    }
+    else { // Order
+
+      if (probabilityOf(skipMoveProbabilty)) {
+        debugPrint("AI: ${currentRole.name} randomly skipped");
+        return Move.skipped();
+      }
+      final occupiedSpotsWithFreeNeighbor = play.matrix.streamOccupiedSpots().where((spot) => spot.hasFreeNeighbor());
+      if (occupiedSpotsWithFreeNeighbor.isEmpty) {
+        debugPrint("AI: ${currentRole.name} nothing to move; skipped");
+        return Move.skipped();
+      }
+      final moves = _getPossibleMovesFor(play.matrix, occupiedSpotsWithFreeNeighbor.first).toList(); // occupiedSpots is already shuffled
+      if (moves.isEmpty) {
+        debugPrint("AI: ${currentRole.name} no possible move for ${occupiedSpotsWithFreeNeighbor.first}; skipped");
+        return Move.skipped();
+      }
+      moves.shuffle();
+      final move = moves.first;
+      if (move.from == move.to) {
+        debugPrint("AI: ${currentRole.name} nothing to move for $move; skipped");
+        return Move.skipped();
+      }
+      debugPrint("AI: random move for ${currentRole.name} is $move");
+      return move;
+    }
+  }
+
+}
+
+class MinimaxStrategy extends Strategy {
+
+  int? decreaseDepthBy;
+  bool? usePatternStrategy;
+
+  MinimaxStrategy({this.decreaseDepthBy, this.usePatternStrategy});
+
+  @override
+  Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
+
+    if (decreaseDepthBy != null) {
+      path.decreaseDepthBy(decreaseDepthBy!);
+    }
 
     final currentRole = play.currentRole;
     final currentChip = currentRole == Role.Order ? play.stock.getChipOfMostStock(): play.currentChip;
@@ -73,7 +129,7 @@ class MinimaxStrategy extends Strategy {
           Move move = message[1];
 
           // correct value for move to avoid common patterns
-          if (!move.skipped) {
+          if (usePatternStrategy != false && !move.skipped) {
             value = _simplePatternDetection(play, move, value);
           }
 
@@ -366,18 +422,6 @@ class MinimaxStrategy extends Strategy {
     }
   }
 
-
-  Iterable<Move> _getPossibleMovesFor(Matrix matrix, Spot from) {
-    return matrix.detectTraceForPossibleOrderMoves(from.where)
-        .map((to) => Move.moved(from.content!, from.where, to.where));
-  }
-
-  Iterable<Move> _getPossibleMovesForLandingOnAxisOf(Matrix matrix, Spot from, Coordinate lastWhere) {
-    return matrix.detectTraceForPossibleOrderMoves(from.where)
-        .where((to) => to.where.x == lastWhere.x ||to.where.y == lastWhere.y)
-        .map((to) => Move.moved(from.content!, from.where, to.where));
-  }
-
   _doMove(GameChip? currentChip, Matrix matrix, Move move) {
     if (move.isMove()) {
       matrix.move(move.from!, move.to!);
@@ -463,6 +507,19 @@ class MinimaxStrategy extends Strategy {
     var neighbor = moveTarget.getNeighbor(direction)?.getNeighbor(direction)?.getNeighbor(direction)?.getNeighbor(direction);
     return neighbor?.where != from?.where && neighbor?.content == chip;
   }
+}
+
+
+
+Iterable<Move> _getPossibleMovesFor(Matrix matrix, Spot from) {
+  return matrix.detectTraceForPossibleOrderMoves(from.where)
+      .map((to) => Move.moved(from.content!, from.where, to.where));
+}
+
+Iterable<Move> _getPossibleMovesForLandingOnAxisOf(Matrix matrix, Spot from, Coordinate lastWhere) {
+  return matrix.detectTraceForPossibleOrderMoves(from.where)
+      .where((to) => to.where.x == lastWhere.x ||to.where.y == lastWhere.y)
+      .map((to) => Move.moved(from.content!, from.where, to.where));
 }
 
 

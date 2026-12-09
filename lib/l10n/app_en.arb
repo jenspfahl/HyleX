@@ -50,11 +50,11 @@
   
   "dialog_loadingGame" : "Loading game ...",
   "dialog_initGame" : "Initialising new game ...",
-  "dialog_quitTheApp" : "Do you want to close the app?",
   "dialog_aboutDesc1" : "An Entropy clone",
   "dialog_aboutDesc2" : "Visit {homepage} to view the code, report bugs and give stars!",
   "dialog_aboutDesc3": "Further help can be found here: {homepage}",
-  "dialog_overwriteGame": "Starting a new game will delete an ongoing single game.",
+  "dialog_discordGroup" : "Find your next opponent around the globe! Join our Discord group and find an opponent or share your invitation.",
+
 
   "dialog_whichGroundSize": "What size playing field would you like to play on?",
   "dialog_groundSize5": "Beginners level, takes a couple of minutes",
@@ -104,6 +104,15 @@
 
   "dialog_matchCreated": "New match {playId} has been created.",
   "dialog_goToMatch": "Go to match",
+
+  "dialog_experienceLevel": "How experienced are you with this game? The computer will give you an advantage if you aren't an expert yet.",
+  "dialog_experienceLevel_beginner": "I have never played this game before.",
+  "dialog_experienceLevel_intermediate": "I am familiar with the game and have played it several times.",
+  "dialog_experienceLevel_expert": "I am an expert—don't go easy on me!",
+
+  "experienceLevel_beginner": "Beginner",
+  "experienceLevel_intermediate": "Advanced",
+  "experienceLevel_expert": "Expert",
 
   "gameTitle_againstComputer": "Single Game",
   "gameTitle_alternate": "Alternating Single Game",
@@ -282,6 +291,16 @@
   "matchListGroup_wonMatches" : "Won matches",
   "matchListGroup_lostMatches" : "Lost matches",
   "matchListGroup_rejectedMatches" : "Declined match invitations",
+
+  "singlePlayList_title" : "Your Single-Player Games",
+  "singlePlayList_nothingFound": "No saved games found!",
+  "singlePlayList_errorDuringLoading" : "Unable to load saved games!",
+  "singlePlayList_sortBy" : "Sort single-player games by",
+  "singlePlayList_sortByCreatedAtTitle" : "Game Start",
+  "singlePlayList_sortByCreatedAtDesc" : "The time the game began; oldest first",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Recently Played",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "The most recently played single-player game appears at the top",
+  "dialog_deleteSinglePlay": "Are you sure you want to remove this Single-Player game? After removal, you will no longer be able to play it!",
 
   "messaging_sendYourMove": "Send your request or move to your opponent.",
   "messaging_sendYourMoveAsMessage": "As message",

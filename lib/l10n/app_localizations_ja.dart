@@ -146,9 +146,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dialog_initGame => '新しいゲームを初期化中...';
 
   @override
-  String get dialog_quitTheApp => 'アプリを終了しますか？';
-
-  @override
   String get dialog_aboutDesc1 => 'Entropy（エントロピー）のクローンゲーム';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => '新しいシングルプレイゲームを開始すると、現在のシングルプレイゲームのデータは削除されます。';
+  String get dialog_discordGroup => '対戦相手をお探しですか？Discordグループに参加して対戦相手を見つけるか、招待リンクを共有しましょう。';
 
   @override
   String get dialog_whichGroundSize => 'どのサイズの盤面でプレイしますか？';
@@ -286,6 +283,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'マッチへ移動';
+
+  @override
+  String get dialog_experienceLevel => 'このゲームの経験はどのくらいですか？まだエキスパートでない場合は、コンピューターが有利にしてくれます。';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'このゲームは初めてです。';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'このゲームはよく知っていて、何度もプレイしています。';
+
+  @override
+  String get dialog_experienceLevel_expert => '私はハイルのエキスパートです。遠慮なくどうぞ！';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'シングルプレイ';
@@ -785,6 +803,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => '辞退された/した招待';
+
+  @override
+  String get singlePlayList_title => 'シングルプレイのゲーム';
+
+  @override
+  String get singlePlayList_nothingFound => '保存されたゲームは見つかりませんでした！';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '保存されたゲームを読み込めませんでした！';
+
+  @override
+  String get singlePlayList_sortBy => 'シングルプレイのゲームの並べ替え';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'ゲーム開始日時';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'ゲームを開始した日時（古い順）';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => '最近プレイしたゲーム';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'The most recently played single-player game appears at the top';
+
+  @override
+  String get dialog_deleteSinglePlay => '「このシングルプレイヤーゲームを削除してもよろしいですか？削除後はプレイできなくなります！';
 
   @override
   String get messaging_sendYourMove => 'リクエストまたはあなたの着手を対戦相手に送信します。';

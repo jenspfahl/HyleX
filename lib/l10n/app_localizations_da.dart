@@ -146,9 +146,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get dialog_initGame => 'Starter nyt spil ...';
 
   @override
-  String get dialog_quitTheApp => 'Vil du lukke appen?';
-
-  @override
   String get dialog_aboutDesc1 => 'En Entropy-klon';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Hvis du starter et nyt singleplayer-spil, bliver det nuværende spil slettet.';
+  String get dialog_discordGroup => 'Find din næste modstander verden over! Slut dig til vores Discord-gruppe for at finde en modstander, eller del din invitation.';
 
   @override
   String get dialog_whichGroundSize => 'Hvilken størrelse spilleplade vil du spille på?';
@@ -286,6 +283,27 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Gå til match';
+
+  @override
+  String get dialog_experienceLevel => 'Hvor erfaren er du i dette spil? Computeren giver dig en fordel, hvis du endnu ikke er ekspert.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Jeg har aldrig spillet dette spil før.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Jeg kender spillet og har spillet det flere gange.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Jeg er en Hyle-ekspert – hold dig ikke tilbage!';
+
+  @override
+  String get experienceLevel_beginner => 'Begynder';
+
+  @override
+  String get experienceLevel_intermediate => 'Mellemniveau';
+
+  @override
+  String get experienceLevel_expert => 'Ekspert';
 
   @override
   String get gameTitle_againstComputer => 'Singleplayer';
@@ -785,6 +803,33 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Afviste invitationer';
+
+  @override
+  String get singlePlayList_title => 'Dine singleplayer-spil';
+
+  @override
+  String get singlePlayList_nothingFound => 'Ingen gemte spil fundet!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Kunne ikke indlæse gemte spil!';
+
+  @override
+  String get singlePlayList_sortBy => 'Sortér singleplayer-spil efter';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Spilstart';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Tidspunktet, hvor spillet startede; ældste først';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Senest spillet';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Det senest spillede singleplayer-spil vises øverst';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Er du sikker på, at du vil fjerne dette singleplayer-spil? Efter fjernelse vil du ikke længere kunne spille det!';
 
   @override
   String get messaging_sendYourMove => 'Send din anmodning eller dit træk til din modstander.';

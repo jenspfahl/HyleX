@@ -146,9 +146,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dialog_initGame => 'Создание новой игры...';
 
   @override
-  String get dialog_quitTheApp => 'Хочешь выйти из приложения?';
-
-  @override
   String get dialog_aboutDesc1 => 'Клон игры Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Если начать новую одиночную игру, текущая игра будет стёрта.';
+  String get dialog_discordGroup => 'Найдите себе соперника в любой точке мира! Присоединяйтесь к нашей группе в Discord — там можно найти оппонента или поделиться своим приглашением.';
 
   @override
   String get dialog_whichGroundSize => 'На каком размере поля ты хочешь играть?';
@@ -286,6 +283,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Перейти к матчу';
+
+  @override
+  String get dialog_experienceLevel => 'Насколько хорошо вы знакомы с этой игрой? Компьютер предоставит вам преимущество, если вы еще не эксперт.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Я никогда раньше не играл в эту игру.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Я знаком с игрой и уже играл в нее несколько раз.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Я — настоящий эксперт: не щадите меня!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'Одиночная игра';
@@ -785,6 +803,33 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Отклонённые приглашения';
+
+  @override
+  String get singlePlayList_title => 'Ваши одиночные игры';
+
+  @override
+  String get singlePlayList_nothingFound => 'Сохраненные игры не найдены!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'Не удалось загрузить сохраненные игры!';
+
+  @override
+  String get singlePlayList_sortBy => 'Сортировать одиночные игры по';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Начало игры';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Время начала игры; сначала самые старые';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Недавно запущенные';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'Последние запущенные одиночные игры — в начале списка';
+
+  @override
+  String get dialog_deleteSinglePlay => 'Вы уверены, что хотите удалить эту однопользовательскую игру? После удаления вы больше не сможете в нее играть!';
 
   @override
   String get messaging_sendYourMove => 'Отправь свой запрос или ход сопернику.';

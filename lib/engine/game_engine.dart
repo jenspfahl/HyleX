@@ -14,12 +14,25 @@ import '../model/move.dart';
 import '../model/user.dart';
 import '../service/PreferenceService.dart';
 import '../service/StorageService.dart';
+import 'ai/ai.dart';
 import 'ai/strategy.dart';
 
+class PlayerAis {
+  Ai? chaosAi;
+  Ai? orderAi;
+
+
+  void init(User user) {
+    chaosAi = DefaultChaosAi(user);
+    orderAi = DefaultOrderAi(user);
+  }
+
+}
 abstract class GameEngine extends ChangeNotifier {
 
   User user;
   Play play;
+  PlayerAis playerAis = PlayerAis();
   BuildContext Function()? contextProvider;
   Function() handleGameOver;
 
@@ -173,9 +186,6 @@ abstract class GameEngine extends ChangeNotifier {
 
   resignGame();
 
-  String getFullPlayAsUrl() => FullStateMessage(play, user).serialize(user.userSeed).toUrl();
-
-
 }
 
 class SinglePlayerGameEngine extends GameEngine {
@@ -191,6 +201,7 @@ class SinglePlayerGameEngine extends GameEngine {
       ) : super(play, user, contextProvider, handleGameOver);
 
   void startGame() {
+    playerAis.init(user);
     play.automaticPlayPaused = false;
     _thinkOrWait();
   }
@@ -221,8 +232,7 @@ class SinglePlayerGameEngine extends GameEngine {
 
   @override
   void _handleGameOver() {
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY);
-    PreferenceService().remove(PreferenceService.DATA_CURRENT_PLAY_HEADER);
+    StorageService().deleteSinglePlay(play.header);
   }
 
   @override
@@ -235,7 +245,7 @@ class SinglePlayerGameEngine extends GameEngine {
       var nonAutoplayDelayInMilliSec = PreferenceService().animateMoves ? 600 : 100; // must be greater than animation duration
       Future.delayed(Duration(milliseconds: play.isFullAutomaticPlay ? autoplayDelayInMilliSec : nonAutoplayDelayInMilliSec), () {
 
-        play.startThinking((Load load)
+        _startThinking((Load load)
         {
           aiLoad = load;
           notifyListeners();
@@ -245,9 +255,69 @@ class SinglePlayerGameEngine extends GameEngine {
       });
     });
 
-
   }
-  
+
+  _startThinking(
+      Function(Load) aiProgressListener,
+      Function(Move) nextMoveHandler,
+      Function(SendPort) aiControlHandlerReceived) async {
+
+    final resultPort = ReceivePort();
+    resultPort.listen((message) {
+
+      if (message is Move) {
+        nextMoveHandler(message);
+
+        // close this stream
+        resultPort.close();
+      }
+      else if (message is Load) {
+        aiProgressListener(message);
+      }
+      else if (message is SendPort) {
+        aiControlHandlerReceived(message);
+      }
+    });
+    debugPrint("Spawn main");
+    final sendPort = resultPort.sendPort;
+    Isolate.spawn(_startIsolatedThinking, [sendPort, play, playerAis]);
+    debugPrint("End spawn main");
+  }
+
+
+
+  static void _startIsolatedThinking(List<dynamic> args) {
+    SendPort sendPort = args[0];
+    Play play = args[1];
+    PlayerAis playerAis = args[2];
+
+    final controlPort = ReceivePort();
+    sendPort.send(controlPort.sendPort);
+
+    controlPort.listen((message) {
+      if (message == 'KILL') {
+        debugPrint("Killing AI...");
+        Isolate.current.kill(priority:  Isolate.immediate);
+      }
+    });
+
+    final start = DateTime.now().millisecondsSinceEpoch;
+    if (play.currentRole == Role.Chaos) {
+      playerAis.chaosAi!.think(play, (load) => sendPort.send(load)).then((move) {
+        sendPort.send(move);
+        final time = DateTime.now().millisecondsSinceEpoch - start;
+        debugPrint("Time to predict next Chaos move: $time ms");
+      });
+    }
+    else { // _currentRole == Role.Order
+      playerAis.orderAi!.think(play, (load) => sendPort.send(load)).then((move) {
+        sendPort.send(move);
+        final time = DateTime.now().millisecondsSinceEpoch - start;
+        debugPrint("Time to predict next Order move: $time ms");
+      });
+    }
+  }
+
   void _killAiAgents() {
     _aiControlPort?.send('KILL');
   }
@@ -289,7 +359,7 @@ class MultiPlayerGameEngine extends GameEngine {
       if (play.currentPlayer == PlayerType.RemoteUser && !play.waitForOpponent) {
         play.waitForOpponent = true;
         shareGameMove(false);
-        _takeSnapshot(play);
+        Future.delayed(Duration(milliseconds: 800), () => _takeSnapshot(play)); // wait to get the commcontext saved after message sharing
       }
       else {
         play.waitForOpponent = false;

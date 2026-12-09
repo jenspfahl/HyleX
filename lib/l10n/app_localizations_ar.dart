@@ -146,9 +146,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dialog_initGame => 'جاري بدء لعبة جديدة ...';
 
   @override
-  String get dialog_quitTheApp => 'عايز تقفل التطبيق؟';
-
-  @override
   String get dialog_aboutDesc1 => 'نسخة مستوحاة من لعبة Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'إذا بدأت لعبة فردية جديدة، اللعبة الحالية هتتمسح.';
+  String get dialog_discordGroup => 'اعثر على خصمك القادم من أي مكان في العالم! انضم إلى مجموعتنا على Discord للعثور على خصم أو لمشاركة دعوتك.';
 
   @override
   String get dialog_whichGroundSize => 'عايز تلعب على ساحة بحجم كام؟';
@@ -286,6 +283,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'الذهاب إلى المباراة';
+
+  @override
+  String get dialog_experienceLevel => 'ما مدى خبرتك في هذه اللعبة؟ سيمنحك الحاسوب أفضلية إذا لم تكن خبيراً بعد.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'لم ألعب هذه اللعبة من قبل.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'أعرف اللعبة وقد لعبتها عدة مرات.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'أنا خبير في هذه اللعبة - لا تترفق بي!';
+
+  @override
+  String get experienceLevel_beginner => 'Beginner';
+
+  @override
+  String get experienceLevel_intermediate => 'Advanced';
+
+  @override
+  String get experienceLevel_expert => 'Expert';
 
   @override
   String get gameTitle_againstComputer => 'لعب فردي';
@@ -785,6 +803,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'دعوات مباريات مرفوضة';
+
+  @override
+  String get singlePlayList_title => 'ألعابك الفردية';
+
+  @override
+  String get singlePlayList_nothingFound => 'لم يتم العثور على ألعاب محفوظة!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => 'تعذر تحميل الألعاب المحفوظة!';
+
+  @override
+  String get singlePlayList_sortBy => 'ترتيب الألعاب الفردية حسب';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'بدء اللعبة';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'وقت بدء اللعبة؛ الأقدم أولاً';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'لُعبت مؤخراً';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'تظهر اللعبة الفردية التي تم لعبها مؤخراً في الأعلى';
+
+  @override
+  String get dialog_deleteSinglePlay => 'هل أنت متأكد من رغبتك في إزالة لعبة اللاعب الفردي هذه؟ بعد الإزالة، لن تتمكن من لعبها بعد الآن!';
 
   @override
   String get messaging_sendYourMove => 'ابعت طلبك أو حركتك لخصمك.';

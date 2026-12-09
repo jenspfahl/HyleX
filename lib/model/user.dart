@@ -2,16 +2,31 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 
+import '../l10n/app_localizations.dart';
 import '../utils/crypto.dart';
 import '../utils/fortune.dart';
 import 'achievements.dart';
 import 'messaging.dart';
 
+enum ExperienceLevel {
+  Beginner,
+  Intermediate,
+  Expert;
+
+  String getName(AppLocalizations l10n) {
+    return switch(this) {
+      ExperienceLevel.Beginner => l10n.experienceLevel_beginner,
+      ExperienceLevel.Intermediate => l10n.experienceLevel_intermediate,
+      ExperienceLevel.Expert => l10n.experienceLevel_expert,
+    };
+  }
+}
 
 class User {
   String id = "";
   String name = "";
   late Achievements achievements;
+  ExperienceLevel? experienceLevel;
 
   String userSeed = "";
 
@@ -45,8 +60,6 @@ class User {
         return false;
       }
       await Future.delayed(const Duration(milliseconds: 100));
-      debugPrint("id l: ${id.length}");
-      debugPrint("seed l: ${userSeed.length}");
       return id.length != userPubicKey || userSeed.length != userPrivateKey;
     } );
   }
@@ -58,6 +71,11 @@ class User {
     userSeed = map['userSeed'] ?? "";
     name = map['name'];
     achievements = Achievements.fromJson(map['achievements']!);
+    if (map['experienceLevel'] != null) {
+      experienceLevel = ExperienceLevel.values.firstWhere((p) =>
+      p.name ==
+          map['experienceLevel']);
+    }
   }
 
   Map<String, dynamic> toJson() => {
@@ -65,6 +83,7 @@ class User {
     "userSeed": userSeed,
     "name" : name,
     "achievements" : achievements.toJson(),
+    "experienceLevel" : experienceLevel?.name,
   };
 
   String getReadableId() {

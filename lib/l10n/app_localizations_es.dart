@@ -146,9 +146,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dialog_initGame => 'Iniciando nueva partida...';
 
   @override
-  String get dialog_quitTheApp => '¿Quieres salir de la aplicación?';
-
-  @override
   String get dialog_aboutDesc1 => 'Un clon de Entropy';
 
   @override
@@ -162,7 +159,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get dialog_overwriteGame => 'Si empiezas una nueva partida individual, se borrará la partida actual.';
+  String get dialog_discordGroup => '¡Encuentra a tu próximo oponente en cualquier parte del mundo! Únete a nuestro grupo de Discord para buscar un oponente o compartir tu invitación.';
 
   @override
   String get dialog_whichGroundSize => '¿Con qué tamaño de tablero quieres jugar?';
@@ -286,6 +283,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get dialog_goToMatch => 'Ir al enfrentamiento';
+
+  @override
+  String get dialog_experienceLevel => '¿Qué nivel de experiencia tienes en este juego? El ordenador te ofrecerá una ventaja si aún no eres un experto.';
+
+  @override
+  String get dialog_experienceLevel_beginner => 'Nunca he jugado a este juego antes.';
+
+  @override
+  String get dialog_experienceLevel_intermediate => 'Conozco el juego y ya he jugado varias veces.';
+
+  @override
+  String get dialog_experienceLevel_expert => 'Soy un experto: ¡no tengas piedad!';
+
+  @override
+  String get experienceLevel_beginner => 'Principiante';
+
+  @override
+  String get experienceLevel_intermediate => 'Avanzado';
+
+  @override
+  String get experienceLevel_expert => 'Experto';
 
   @override
   String get gameTitle_againstComputer => 'Partida individual';
@@ -785,6 +803,33 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get matchListGroup_rejectedMatches => 'Invitaciones rechazadas';
+
+  @override
+  String get singlePlayList_title => 'Tus partidas para un solo jugador';
+
+  @override
+  String get singlePlayList_nothingFound => '¡No se han encontrado partidas guardadas!';
+
+  @override
+  String get singlePlayList_errorDuringLoading => '¡No se han podido cargar las partidas guardadas!';
+
+  @override
+  String get singlePlayList_sortBy => 'Ordenar partidas para un solo jugador por';
+
+  @override
+  String get singlePlayList_sortByCreatedAtTitle => 'Inicio de la partida';
+
+  @override
+  String get singlePlayList_sortByCreatedAtDesc => 'Momento en que comenzó la partida; de la más antigua a la más reciente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedTitle => 'Jugadas recientemente';
+
+  @override
+  String get singlePlayList_sortByRecentlyPlayedDesc => 'La partida para un solo jugador jugada más recientemente aparece al principio';
+
+  @override
+  String get dialog_deleteSinglePlay => '¿Estás seguro de que quieres eliminar este juego para un jugador? Después de eliminarlo, ¡ya no podrás jugarlo!';
 
   @override
   String get messaging_sendYourMove => 'Envía tu propuesta o movimiento a tu rival.';

@@ -5,6 +5,7 @@ import 'package:app_links/app_links.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_material_design_icons/flutter_material_design_icons.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hyle_x/app.dart';
 import 'package:hyle_x/service/MessageService.dart';
@@ -12,8 +13,8 @@ import 'package:hyle_x/service/StorageService.dart';
 import 'package:hyle_x/ui/pages/qr_reader.dart';
 import 'package:hyle_x/ui/pages/remotetest/remote_test_widget.dart';
 import 'package:hyle_x/ui/pages/settings_page.dart';
+import 'package:hyle_x/ui/pages/single_player_matches.dart';
 import 'package:hyle_x/utils/fortune.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:listen_sharing_intent/listen_sharing_intent.dart';
@@ -279,11 +280,32 @@ class StartPageState extends State<StartPage> {
 
     final playId = serializedMessage.extractPlayId();
     final extractOperation = serializedMessage.extractOperation();
-    final header = await StorageService().loadPlayHeader(playId);
+    final header = await StorageService().loadMultiPlayHeader(playId);
 
     try {
       debugPrint("received: [$playId] ${extractOperation.name}");
-      if (extractOperation == Operation.SendInvite) {
+      if (extractOperation == Operation.FullState) {
+        showAlertDialog('Not yet implemented!'); return;
+        if (header != null) {
+          showAlertDialog("Cannot restore the full state of ${header.getReadablePlayId()}, because it already exists. ");
+        }
+        else {
+          final (message, error) = await serializedMessage.deserialize(null, null, l10n); //TODO cannot verify auth sig, no opponentId
+          if (message != null) {
+            final inviteMessage = message as FullStateMessage;
+            if (inviteMessage.user.id == _user.id) {
+              showAlertDialog(l10n.error_cannotReactToOwnInvitation);
+            }
+            else {
+              //TODO
+            }
+          }
+          else if (error != null) {
+            showAlertDialog(error);
+          }
+        }
+      }
+      else if (extractOperation == Operation.SendInvite) {
         if (header != null) {
           MessageService().showMessageWithJumpOption(Icons.warning, l10n.error_alreadyReactedToInvite(header.getReadablePlayId()), l10n, header, context, _user);
         }
@@ -399,7 +421,7 @@ class StartPageState extends State<StartPage> {
             receivedInviteMessage,
             comContext,
             PlayState.InvitationPending);
-        StorageService().savePlayHeader(header).then((saved) {
+        StorageService().saveMultiPlayHeader(header).then((saved) {
           if (saved) {
             MessageService().showPlayCreatedDialog(context, _user, header, l10n);
           }
@@ -420,7 +442,7 @@ class StartPageState extends State<StartPage> {
     comContext.registerReceivedMessage(serializedMessage);
 
     //  check if meanwhile a header exists due to a race condition. This is a last resort if the ui allows it due to a bug.
-    final existingHeader = await StorageService().loadPlayHeader(receivedInviteMessage.playId);
+    final existingHeader = await StorageService().loadMultiPlayHeader(receivedInviteMessage.playId);
     if (existingHeader != null) {
       throw Exception("A play with ID ${existingHeader.getReadablePlayId()} already exists!");
     }
@@ -467,9 +489,9 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
-      StorageService().loadPlayFromHeader(header).then((play) {
+      StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
           _continueMultiPlayerGame(context, play, message.initialMove, () {
             showAlertDialog(l10n.messaging_matchAccepted(header.getReadablePlayId()));
@@ -495,7 +517,7 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
       MessageService().showMessageWithJumpOption(Icons.warning, l10n.messaging_matchDeclined(header.getReadablePlayId()), l10n, header, context, _user);
 
@@ -508,9 +530,9 @@ class StartPageState extends State<StartPage> {
       MoveMessage message) async {
 
     header.commContext.registerReceivedMessage(serializedMessage);
-    await StorageService().savePlayHeader(header);
+    await StorageService().saveMultiPlayHeader(header);
 
-    StorageService().loadPlayFromHeader(header).then((play) {
+    StorageService().loadMultiPlayFromHeader(header).then((play) {
       if (play != null) {
         _continueMultiPlayerGame(context, play, message.move);
       }
@@ -531,9 +553,9 @@ class StartPageState extends State<StartPage> {
     }
     else {
       header.commContext.registerReceivedMessage(serializedMessage);
-      await StorageService().savePlayHeader(header);
+      await StorageService().saveMultiPlayHeader(header);
 
-      StorageService().loadPlayFromHeader(header).then((play) {
+      StorageService().loadMultiPlayFromHeader(header).then((play) {
         if (play != null) {
           _continueMultiPlayerGame(context, play, null, () {
             showAlertDialog(l10n.messaging_opponentResigned(
@@ -585,18 +607,8 @@ class StartPageState extends State<StartPage> {
                     icon: CupertinoIcons.game_controller,
                     clickHandler: () async {
                       if (context.mounted) {
-                        final json = await PreferenceService().getString(
-                            PreferenceService.DATA_CURRENT_PLAY);
-                        confirmOrDo(json != null,
-                            l10n.dialog_overwriteGame,
-                            MaterialLocalizations.of(context), () {
-                              _selectPlayerGroundSize(context, (dimension) =>
-                                  _selectSinglePlayerMode(
-                                      context, (chaosPlayer, orderPlayer) =>
-                                      _startSinglePlayerGame(
-                                          context, chaosPlayer, orderPlayer,
-                                          dimension)));
-                            });
+                        _selectPlayerGroundSize(context, (dimension) =>
+                            _selectSinglePlayerModeAndStartGame(context, dimension));
                       }
                     }
                 )
@@ -612,19 +624,31 @@ class StartPageState extends State<StartPage> {
                     ? _buildCell(l10n.startMenu_resumeGame, 0,
                     icon: Icons.not_started_outlined,
                     clickHandler: () async {
-                      final play = await StorageService().loadCurrentSinglePlay();
-                      if (play != null) {
-                        await showProgressDialog(l10n.dialog_loadingGame);
 
+                      final playHeaders = await StorageService().loadAllSinglePlayHeaders();
+                      if (playHeaders.length > 1) {
                         Navigator.push(context,
                             MaterialPageRoute(builder: (context) {
-                              return HyleXGround(_user, play);
-                            },
-                                settings: RouteSettings(name: PLAY_GROUND)
-                            )).then((result) => setState(() {}));
+                              return SinglePlayerMatches(_user, key: globalSinglePlayerMatchesKey);
+                            })).then((result) => setState(() {}));
                       }
-                      else {
-                        showAlertDialog(l10n.error_nothingToResume);
+                      else  {
+                        final play = playHeaders.length == 1
+                          ? await StorageService().loadSinglePlayFromHeader(playHeaders.first)
+                          : await StorageService().loadCurrentSinglePlay(); // to be downward compatible
+                        if (play != null) {
+                          await showProgressDialog(l10n.dialog_loadingGame);
+
+                          Navigator.push(context,
+                              MaterialPageRoute(builder: (context) {
+                                return HyleXGround(_user, play);
+                              },
+                                  settings: RouteSettings(name: PLAY_GROUND)
+                              )).then((result) => setState(() {}));
+                        }
+                        else {
+                          showAlertDialog(l10n.error_nothingToResume);
+                        }
                       }
                     }
                 )
@@ -742,11 +766,21 @@ class StartPageState extends State<StartPage> {
                     });
                   }, icon: const Icon(Icons.settings_outlined)),
 
-                  IconButton(onPressed: () {
-                    ask(l10n.dialog_quitTheApp, l10n, () {
-                      SystemNavigator.pop();
-                    });
-                  }, icon: const Icon(Icons.exit_to_app_outlined)),
+                  IconButton(onPressed: () async {
+                    bool alreadyShown = (await PreferenceService().getBool(PreferenceService.DATA_DISCORD_LINK_OPENED)) ?? false;
+                    if (alreadyShown) {
+                      launchUrlString(DISCORD_SERVER, mode: LaunchMode.platformDefault);
+                    }
+                    else {
+                      confirm(l10n.dialog_discordGroup,
+                          MaterialLocalizations.of(context), () {
+                            launchUrlString(DISCORD_SERVER, mode: LaunchMode.platformDefault);
+                            PreferenceService().setBool(
+                                PreferenceService.DATA_DISCORD_LINK_OPENED,
+                                true);
+                          });
+                    }
+                  }, icon: const Icon(Icons.public, size: 32)),
 
                   IconButton(onPressed: () async {
                     final packageInfo = await PackageInfo.fromPlatform();
@@ -806,9 +840,25 @@ class StartPageState extends State<StartPage> {
     );
   }
 
+  void _selectSinglePlayerModeAndStartGame(BuildContext context, PlaySize dimension) {
+    return _selectSinglePlayerMode(
+              context, (chaosPlayer, orderPlayer) =>
+    _user.experienceLevel == null && ((chaosPlayer == PlayerType.LocalAi) ^ (orderPlayer == PlayerType.LocalAi))
+        ? _showExperienceChooser(context, (experienceLevel) {
+            _user.experienceLevel = experienceLevel;
+            StorageService().saveUser(_user);
+            _startSinglePlayerGame(
+                context, chaosPlayer, orderPlayer,
+                dimension);
+          })
+        : _startSinglePlayerGame(
+                context, chaosPlayer, orderPlayer,
+                dimension));
+  }
+
   Future<NotificationData> _loadNotificationData() async {
     final properties = await PreferenceService().getStringList(PreferenceService.DATA_NOTIFICATION_PROPS)??[];
-    final allPlayHeaders = await StorageService().loadAllPlayHeaders();
+    final allPlayHeaders = await StorageService().loadAllMultiPlayHeaders();
     return NotificationData(properties, allPlayHeaders);
   }
 
@@ -862,6 +912,7 @@ class StartPageState extends State<StartPage> {
       Function(PlaySize) handleChosenDimension) {
     if (isDebug) {
       showInputDialog("Which ground size? Allowed values: 2,3,4,5,7,9,11,13",
+        prefilledText: "5",
         MaterialLocalizations.of(context),
         okHandler: (value) => handleChosenDimension(PlaySize.fromDimension(int.parse(value))),
         validationMessage: "This language is not supported!",
@@ -889,6 +940,26 @@ class StartPageState extends State<StartPage> {
         fifthHandler: () => handleChosenDimension(PlaySize.Size13x13),
       );
     }
+  }
+
+
+  void _showExperienceChooser(BuildContext context,
+      Function(ExperienceLevel) handleExperienceLevelChosen) {
+
+    showChoiceDialog(
+      l10n.dialog_experienceLevel,
+      width: 300,
+      firstString: ExperienceLevel.Beginner.getName(l10n),
+      firstDescriptionString: l10n.dialog_experienceLevel_beginner,
+      firstHandler: () => handleExperienceLevelChosen(ExperienceLevel.Beginner),
+      secondString: ExperienceLevel.Intermediate.getName(l10n),
+      secondDescriptionString: l10n.dialog_experienceLevel_intermediate,
+      secondHandler: () => handleExperienceLevelChosen(ExperienceLevel.Intermediate),
+      thirdString: ExperienceLevel.Expert.getName(l10n),
+      thirdDescriptionString: l10n.dialog_experienceLevel_expert,
+      thirdHandler: () => handleExperienceLevelChosen(ExperienceLevel.Expert),
+    );
+
   }
 
   Widget _buildCell(String label, int colorIdx,
@@ -994,7 +1065,9 @@ class StartPageState extends State<StartPage> {
     await showProgressDialog(l10n.dialog_initGame);
     Navigator.push(context,
         MaterialPageRoute(builder: (context) {
-          final header = PlayHeader.singlePlay(playSize);
+          final header = PlayHeader.singlePlay(playSize,
+              SinglePlayType.fromPlayerTypes(chaosPlayer, orderPlayer),
+          );
           return HyleXGround(
               _user,
               Play.newSinglePlay(header, chaosPlayer, orderPlayer));
@@ -1057,7 +1130,7 @@ class StartPageState extends State<StartPage> {
       PlayMode playMode, PlayOpener playOpener, PlayHeader? predecessor) {
 
     final header = PlayHeader.multiPlayInvitor(playSize, playMode, playOpener);
-    StorageService().savePlayHeader(header);
+    StorageService().saveMultiPlayHeader(header);
 
     MessageService().sendRemoteOpponentInvitation(header, _user, () => context,
         showAllOptions: true,
@@ -1065,7 +1138,7 @@ class StartPageState extends State<StartPage> {
         .then((_) {
           if (predecessor != null) {
             predecessor.successorPlayId = header.playId;
-            StorageService().savePlayHeader(predecessor);
+            StorageService().saveMultiPlayHeader(predecessor);
           }
     });
   }
@@ -1514,7 +1587,7 @@ class StartPageState extends State<StartPage> {
             
                                     if (header != null) {
                                       header.props[HeaderProps.rememberMessageReading] = remember ? "from_qr_code" : "";
-                                      StorageService().savePlayHeader(header);
+                                      StorageService().saveMultiPlayHeader(header);
                                     }
             
                                     Navigator.of(context).pop();
@@ -1527,7 +1600,7 @@ class StartPageState extends State<StartPage> {
                                   () {
                                     if (header != null) {
                                       header.props[HeaderProps.rememberMessageReading] = remember ? "from_message" : "";
-                                      StorageService().savePlayHeader(header);
+                                      StorageService().saveMultiPlayHeader(header);
                                     }
                                     Navigator.of(context).pop();
                                     _readFromMessage();
@@ -1631,29 +1704,64 @@ class StartPageState extends State<StartPage> {
 
     final overallScore = _user.achievements.getOverallScore(Scope.All);
     final currentLevel = _user.achievements.getCurrentLevel();
-    return badges.Badge(
-      showBadge: isDebug || _user.achievements.getOverallGameCount(Scope.All) > 0,
-      position: badges.BadgePosition.topEnd(top: -27, end: -22),
-      badgeContent: Text(overallScore.toString(),
-          style: TextStyle(color: Colors.white)),
-      ignorePointer: false,
-      onTap: () => _showLegendDialog(currentLevel, overallScore),
-      badgeStyle: badges.BadgeStyle(
-          shape: badges.BadgeShape.instagram,
-          badgeColor: getColorFromIdx(currentLevel - 1),
-          borderSide: BorderSide(color: Colors.white, width: 2),
-          padding: EdgeInsets.all(7.5),
-          borderRadius: BorderRadius.circular(24),
-      ),
-      child: GestureDetector(
-        onTap: () => _showLegendDialog(currentLevel, overallScore),
-        child: Text(
-            style: TextStyle(fontSize: 24,
-                fontWeight: FontWeight.w500,
-                fontStyle: FontStyle.italic),
-            l10n.hello(name)
+    return Column(
+      children: [
+        badges.Badge(
+          showBadge: isDebug || _user.achievements.getOverallGameCount(Scope.All) > 0,
+          position: badges.BadgePosition.topEnd(top: -27, end: -22),
+          badgeContent: Text(overallScore.toString(),
+              style: TextStyle(color: Colors.white)),
+          ignorePointer: false,
+          onTap: () => _showLegendDialog(currentLevel, overallScore),
+          badgeStyle: badges.BadgeStyle(
+              shape: badges.BadgeShape.instagram,
+              badgeColor: getColorFromIdx(currentLevel - 1),
+              borderSide: BorderSide(color: Colors.white, width: 2),
+              padding: EdgeInsets.all(7.5),
+              borderRadius: BorderRadius.circular(24),
+          ),
+          child: GestureDetector(
+            onTap: () => _showLegendDialog(currentLevel, overallScore),
+            onLongPress: () {
+              showInputDialog(
+                l10n.dialog_yourName,
+                MaterialLocalizations.of(context),
+                prefilledText: _user.name,
+                maxLength: maxNameLength,
+                okHandler: (name) async {
+                  _user.name = name;
+                  await StorageService().saveUser(_user);
+                  setState(() {});
+                },
+                validationMessage: l10n.error_illegalCharsForUserName,
+                validationHandler: (v) => allowedCharsRegExp.hasMatch(v),
+              );
+            },
+            child: Text(
+                style: TextStyle(fontSize: 24,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.italic),
+                l10n.hello(name)
+            ),
+          ),
         ),
-      ),
+        if (_user.experienceLevel != null)
+          GestureDetector(
+            onTap: () {
+              _showExperienceChooser(context, (experienceLevel) {
+                _user.experienceLevel = experienceLevel;
+                StorageService().saveUser(_user);
+                setState(() {});
+              });
+            },
+            child: Text(
+                style: TextStyle(fontSize: 14,
+                    fontWeight: FontWeight.w100,
+                    fontStyle: FontStyle.italic),
+                _user.experienceLevel!.getName(l10n)
+            ),
+          )
+      ],
     );
   }
 
@@ -1730,6 +1838,7 @@ class StartPageState extends State<StartPage> {
   }
 
   bool _userHasToTakeAction(List<PlayHeader> allPlayHeaders) => allPlayHeaders.any((header) => header.state.group == PlayStateGroup.TakeAction);
+
 
 }
 

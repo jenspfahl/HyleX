@@ -18,10 +18,33 @@ Future<void> main() async {
       final buffer = BitBuffer();
 
       final writer = buffer.writer();
-      writer.writeBit(true);
+      writeBool(writer, true);
       print(" b64: ${buffer.toBase64()}");
       print(" size: ${buffer.getSize()}");
       print(" free: ${buffer.getFreeBits()}");
+      final reader = buffer.reader();
+
+      expect(buffer.getSize(), 1);
+
+      expect(readBool(reader), true);
+
+    });
+
+    test('Test nullable flags', () {
+      final buffer = BitBuffer();
+
+      final writer = buffer.writer();
+      writeNullableBool(writer, null);
+      writeNullableBool(writer, true);
+      print(" b64: ${buffer.toBase64()}");
+      print(" size: ${buffer.getSize()}");
+      print(" free: ${buffer.getFreeBits()}");
+      final reader = buffer.reader();
+
+      expect(buffer.getSize(), 1 + 2);
+
+      expect(readNullableBool(reader), null);
+      expect(readNullableBool(reader), true);
 
     });
 
@@ -348,6 +371,101 @@ Future<void> main() async {
       expect(deserializedMoveMessage.round, round);
       expect(deserializedMoveMessage.move, move);
     });
+  });
+
+  group("Test messaging with signing", () {
+
+    final invitorContext = CommunicationContext();
+    final invitorUserId = invitorUser.id;
+    final invitorUserName = "Test.name,1234567890 abcdefghijklmnopqrstuvwxyz";
+
+    final inviteeContext = CommunicationContext();
+    final inviteeUserId = inviteeUser.id;
+    final inviteePlayerName = "Remote opponent name";
+
+    final playId = generateRandomString(playIdLength);
+    final playSize = PlaySize.Size7x7;
+    final playMode = PlayMode.HyleX;
+    final playOpener = PlayOpener.Invitor;
+
+    test('Test send invitation', () async {
+
+      print("----- send signed invitation --------");
+
+
+      // send invite
+      final invitationMessage = InviteMessage(
+          playId,
+          playSize,
+          playMode,
+          playOpener,
+          invitorUserId,
+          invitorUserName
+      );
+
+      final serializedInvitationMessage = _send(
+          invitationMessage.serializeWithContext(invitorContext, invitorUser.userSeed));
+
+      await serializedInvitationMessage
+          .signMessage(invitorUserId, invitorUser.userSeed);
+
+      print("auth sig: ${serializedInvitationMessage.auth}");
+
+      // receive invite
+      final deserializedInviteMessage = (await serializedInvitationMessage
+          .deserialize(inviteeContext, invitorUserId, _l10n()))
+          .$1 as InviteMessage;
+
+      inviteeContext.registerReceivedMessage(serializedInvitationMessage);
+
+      expect(deserializedInviteMessage.playId, playId);
+      expect(deserializedInviteMessage.playSize, playSize);
+      expect(deserializedInviteMessage.playMode, playMode);
+      expect(deserializedInviteMessage.playOpener, playOpener);
+      expect(deserializedInviteMessage.invitorUserId, invitorUserId);
+      expect(deserializedInviteMessage.invitorUserName,
+          normalizeString(invitorUserName, maxNameLength));
+
+    });
+
+    test('Test accept invitation', () async {
+
+      print("----- accept signed invite --------");
+
+      // accept and respond to invite
+      final playOpenerDecision = PlayOpener.Invitee;
+      final move = Move.placed(GameChip(1), Coordinate(3, 5));
+
+      final acceptInviteMessage = AcceptInviteMessage(
+        playId,
+        playSize,
+        playOpenerDecision,
+        inviteeUserId,
+        inviteePlayerName,
+        move,
+      );
+
+      final serializedAcceptInviteMessage = _send(acceptInviteMessage.serializeWithContext(inviteeContext, "seed"));
+
+      await serializedAcceptInviteMessage
+          .signMessage(inviteeUserId, inviteeUser.userSeed);
+
+      print("auth sig: ${serializedAcceptInviteMessage.auth}");
+
+      // receive accept invite
+      final deserializedAcceptInviteMessage = (await serializedAcceptInviteMessage.deserialize(invitorContext, inviteeUserId, _l10n())).$1 as AcceptInviteMessage;
+
+      invitorContext.registerReceivedMessage(serializedAcceptInviteMessage);
+
+      expect(deserializedAcceptInviteMessage.playId, playId);
+      expect(deserializedAcceptInviteMessage.playOpenerDecision, playOpenerDecision);
+      expect(deserializedAcceptInviteMessage.inviteeUserId, inviteeUserId);
+      expect(deserializedAcceptInviteMessage.inviteeUserName, inviteePlayerName);
+      expect(deserializedAcceptInviteMessage.initialMove, move);
+
+
+    });
+
   });
 
   group("Test messaging with signing", () {

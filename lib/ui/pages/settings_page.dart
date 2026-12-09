@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cryptography/cryptography.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hyle_x/service/BackupRestoreService.dart';
@@ -203,19 +204,23 @@ class _SettingsPageState extends State<SettingsPage> {
               leading: Icon(Icons.download, color: Colors.brown[800]),
               title: Text(l10n.settings_backupAll),
               description: Text(l10n.settings_backupAllDescription),
-              onPressed: (_) {
-                showProgressDialog(l10n.settings_backupAll + " ...");
-                Future.delayed(Duration(milliseconds: 500), () { // delay to bring up dialog
+              onPressed: (_) async {
+
+
+                  showProgressDialog(l10n.settings_backupAll + " ...");
+                  Future.delayed(Duration(milliseconds: 500), () { // delay to bring up dialog
+
+
                   BackupRestoreService().backup(
-                          (filePath) {
+                          (filename, data) async {
                         SmartDialog.dismiss();
-                        SharePlus.instance.share(
-                            ShareParams(
-                              text: 'HyleX Backup',
-                              files: [XFile('$filePath', mimeType: "application/hylex")],
-                            )
+
+
+                         await FilePicker.saveFile(
+                          fileName: filename,
+                          bytes: data,
                         ).then((result) {
-                          if (result.status == ShareResultStatus.success) {
+                          if (result != null) {
                             toastInfo(context, l10n.done + "!");
                           }
                         });
@@ -225,6 +230,7 @@ class _SettingsPageState extends State<SettingsPage> {
                         return toastLost(context, message);
                       });
                 });
+
               },
             ),
             SettingsTile(

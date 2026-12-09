@@ -48,11 +48,10 @@
 
   "dialog_loadingGame": "Oyun yükleniyor ...",
   "dialog_initGame": "Yeni oyun başlatılıyor ...",
-  "dialog_quitTheApp": "Uygulamadan çıkmak istiyor musunuz?",
   "dialog_aboutDesc1": "Bir Entropy klonu",
   "dialog_aboutDesc2": "Kodu incelemek, hata bildirmek ve yıldız vermek için {homepage} adresini ziyaret edin!",
   "dialog_aboutDesc3": "Daha fazla yardıma buradan ulaşabilirsiniz: {homepage}",
-  "dialog_overwriteGame": "Yeni bir tek oyunculu oyuna başlandığında, mevcut tek oyunculu oyun silinecektir.",
+  "dialog_discordGroup" : "Rakip mi arıyorsun? Discord grubumuza katıl, kendine bir rakip bul ya da davetini paylaş.",
 
   "dialog_whichGroundSize": "Hangi oyun alanı boyutunda oynamak istersiniz?",
   "dialog_groundSize5": "Başlangıç seviyesi, birkaç dakika sürer",
@@ -103,6 +102,12 @@
 
   "dialog_matchCreated": "Yeni maç {playId} oluşturuldu.",
   "dialog_goToMatch": "Maça Git",
+
+  "dialog_experienceLevel": "Bu oyunda ne kadar deneyimlisin? Henüz uzman değilsen, bilgisayar sana bir avantaj sağlayacaktır.",
+  "dialog_experienceLevel_beginner": "Bu oyunu daha önce hiç oynamadım.",
+  "dialog_experienceLevel_intermediate": "Oyunu biliyorum ve daha önce birkaç kez oynadım.",
+  "dialog_experienceLevel_expert": "Ben bir uzmanım; bana karşı hiç acıma!",
+
 
   "gameTitle_againstComputer": "Tek Oyunculu",
   "gameTitle_alternate": "Sıralı Tek Oyunculu Oyun",
@@ -274,6 +279,16 @@
   "matchListGroup_wonMatches": "Kazandığınız Maçlar",
   "matchListGroup_lostMatches": "Kaybettiğiniz Maçlar",
   "matchListGroup_rejectedMatches": "Reddedilen Maç Davetleri",
+
+  "singlePlayList_title" : "Tek Oyunculu Oyunlarınız",
+  "singlePlayList_nothingFound": "Kayıtlı oyun bulunamadı!",
+  "singlePlayList_errorDuringLoading" : "Kayıtlı oyunlar yüklenemedi!",
+  "singlePlayList_sortBy" : "Tek oyunculu oyunları şuna göre sırala:",
+  "singlePlayList_sortByCreatedAtTitle" : "Oyun Başlangıcı",
+  "singlePlayList_sortByCreatedAtDesc" : "Oyunun başladığı zaman; en eskiden yeniye",
+  "singlePlayList_sortByRecentlyPlayedTitle" : "Son Oynananlar",
+  "singlePlayList_sortByRecentlyPlayedDesc" : "En son oynanan tek oyunculu oyun en üstte görünür",
+  "dialog_deleteSinglePlay": "Bu tek oyunculu oyunu kaldırmak istediğinizden emin misiniz? Kaldırdıktan sonra artık oynayamayacaksınız!",
 
   "messaging_sendYourMove": "Talebinizi veya hamlenizi rakibinize gönderin.",
   "messaging_sendYourMoveAsMessage": "Mesaj olarak",
