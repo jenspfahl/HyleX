@@ -78,8 +78,8 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.1
   test: ^1.25.15
 
-#dependency_overrides:
-#  intl: ^0.20.2
+dependency_overrides:
+  html: 0.15.6
 
 flutter_launcher_icons:
   android: "launcher_icon"
