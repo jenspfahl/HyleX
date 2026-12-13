@@ -90,17 +90,14 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
     delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
+    ...GlobalMaterialLocalizations.delegates,
   ];
 
   /// A list of this localizations delegate's supported locales.
@@ -1764,7 +1761,7 @@ abstract class AppLocalizations {
   /// No description provided for @messaging_inviteMessage.
   ///
   /// In en, this message translates to:
-  /// **'I ({name}) would like to invite you to a HyleX match. Click the link to reply to my invitation in the app (HyleX app required).'**
+  /// **'I ({name}) would like to invite you to a HyleX match ({dimension}x{dimension}). Click the link to reply to my invitation in the app (HyleX app required).'**
   String messaging_inviteMessage(Object dimension, Object name);
 
   /// No description provided for @messaging_inviteMessageWithoutName.

@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String messaging_inviteMessage(Object dimension, Object name) {
-    return 'I ($name) would like to invite you to a HyleX match. Click the link to reply to my invitation in the app (HyleX app required).';
+    return 'I ($name) would like to invite you to a HyleX match (${dimension}x$dimension). Click the link to reply to my invitation in the app (HyleX app required).';
   }
 
   @override
