@@ -457,7 +457,7 @@ class MessageService {
 
         },
       ).then((performedAction) {
-        if (showPlayCreatedMessage && performedAction == null) {
+        if (showPlayCreatedMessage && performedAction == null && rootContext.mounted && ModalRoute.of(rootContext)?.isCurrent == true) {
           showPlayCreatedDialog(rootContext, user, header, l10n);
         }
       });
@@ -536,10 +536,10 @@ class MessageService {
         );
       })
       .then((_) {
-        if (showPlayCreatedMessage) {
+        if (showPlayCreatedMessage && context.mounted && ModalRoute.of(context)?.isCurrent == true) {
           showPlayCreatedDialog(context, user, playHeader, l10n);
         }
-      });;
+      });
     });
     
   }
@@ -569,7 +569,7 @@ class MessageService {
       SharePlus.instance.share(
           ShareParams(text: shareMessage, subject: '$APP_NAME interaction'))
           .then((_) {
-        if (showPlayCreatedMessage) {
+        if (showPlayCreatedMessage && context.mounted && ModalRoute.of(context)?.isCurrent == true) {
           showPlayCreatedDialog(context, user, playHeader, l10n);
         }
       });

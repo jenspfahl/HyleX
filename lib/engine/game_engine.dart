@@ -51,7 +51,7 @@ abstract class GameEngine extends ChangeNotifier {
   Future<void> nextPlayer() async {
     if (play.isGameOver()) {
       debugPrint("Game over detected, no next round");
-      _finish();
+      await _finish();
       return;
     }
 
@@ -64,6 +64,7 @@ abstract class GameEngine extends ChangeNotifier {
     _doNextPlayerMove();
 
     await savePlayState();
+    _afterNextPlayerSaved();
   }
   
   Future<void> pauseGame() async {
@@ -90,7 +91,7 @@ abstract class GameEngine extends ChangeNotifier {
   }
 
   
-  Role _finish() {
+  Future<Role> _finish() async {
     final winner = play.finishGame();
     if (!play.isFullAutomaticPlay && !play.isBothSidesSinglePlay) {
       if (winner == Role.Order) {
@@ -130,15 +131,17 @@ abstract class GameEngine extends ChangeNotifier {
       play.header.state = PlayState.Closed;
     }
 
+    await savePlayState();
+
     handleGameOver();
     _handleGameOver();
-
-    savePlayState();
 
     return winner;
   }
 
   void _doNextPlayerMove();
+
+  void _afterNextPlayerSaved() {}
 
   /**
    * Called when the opponent move is ready to be applied to the current game and play state.
@@ -332,6 +335,8 @@ class SinglePlayerGameEngine extends GameEngine {
 
 class MultiPlayerGameEngine extends GameEngine {
 
+  bool _shouldShareAfterSave = false;
+  bool _shouldTakeSnapshotAfterSave = false;
 
   MultiPlayerGameEngine(
       Play play,
@@ -343,7 +348,17 @@ class MultiPlayerGameEngine extends GameEngine {
   void startGame() {
   }
 
+  @override
+  Future<void> pauseGame() async {
+    if (!isBoardLocked()) {
+      await savePlayState();
+    }
+    _cleanUp();
+  }
+
   void _doNextPlayerMove() {
+    _shouldShareAfterSave = false;
+    _shouldTakeSnapshotAfterSave = false;
 
     if (play.isFirstGameOverForClassicMode()) {
       if (play.header.getLocalRoleForMultiPlay() == Role.Order) {
@@ -351,21 +366,33 @@ class MultiPlayerGameEngine extends GameEngine {
       }
       else {
         _waitForRoleSwapForClassicMode();
-        shareGameMove(false);
+        _shouldShareAfterSave = true;
       }
     }
     else {
       play.nextPlayer();
       if (play.currentPlayer == PlayerType.RemoteUser && !play.waitForOpponent) {
         play.waitForOpponent = true;
-        shareGameMove(false);
-        Future.delayed(Duration(milliseconds: 800), () => _takeSnapshot(play)); // wait to get the commcontext saved after message sharing
+        _shouldShareAfterSave = true;
+        _shouldTakeSnapshotAfterSave = true;
       }
       else {
         play.waitForOpponent = false;
       }
     }
 
+  }
+
+  @override
+  void _afterNextPlayerSaved() {
+    if (_shouldShareAfterSave) {
+      _shouldShareAfterSave = false;
+      shareGameMove(false);
+    }
+    if (_shouldTakeSnapshotAfterSave) {
+      _shouldTakeSnapshotAfterSave = false;
+      Future.delayed(Duration(milliseconds: 800), () => _takeSnapshot(play)); // wait to get the commcontext saved after message sharing
+    }
   }
 
   void _readyForRoleSwapForClassicMode() {

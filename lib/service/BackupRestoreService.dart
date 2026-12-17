@@ -175,7 +175,7 @@ class BackupRestoreService {
 
             if (header != null && play != null) {
               play.header = header;
-              await StorageService().savePlay(play);
+              await StorageService().savePlay(play, force: true);
             }
           }
 

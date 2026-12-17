@@ -116,8 +116,9 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
 
     fgbgSubscription = FGBGEvents.instance.stream.listen((event) {
       if (event == FGBGType.background) {
-        // TODO could be removed, we save whenever we change the play
-        gameEngine.savePlayState();
+        if (mounted && (!gameEngine.play.multiPlay || !gameEngine.isBoardLocked())) {
+          gameEngine.savePlayState();
+        }
       }
     });
 
@@ -133,7 +134,11 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
         final roleToAnimate = gameEngine.play.moveToAnimate?.toRole();
         gameEngine.play.moveToAnimate = null;
         // setting state directly leads to stopping animations
-        Future.delayed(Duration(milliseconds: roleToAnimate == Role.Chaos ? 50 : 500), () => setState(() {}));
+        Future.delayed(Duration(milliseconds: roleToAnimate == Role.Chaos ? 50 : 500), () {
+          if (mounted) {
+            setState(() {});
+          }
+        });
       }
     });
 
@@ -195,11 +200,14 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
 
   Widget _buildGameBody() {
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
         await gameEngine.pauseGame(); //await to get the play saved to avoid race conditions
-        Navigator.pop(super.context); // go to start page
-        return true;
+        if (mounted) {
+          Navigator.pop(context);
+        }
       },
       child: Scaffold(
                 appBar: AppBar(
@@ -417,7 +425,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                             final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
                             if (latestSnapshot != null) {
                               confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
-                                await StorageService().savePlay(latestSnapshot);
+                                await StorageService().savePlay(latestSnapshot, force: true);
                                 gameEngine.play = latestSnapshot;
                                 setState(() {});
                                 toastInfo(context, l10n.done);

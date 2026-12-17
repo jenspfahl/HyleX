@@ -692,9 +692,12 @@ class StartPageState extends State<StartPage> {
                   icon: Icons.sports_tennis,
                   clickHandler: () {
                     Navigator.push(context,
-                        MaterialPageRoute(builder: (context) {
-                          return MultiPlayerMatches(_user, key: globalMultiPlayerMatchesKey);
-                        })).then((result) => setState(() {}));
+                        MaterialPageRoute(
+                          builder: (context) {
+                            return MultiPlayerMatches(_user, key: globalMultiPlayerMatchesKey);
+                          },
+                          settings: RouteSettings(name: MULTI_PLAYER_MATCHES),
+                        )).then((result) => setState(() {}));
                   }
                 )
                     : _buildEmptyCell(),
@@ -1096,7 +1099,7 @@ class StartPageState extends State<StartPage> {
         },
           settings: RouteSettings(name: PLAY_GROUND),
         ), (r) {
-          return r.settings.name != PLAY_GROUND|| r.isFirst;
+          return r.settings.name == MULTI_PLAYER_MATCHES || r.isFirst;
         }
     );
   }
@@ -1120,7 +1123,7 @@ class StartPageState extends State<StartPage> {
         },
           settings: RouteSettings(name: PLAY_GROUND),
         ), (r) {
-          return r.settings.name != PLAY_GROUND || r.isFirst;
+          return r.settings.name == MULTI_PLAYER_MATCHES || r.isFirst;
         }
     );
 

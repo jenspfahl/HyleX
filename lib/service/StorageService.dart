@@ -42,10 +42,44 @@ class StorageService {
     return user;
   }
   
-  Future<bool> savePlay(Play play, {bool asSnapshot = false}) async {
+  bool _isStaleMultiPlayHeader(PlayHeader candidate, PlayHeader existing) {
+    if (candidate.commContext.messageHistory.length < existing.commContext.messageHistory.length) {
+      return true;
+    }
+    if (existing.state.isFinal && !candidate.state.isFinal) {
+      return true;
+    }
+    if (existing.rolesSwapped == true && candidate.rolesSwapped != true) {
+      return true;
+    }
+    return false;
+  }
+
+  bool _isStaleMultiPlay(Play candidate, PlayHeader? existingHeader, Play? existingPlay) {
+    if (existingHeader != null && _isStaleMultiPlayHeader(candidate.header, existingHeader)) {
+      return true;
+    }
+    if (existingPlay != null && candidate.journal.length < existingPlay.journal.length) {
+      return true;
+    }
+    return false;
+  }
+
+  Future<bool> savePlay(Play play, {bool asSnapshot = false, bool force = false}) async {
     if (enableMocking) return Future.value(true);
 
     if (play.multiPlay) {
+      if (!asSnapshot && !force) {
+        final existingHeader = await _loadPlayHeader(_getPlayHeaderKeyForMultiPlay(play.header.playId, false));
+        final existingPlay = await _loadPlay(_getPlayKeyForMultiPlay(play.header.playId, false));
+        if (_isStaleMultiPlay(play, existingHeader, existingPlay)) {
+          debugPrint("Skip saving stale multiplay ${play.header.playId} "
+              "(candidate: state=${play.header.state}, journal=${play.journal.length}, messages=${play.header.commContext.messageHistory.length}; "
+              "existing: state=${existingHeader?.state}, journal=${existingPlay?.journal.length}, messages=${existingHeader?.commContext.messageHistory.length})");
+          return false;
+        }
+      }
+
       final results = await Future.wait([
         _saveRawPlayHeader(_getPlayHeaderKeyForMultiPlay(play.header.playId, asSnapshot), play.header),
         _saveRawPlay(_getPlayKeyForMultiPlay(play.header.playId, asSnapshot), play),
@@ -73,10 +107,20 @@ class StorageService {
     return PreferenceService().setString(key, jsonToSave);
   }
 
-  Future<bool> saveMultiPlayHeader(PlayHeader header) async {
+  Future<bool> saveMultiPlayHeader(PlayHeader header, {bool force = false}) async {
     if (enableMocking) return Future.value(true);
 
     final key = _getPlayHeaderKeyForMultiPlay(header.playId, false);
+    if (!force) {
+      final existingHeader = await _loadPlayHeader(key);
+      if (existingHeader != null && _isStaleMultiPlayHeader(header, existingHeader)) {
+        debugPrint("Skip saving stale multiplay header ${header.playId} "
+            "(candidate: state=${header.state}, messages=${header.commContext.messageHistory.length}; "
+            "existing: state=${existingHeader.state}, messages=${existingHeader.commContext.messageHistory.length})");
+        return false;
+      }
+    }
+
     var saved = await _saveRawPlayHeader(key, header);
 
     globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
