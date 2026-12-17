@@ -511,32 +511,24 @@ class MessageService {
     final roundIndicator = round != null ? "-(r$round)" : "";
 
     _signMessageIfNeeded(message, playHeader, user).then((_) {
-      SmartDialog.show(builder: (_) {
-        return Container(
-          width: 280,
-          height: 370,
-          decoration: BoxDecoration(
-            color: DIALOG_BG,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          alignment: Alignment.center,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("[${playHeader.getReadablePlayId()}]$roundIndicator", style: TextStyle(color: Colors.white)),
-                Text(playHeader.opponentName != null
-                    ? l10n.messaging_scanQrCodeFromOpponentWithName(playHeader.opponentName??"?")
-                    : l10n.messaging_scanQrCodeFromOpponent, style: TextStyle(color: Colors.white)),
-                QrImageView(
-                  data: message.toUrl(),
-                  version: QrVersions.auto,
-                  backgroundColor: Colors.white,
-                  size: 250.0,
-                )
-              ],
-            ),
+      SmartDialog.show(builder: (dialogContext) {
+        return buildSmartDialogContainer(
+          dialogContext,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 12,
+            children: [
+              Text("[${playHeader.getReadablePlayId()}]$roundIndicator", style: TextStyle(color: Colors.white)),
+              Text(playHeader.opponentName != null
+                  ? l10n.messaging_scanQrCodeFromOpponentWithName(playHeader.opponentName??"?")
+                  : l10n.messaging_scanQrCodeFromOpponent, style: TextStyle(color: Colors.white)),
+              QrImageView(
+                data: message.toUrl(),
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+                size: 250.0,
+              )
+            ],
           ),
         );
       })

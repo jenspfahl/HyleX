@@ -79,8 +79,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                 icon: const Icon(Icons.sort),
                 onPressed: () {
                   showChoiceDialog(l10n.singlePlayList_sortBy + ":",
-                      width: 350,
-                      height: 300,
                       firstString: l10n.singlePlayList_sortByCreatedAtTitle,
                       firstDescriptionString: l10n.singlePlayList_sortByCreatedAtDesc,
                       firstHandler: () => _triggerSort(SortOrder.BY_CREATED_AT),
@@ -222,7 +220,6 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                             IconButton(onPressed: () {
                               _updateHighlightedPlay(playHeader, false);
                               ask(
-                                  width: 300,
                                   icon: Icons.delete,
                                   title: playHeader.getTitle(l10n, languageCode, showDetails: false, asHtml: false),
                                   l10n.dialog_deleteSinglePlay,

@@ -115,8 +115,6 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                 icon: const Icon(Icons.sort),
                 onPressed: () {
                   showChoiceDialog(l10n.matchList_sortBy + ":",
-                      width: 350,
-                      height: 500,
                       firstString: l10n.matchList_sortByCurrentStatusTitle,
                       firstDescriptionString: l10n.matchList_sortByCurrentStatusDesc,
                       firstHandler: () => _triggerSort(SortOrder.BY_STATE),
@@ -328,7 +326,6 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                       }
                       else if (playHeader.isStateShareable()) {
                         showChoiceDialog(l10n.messaging_opponentNeedsToReact,
-                            width: 270,
                             firstString: l10n.messaging_shareAgain,
                             firstHandler: () {
                               MessageService().sendCurrentPlayState(

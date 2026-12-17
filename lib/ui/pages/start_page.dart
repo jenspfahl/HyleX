@@ -389,7 +389,6 @@ class StartPageState extends State<StartPage> {
         PlayOpener.unused11 => throw UnimplementedError(),
       },
       title: toReadablePlayId(playId),
-      width: 300,
       firstString: l10n.accept,
       firstHandler: () {
         // first ask for your name
@@ -925,7 +924,6 @@ class StartPageState extends State<StartPage> {
     else {
       showChoiceDialog(
         l10n.dialog_whichGroundSize,
-        width: 300,
         firstString: "5 x 5",
         firstDescriptionString: l10n.dialog_groundSize5,
         firstHandler: () => handleChosenDimension(PlaySize.Size5x5),
@@ -951,7 +949,6 @@ class StartPageState extends State<StartPage> {
 
     showChoiceDialog(
       l10n.dialog_experienceLevel,
-      width: 300,
       firstString: ExperienceLevel.Beginner.getName(l10n),
       firstDescriptionString: l10n.dialog_experienceLevel_beginner,
       firstHandler: () => handleExperienceLevelChosen(ExperienceLevel.Beginner),
@@ -988,8 +985,6 @@ class StartPageState extends State<StartPage> {
       Function(PlayerType, PlayerType) handleChosenPlayers) {
     showChoiceDialog(
       l10n.dialog_whatRole,
-      width: 300,
-      height: 550,
       firstString: Role.Order.name,
       firstDescriptionString: l10n.dialog_whatRoleOrder,
       firstHandler: () => handleChosenPlayers(PlayerType.LocalAi, PlayerType.LocalUser),
@@ -1009,8 +1004,6 @@ class StartPageState extends State<StartPage> {
       Function(PlayOpener) handlePlayOpener) {
     showChoiceDialog(
       l10n.dialog_whatRole,
-      width: 300,
-      height: 500,
       firstString: Role.Order.name,
       firstDescriptionString: l10n.dialog_whatRoleOrderForMultiPlay,
       firstHandler: () => handlePlayOpener(PlayOpener.Invitee),
@@ -1036,8 +1029,6 @@ class StartPageState extends State<StartPage> {
       Function(PlayMode) handlePlayerMode) {
     showChoiceDialog(
       l10n.dialog_whatKindOfMatch,
-      width: 300,
-      height: 450,
       firstString: PlayMode.HyleX.getName(l10n),
       firstDescriptionString: l10n.dialog_whatKindOfMatchHylexStyle,
       firstHandler: () => handlePlayerMode(PlayMode.HyleX),
@@ -1243,9 +1234,11 @@ class StartPageState extends State<StartPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    "${l10n.startMenu_achievements} - $filterText",
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+                  Flexible(
+                    child: Text(
+                      "${l10n.startMenu_achievements} - $filterText",
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+                    ),
                   ),
                   TriSwitcher(
                       initialPosition: switch(filterScope) {
@@ -1328,20 +1321,13 @@ class StartPageState extends State<StartPage> {
               ),
             );
 
-            return Container(
-              height: 600,
-              width: 350,
-              decoration: BoxDecoration(
-                color: DIALOG_BG,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              alignment: Alignment.center,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: children,
-                ),
+            return buildSmartDialogContainer(
+              context,
+              padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 4,
+                children: children,
               ),
             );
           });
@@ -1368,7 +1354,7 @@ class StartPageState extends State<StartPage> {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildHighAndTotalScoreHead(greyed),
+          Flexible(child: _buildHighAndTotalScoreHead(greyed)),
           _buildHighAndTotalScore(greyed,
               _user.achievements.getHighScore(Role.Chaos, dimension, scope),
               _user.achievements.getTotalScore(Role.Chaos, dimension, scope)
@@ -1382,7 +1368,7 @@ class StartPageState extends State<StartPage> {
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _buildWonLostTotalHead(greyed),
+          Flexible(child: _buildWonLostTotalHead(greyed)),
           _buildWonLostTotalCounts(greyed,
               _user.achievements.getWonGamesCount(Role.Chaos, dimension, scope),
               _user.achievements.getLostGamesCount(Role.Chaos, dimension, scope),
@@ -1518,7 +1504,6 @@ class StartPageState extends State<StartPage> {
         PlayOpener.unused11 => throw UnimplementedError(),
       },
       title: toReadablePlayId(playId),
-      width: 300,
       firstString: l10n.accept,
       firstHandler: () {
         // first ask for your name
@@ -1639,7 +1624,6 @@ class StartPageState extends State<StartPage> {
     showInputDialog(
         l10n.action_pasteMessageHere,
         MaterialLocalizations.of(context),
-        height: 380,
         minLines: 3,
         maxLines: 3,
         okHandler: (s) {
@@ -1770,7 +1754,7 @@ class StartPageState extends State<StartPage> {
 
 
   _showLegendDialog(int currentLevel, num overallScore) {
-    SmartDialog.show(builder: (_) {
+    SmartDialog.show(builder: (dialogContext) {
       List<Widget> children = [
         Text(
           l10n.achievements_totalScore + " / " + l10n.levelState,
@@ -1797,23 +1781,15 @@ class StartPageState extends State<StartPage> {
         ));
       }
 
-      return Container(
-        height: 650,
-        width: 350,
-        decoration: BoxDecoration(
-          color: DIALOG_BG,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        alignment: Alignment.center,
-        child: GestureDetector(
-          onTap: () => SmartDialog.dismiss(),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              mainAxisSize: MainAxisSize.max,
-              children: children,
-            ),
+      return GestureDetector(
+        onTap: () => SmartDialog.dismiss(),
+        child: buildSmartDialogContainer(
+          dialogContext,
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: children,
           ),
         ),
       );

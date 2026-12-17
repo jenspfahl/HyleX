@@ -165,8 +165,6 @@ class _SettingsPageState extends State<SettingsPage> {
               description: Text(l10n.settings_signMessagesDescription),
               onPressed: (_) {
                 showChoiceDialog(l10n.settings_signMessagesExplanation,
-                  width: 320,
-                  height: 550,
                   highlightButtonIndex: PreferenceService().signMessages.index,
                   firstString: l10n.settings_signMessages_Never,
                   firstDescriptionString: l10n.settings_signMessagesDescription_Never,
