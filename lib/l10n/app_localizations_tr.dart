@@ -896,13 +896,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String messaging_inviteMessage(Object dimension, Object name) {
-    return 'Ben ($name), seni bir HyleX maçına (${dimension}x$dimension) davet etmek istiyorum. Davetimi uygulama içinde yanıtlamak için bağlantıya tıkla (HyleX uygulaması gereklidir).';
+  String messaging_inviteMessage(Object dimension, Object name, Object playMode) {
+    return 'Ben ($name), seni bir HyleX maçına (${dimension}x$dimension$playMode) davet etmek istiyorum. Davetimi uygulama içinde yanıtlamak için bağlantıya tıkla (HyleX uygulaması gereklidir).';
   }
 
   @override
-  String messaging_inviteMessageWithoutName(Object dimension) {
-    return 'Seni bir HyleX maçına davet etmek istiyorum. Davetimi uygulama içinde yanıtlamak için bağlantıya tıkla (HyleX uygulaması gereklidir).';
+  String messaging_inviteMessageWithoutName(Object dimension, Object playMode) {
+    return 'Seni bir HyleX maçına (${dimension}x$dimension$playMode) davet etmek istiyorum. Davetimi uygulama içinde yanıtlamak için bağlantıya tıkla (HyleX uygulaması gereklidir).';
   }
 
   @override

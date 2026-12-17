@@ -896,13 +896,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String messaging_inviteMessage(Object dimension, Object name) {
-    return '我（$name）想邀请你来一局 HyleX 对局（${dimension}x$dimension）。点这个链接就能在App里接受我的邀请啦（需要先安装 HyleX 软件）。';
+  String messaging_inviteMessage(Object dimension, Object name, Object playMode) {
+    return '我（$name）想邀请你来一局 HyleX 对局（${dimension}x$dimension$playMode）。点这个链接就能在App里接受我的邀请啦（需要先安装 HyleX 软件）。';
   }
 
   @override
-  String messaging_inviteMessageWithoutName(Object dimension) {
-    return '我想邀请你来一局 HyleX 对局。点这个链接就能在App里接受我的邀请啦（需要先安装 HyleX 软件）。';
+  String messaging_inviteMessageWithoutName(Object dimension, Object playMode) {
+    return '我想邀请你来一局 HyleX 对局（${dimension}x$dimension$playMode）。点这个链接就能在App里接受我的邀请啦（需要先安装 HyleX 软件）。';
   }
 
   @override

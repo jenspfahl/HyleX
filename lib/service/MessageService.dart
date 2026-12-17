@@ -125,9 +125,14 @@ class MessageService {
         serializedMessage, 
         header,
         user,
-        (l10n) => user.name.isEmpty
-            ? l10n.messaging_inviteMessageWithoutName(header.dimension)
-            : l10n.messaging_inviteMessage(header.dimension, user.name),
+        (l10n) {
+          final playModeSuffix = header.playMode == PlayMode.Classic
+              ? ", ${PlayMode.Classic.getName(l10n)}"
+              : "";
+          return user.name.isEmpty
+              ? l10n.messaging_inviteMessageWithoutName(header.dimension, playModeSuffix)
+              : l10n.messaging_inviteMessage(header.dimension, user.name, playModeSuffix);
+        },
         contextProvider,
         saveState, 
         share,
