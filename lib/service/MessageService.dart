@@ -32,11 +32,11 @@ class MessageService {
   MessageService._internal() {}
 
 
-  sendCurrentPlayState(
+  Future<void> sendCurrentPlayState(
       PlayHeader playHeader,
       User user,
       BuildContext Function()? contextProvider,
-      bool showAllOptions) {
+      bool showAllOptions) async {
     if (!playHeader.isStateShareable()) {
       // cannot send this state
       print("It is not possible to send a message for state ${playHeader.state}");
@@ -51,19 +51,18 @@ class MessageService {
 
     switch (playHeader.state) {
       case PlayState.RemoteOpponentInvited: {
-        sendRemoteOpponentInvitation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
+        await sendRemoteOpponentInvitation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
 
       case PlayState.InvitationAccepted_WaitForOpponent: {
-        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-          final lastMove = play?.lastMoveFromJournal;
-          sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
-        });
+        final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+        final lastMove = play?.lastMoveFromJournal;
+        await sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.InvitationRejected: {
-        sendInvitationRejected(playHeader, user, contextProvider, showAllOptions: showAllOptions);
+        await sendInvitationRejected(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.Lost:
@@ -73,22 +72,18 @@ class MessageService {
         if (playHeader.rolesSwapped != true // don't do this if roles swapped
             && playHeader.actor == Actor.Invitee
             && playHeader.currentRound == 1) {
-          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-            final lastMove = play?.lastMoveFromJournal;
-            sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
-          });
+          final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+          final lastMove = play?.lastMoveFromJournal;
+          await sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
         }
         else {
-          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-            sendMove(playHeader, user, play!.lastMoveFromJournal!, contextProvider, showAllOptions: showAllOptions);
-          });
+          final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+          await sendMove(playHeader, user, play!.lastMoveFromJournal!, contextProvider, showAllOptions: showAllOptions);
         }
         break;
       }
       case PlayState.Resigned: {
-        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-          sendResignation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
-        });
+        await sendResignation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.InvitationAccepted_ReadyToMove:

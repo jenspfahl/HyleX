@@ -64,7 +64,7 @@ abstract class GameEngine extends ChangeNotifier {
     _doNextPlayerMove();
 
     await savePlayState();
-    _afterNextPlayerSaved();
+    await _afterNextPlayerSaved();
   }
   
   Future<void> pauseGame() async {
@@ -141,7 +141,7 @@ abstract class GameEngine extends ChangeNotifier {
 
   void _doNextPlayerMove();
 
-  void _afterNextPlayerSaved() {}
+  Future<void> _afterNextPlayerSaved() async {}
 
   /**
    * Called when the opponent move is ready to be applied to the current game and play state.
@@ -384,14 +384,14 @@ class MultiPlayerGameEngine extends GameEngine {
   }
 
   @override
-  void _afterNextPlayerSaved() {
+  Future<void> _afterNextPlayerSaved() async {
     if (_shouldShareAfterSave) {
       _shouldShareAfterSave = false;
-      shareGameMove(false);
+      await shareGameMove(false);
     }
     if (_shouldTakeSnapshotAfterSave) {
       _shouldTakeSnapshotAfterSave = false;
-      Future.delayed(Duration(milliseconds: 800), () => _takeSnapshot(play)); // wait to get the commcontext saved after message sharing
+      await _takeSnapshot(play);
     }
   }
 
@@ -409,10 +409,10 @@ class MultiPlayerGameEngine extends GameEngine {
     debugPrint("wait: Switch to ${play.header.state}");
   }
 
-  void shareGameMove(bool showAllOptions) {
+  Future<void> shareGameMove(bool showAllOptions) async {
 
     if (play.header.isStateShareable()) {
-      MessageService().sendCurrentPlayState(play.header, user, contextProvider, showAllOptions);
+      await MessageService().sendCurrentPlayState(play.header, user, contextProvider, showAllOptions);
     }
   }
 
@@ -448,9 +448,9 @@ class MultiPlayerGameEngine extends GameEngine {
     await MessageService().sendResignation(play.header, user, contextProvider);
   }
 
-  void _takeSnapshot(Play play) {
+  Future<void> _takeSnapshot(Play play) async {
     debugPrint("Take snapshot for " + play.getReadablePlayId());
-    StorageService().savePlay(play, asSnapshot: true);
+    await StorageService().savePlay(play, asSnapshot: true);
   }
 
 }
