@@ -1,0 +1,3 @@
+* fix multiplayer state corruption when modal dialogs keep open
+* improve dialogs
+* improve invitation message

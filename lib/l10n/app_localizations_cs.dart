@@ -896,13 +896,13 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String messaging_inviteMessage(Object dimension, Object name) {
-    return 'Já ($name) tě chci pozvat na zápas v HyleX (${dimension}x$dimension). Kliknutím na odkaz odpovíš na mou pozvánku v aplikaci (je vyžadována aplikace HyleX).';
+  String messaging_inviteMessage(Object dimension, Object name, Object playMode) {
+    return 'Já ($name) tě chci pozvat na zápas v HyleX (${dimension}x$dimension$playMode). Kliknutím na odkaz odpovíš na mou pozvánku v aplikaci (je vyžadována aplikace HyleX).';
   }
 
   @override
-  String messaging_inviteMessageWithoutName(Object dimension) {
-    return 'Chci tě pozvat na zápas v HyleX. Kliknutím na odkaz odpovíš na mou pozvánku v aplikaci (je vyžadována aplikace HyleX).';
+  String messaging_inviteMessageWithoutName(Object dimension, Object playMode) {
+    return 'Chci tě pozvat na zápas v HyleX (${dimension}x$dimension$playMode). Kliknutím na odkaz odpovíš na mou pozvánku v aplikaci (je vyžadována aplikace HyleX).';
   }
 
   @override

@@ -32,11 +32,11 @@ class MessageService {
   MessageService._internal() {}
 
 
-  sendCurrentPlayState(
+  Future<void> sendCurrentPlayState(
       PlayHeader playHeader,
       User user,
       BuildContext Function()? contextProvider,
-      bool showAllOptions) {
+      bool showAllOptions) async {
     if (!playHeader.isStateShareable()) {
       // cannot send this state
       print("It is not possible to send a message for state ${playHeader.state}");
@@ -51,19 +51,18 @@ class MessageService {
 
     switch (playHeader.state) {
       case PlayState.RemoteOpponentInvited: {
-        sendRemoteOpponentInvitation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
+        await sendRemoteOpponentInvitation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
 
       case PlayState.InvitationAccepted_WaitForOpponent: {
-        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-          final lastMove = play?.lastMoveFromJournal;
-          sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
-        });
+        final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+        final lastMove = play?.lastMoveFromJournal;
+        await sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.InvitationRejected: {
-        sendInvitationRejected(playHeader, user, contextProvider, showAllOptions: showAllOptions);
+        await sendInvitationRejected(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.Lost:
@@ -73,22 +72,18 @@ class MessageService {
         if (playHeader.rolesSwapped != true // don't do this if roles swapped
             && playHeader.actor == Actor.Invitee
             && playHeader.currentRound == 1) {
-          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-            final lastMove = play?.lastMoveFromJournal;
-            sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
-          });
+          final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+          final lastMove = play?.lastMoveFromJournal;
+          await sendInvitationAccepted(playHeader, user, lastMove, contextProvider, showAllOptions: showAllOptions);
         }
         else {
-          StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-            sendMove(playHeader, user, play!.lastMoveFromJournal!, contextProvider, showAllOptions: showAllOptions);
-          });
+          final play = await StorageService().loadMultiPlayFromHeader(playHeader);
+          await sendMove(playHeader, user, play!.lastMoveFromJournal!, contextProvider, showAllOptions: showAllOptions);
         }
         break;
       }
       case PlayState.Resigned: {
-        StorageService().loadMultiPlayFromHeader(playHeader).then((play) {
-          sendResignation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
-        });
+        await sendResignation(playHeader, user, contextProvider, showAllOptions: showAllOptions);
         break;
       }
       case PlayState.InvitationAccepted_ReadyToMove:
@@ -125,9 +120,14 @@ class MessageService {
         serializedMessage, 
         header,
         user,
-        (l10n) => user.name.isEmpty
-            ? l10n.messaging_inviteMessageWithoutName(header.dimension)
-            : l10n.messaging_inviteMessage(header.dimension, user.name),
+        (l10n) {
+          final playModeSuffix = header.playMode == PlayMode.Classic
+              ? ", ${PlayMode.Classic.getName(l10n)}"
+              : "";
+          return user.name.isEmpty
+              ? l10n.messaging_inviteMessageWithoutName(header.dimension, playModeSuffix)
+              : l10n.messaging_inviteMessage(header.dimension, user.name, playModeSuffix);
+        },
         contextProvider,
         saveState, 
         share,
@@ -457,7 +457,7 @@ class MessageService {
 
         },
       ).then((performedAction) {
-        if (showPlayCreatedMessage && performedAction == null) {
+        if (showPlayCreatedMessage && performedAction == null && rootContext.mounted && ModalRoute.of(rootContext)?.isCurrent == true) {
           showPlayCreatedDialog(rootContext, user, header, l10n);
         }
       });
@@ -506,40 +506,32 @@ class MessageService {
     final roundIndicator = round != null ? "-(r$round)" : "";
 
     _signMessageIfNeeded(message, playHeader, user).then((_) {
-      SmartDialog.show(builder: (_) {
-        return Container(
-          width: 280,
-          height: 370,
-          decoration: BoxDecoration(
-            color: DIALOG_BG,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          alignment: Alignment.center,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text("[${playHeader.getReadablePlayId()}]$roundIndicator", style: TextStyle(color: Colors.white)),
-                Text(playHeader.opponentName != null
-                    ? l10n.messaging_scanQrCodeFromOpponentWithName(playHeader.opponentName??"?")
-                    : l10n.messaging_scanQrCodeFromOpponent, style: TextStyle(color: Colors.white)),
-                QrImageView(
-                  data: message.toUrl(),
-                  version: QrVersions.auto,
-                  backgroundColor: Colors.white,
-                  size: 250.0,
-                )
-              ],
-            ),
+      SmartDialog.show(builder: (dialogContext) {
+        return buildSmartDialogContainer(
+          dialogContext,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 12,
+            children: [
+              Text("[${playHeader.getReadablePlayId()}]$roundIndicator", style: TextStyle(color: Colors.white)),
+              Text(playHeader.opponentName != null
+                  ? l10n.messaging_scanQrCodeFromOpponentWithName(playHeader.opponentName??"?")
+                  : l10n.messaging_scanQrCodeFromOpponent, style: TextStyle(color: Colors.white)),
+              QrImageView(
+                data: message.toUrl(),
+                version: QrVersions.auto,
+                backgroundColor: Colors.white,
+                size: 250.0,
+              )
+            ],
           ),
         );
       })
       .then((_) {
-        if (showPlayCreatedMessage) {
+        if (showPlayCreatedMessage && context.mounted && ModalRoute.of(context)?.isCurrent == true) {
           showPlayCreatedDialog(context, user, playHeader, l10n);
         }
-      });;
+      });
     });
     
   }
@@ -569,7 +561,7 @@ class MessageService {
       SharePlus.instance.share(
           ShareParams(text: shareMessage, subject: '$APP_NAME interaction'))
           .then((_) {
-        if (showPlayCreatedMessage) {
+        if (showPlayCreatedMessage && context.mounted && ModalRoute.of(context)?.isCurrent == true) {
           showPlayCreatedDialog(context, user, playHeader, l10n);
         }
       });

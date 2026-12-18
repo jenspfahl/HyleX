@@ -116,8 +116,9 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
 
     fgbgSubscription = FGBGEvents.instance.stream.listen((event) {
       if (event == FGBGType.background) {
-        // TODO could be removed, we save whenever we change the play
-        gameEngine.savePlayState();
+        if (mounted && (!gameEngine.play.multiPlay || !gameEngine.isBoardLocked())) {
+          gameEngine.savePlayState();
+        }
       }
     });
 
@@ -133,7 +134,11 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
         final roleToAnimate = gameEngine.play.moveToAnimate?.toRole();
         gameEngine.play.moveToAnimate = null;
         // setting state directly leads to stopping animations
-        Future.delayed(Duration(milliseconds: roleToAnimate == Role.Chaos ? 50 : 500), () => setState(() {}));
+        Future.delayed(Duration(milliseconds: roleToAnimate == Role.Chaos ? 50 : 500), () {
+          if (mounted) {
+            setState(() {});
+          }
+        });
       }
     });
 
@@ -195,11 +200,14 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
 
   Widget _buildGameBody() {
 
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
         await gameEngine.pauseGame(); //await to get the play saved to avoid race conditions
-        Navigator.pop(super.context); // go to start page
-        return true;
+        if (mounted) {
+          Navigator.pop(context);
+        }
       },
       child: Scaffold(
                 appBar: AppBar(
@@ -417,12 +425,12 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                             final latestSnapshot = await StorageService().loadMultiPlayFromHeader(gameEngine.play.header, asSnapshot: true);
                             if (latestSnapshot != null) {
                               confirm(l10n.matchMenu_redoLastMessageConfirmation, MaterialLocalizations.of(context), () async {
-                                await StorageService().savePlay(latestSnapshot);
+                                await StorageService().savePlay(latestSnapshot, force: true);
                                 gameEngine.play = latestSnapshot;
                                 setState(() {});
                                 toastInfo(context, l10n.done);
 
-                              }, icon: Icons.warning, height: 400, width: 300, title: l10n.caution);
+                              }, icon: Icons.warning, title: l10n.caution);
                             }
                             else {
                               showAlertDialog("No last state to use to repair current state!");
@@ -1624,7 +1632,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     final currentLocale = Localizations.localeOf(context);
     final languageCode = currentLocale.languageCode;
 
-    SmartDialog.show(builder: (_) {
+    SmartDialog.show(builder: (dialogContext) {
       List<Widget> children = [
         Text(
           l10n.matchMenu_matchInfo,
@@ -1670,20 +1678,13 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
       ];
 
 
-      return Container(
-        height: 500,
-        width: 330,
-        decoration: BoxDecoration(
-          color: DIALOG_BG,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        alignment: Alignment.center,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: children,
-          ),
+      return buildSmartDialogContainer(
+        dialogContext,
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 6,
+          children: children,
         ),
       );
     });
@@ -1693,8 +1694,11 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     return Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(key + ":",
-            style: const TextStyle(color: Colors.white, fontSize: 15)),
+          Flexible(
+            child: Text(key + ":",
+              style: const TextStyle(color: Colors.white, fontSize: 15)),
+          ),
+          const SizedBox(width: 8),
           Text(value,
             style: const TextStyle(color: Colors.white, fontSize: 15)),
         ],

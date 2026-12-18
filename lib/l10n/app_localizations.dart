@@ -1761,14 +1761,14 @@ abstract class AppLocalizations {
   /// No description provided for @messaging_inviteMessage.
   ///
   /// In en, this message translates to:
-  /// **'I ({name}) would like to invite you to a HyleX match ({dimension}x{dimension}). Click the link to reply to my invitation in the app (HyleX app required).'**
-  String messaging_inviteMessage(Object dimension, Object name);
+  /// **'I ({name}) would like to invite you to a HyleX match ({dimension}x{dimension}{playMode}). Click the link to reply to my invitation in the app (HyleX app required).'**
+  String messaging_inviteMessage(Object dimension, Object name, Object playMode);
 
   /// No description provided for @messaging_inviteMessageWithoutName.
   ///
   /// In en, this message translates to:
-  /// **'I would like to invite you to a HyleX match ({dimension}x{dimension}). Click the link to reply to my invitation in the app (HyleX app required).'**
-  String messaging_inviteMessageWithoutName(Object dimension);
+  /// **'I would like to invite you to a HyleX match ({dimension}x{dimension}{playMode}). Click the link to reply to my invitation in the app (HyleX app required).'**
+  String messaging_inviteMessageWithoutName(Object dimension, Object playMode);
 
   /// No description provided for @messaging_acceptInvitation.
   ///

@@ -9,6 +9,49 @@ import '../l10n/app_localizations.dart';
 const DIALOG_BG = Color(0xFF2E1B1A);
 
 
+Widget buildSmartDialogContainer(
+  BuildContext context, {
+  bool fitContentWidth = false,
+  EdgeInsetsGeometry padding = const EdgeInsets.all(18.0),
+  BorderRadiusGeometry? borderRadius,
+  required Widget child,
+}) {
+  final mediaQuery = MediaQuery.of(context);
+  final availableWidth = max(0.0, mediaQuery.size.width - mediaQuery.padding.horizontal);
+  final maxWidth = max(0.0, availableWidth - 32);
+  final maxHeight = max(
+    0.0,
+    mediaQuery.size.height - mediaQuery.padding.vertical - mediaQuery.viewInsets.vertical - 48,
+  );
+  final targetWidth = fitContentWidth
+      ? null
+      : min(maxWidth, max(300.0, availableWidth * 2 / 3));
+
+  return SafeArea(
+    child: Padding(
+      padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: maxWidth,
+          maxHeight: maxHeight,
+        ),
+        child: Container(
+          width: targetWidth,
+          decoration: BoxDecoration(
+            color: DIALOG_BG,
+            borderRadius: borderRadius ?? BorderRadius.circular(10),
+          ),
+          child: SingleChildScrollView(
+            padding: padding,
+            child: child,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+
 void showAlertDialog(String text,
     {
       IconData? icon = Icons.error,
@@ -25,12 +68,11 @@ void showAlertDialog(String text,
     builder: (context) {
     return GestureDetector(
       onTap: () => SmartDialog.dismiss(),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          color: DIALOG_BG,
-        ),
+      child: buildSmartDialogContainer(
+        context,
+        fitContentWidth: true,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+        borderRadius: BorderRadius.circular(8),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) Icon(icon, size: 22, color: Colors.white70),
           Container(
@@ -69,14 +111,10 @@ void askOrDo(bool confirmCondition, String confirmText, AppLocalizations l10n, F
 void confirm(String text, MaterialLocalizations l10n, Function() okHandler, {
   String? title,
   IconData? icon,
-  double? height,
-  double? width,
 }) {
   showChoiceDialog(text,
       title: title,
       icon: icon,
-      width: width,
-      height: height,
       firstString: l10n.okButtonLabel,
       firstHandler: okHandler,
       secondString: l10n.cancelButtonLabel,
@@ -88,14 +126,10 @@ void ask(String text, AppLocalizations l10n, Function() yesHandler, {
   String? title,
   String? noString,
   Function()? noHandler,
-  double? height,
-  double? width,
 }) {
   showChoiceDialog(text,
       title: title,
       icon: icon,
-      height: height,
-      width: width,
       firstString: l10n.yes,
       firstHandler: yesHandler,
       secondString: noString ?? l10n.no,
@@ -109,8 +143,6 @@ void showChoiceDialog(
     {
       String? title,
       IconData? icon,
-      double? height,
-      double? width,
       required String firstString,
       String? firstDescriptionString,
       required Function() firstHandler,
@@ -130,72 +162,38 @@ void showChoiceDialog(
   }) {
   SmartDialog.dismiss();
 
-  SmartDialog.show(tag: "CUSTOM", builder: (_) {
-    var calcHeight = 180 + text.length.toDouble();
-    if (title != null) calcHeight += 30;
-    if (thirdString != null && thirdHandler != null) {
-      calcHeight += 50;
-    }
-    if (fourthString != null && fourthHandler != null) {
-      calcHeight += 50;
-    }
-    if (fifthString != null && fifthHandler != null) {
-      calcHeight += 50;
-    }
-
-    if (firstDescriptionString != null) {
-      calcHeight += firstDescriptionString.length.toDouble() * 2;
-    }
-    if (secondDescriptionString != null) {
-      calcHeight += secondDescriptionString.length.toDouble() * 2;
-    }
-    if (thirdDescriptionString != null) {
-      calcHeight += thirdDescriptionString.length.toDouble() * 2;
-    }
-    if (fourthDescriptionString != null) {
-      calcHeight += fourthDescriptionString.length.toDouble() * 2;
-    }
-    if (fifthDescriptionString != null) {
-      calcHeight += fifthDescriptionString.length.toDouble() * 2;
-    }
-
-    return Container(
-      height: height ?? calcHeight,
-      width: width ?? 220,
-      decoration: BoxDecoration(
-        color: DIALOG_BG,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      alignment: Alignment.center,
-      child: Padding(
-        padding: const EdgeInsets.all(18.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            if (icon != null || title != null) Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              if (icon != null) Icon(icon, color: Colors.white),
-              if (icon != null && title != null) const Text(" "),
-              if (title != null) Text(title, style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
-            ]),
-            Text(
-              text,
-              style: const TextStyle(color: Colors.white),
+  SmartDialog.show(tag: "CUSTOM", builder: (context) {
+    return buildSmartDialogContainer(
+      context,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
+        children: [
+          if (icon != null || title != null) Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            if (icon != null) Icon(icon, color: Colors.white),
+            if (icon != null && title != null) const Text(" "),
+            if (title != null) Flexible(
+              child: Text(title, style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
             ),
-            _buildChoiceButton(firstHandler, _emphasise(firstString, highlightButtonIndex == 0), firstDescriptionString,
-                highlighted: highlightButtonIndex == 0),
-            _buildChoiceButton(secondHandler, _emphasise(secondString, highlightButtonIndex == 1), secondDescriptionString,
-                highlighted: highlightButtonIndex == 1),
-            if (thirdString != null && thirdHandler != null)
-              _buildChoiceButton(thirdHandler, _emphasise(thirdString, highlightButtonIndex == 2), thirdDescriptionString,
-                  highlighted: highlightButtonIndex == 2),
-            if (fourthString != null && fourthHandler != null)
-              _buildChoiceButton(fourthHandler, _emphasise(fourthString, highlightButtonIndex == 3), fourthDescriptionString,
-                  highlighted: highlightButtonIndex == 3),
-            if (fifthString != null && fifthHandler != null)
-              _buildChoiceButton(fifthHandler, _emphasise(fifthString, highlightButtonIndex == 4), fifthDescriptionString,
-                  highlighted: highlightButtonIndex == 4),
-          ],
-        ),
+          ]),
+          Text(
+            text,
+            style: const TextStyle(color: Colors.white),
+          ),
+          _buildChoiceButton(firstHandler, _emphasise(firstString, highlightButtonIndex == 0), firstDescriptionString,
+              highlighted: highlightButtonIndex == 0),
+          _buildChoiceButton(secondHandler, _emphasise(secondString, highlightButtonIndex == 1), secondDescriptionString,
+              highlighted: highlightButtonIndex == 1),
+          if (thirdString != null && thirdHandler != null)
+            _buildChoiceButton(thirdHandler, _emphasise(thirdString, highlightButtonIndex == 2), thirdDescriptionString,
+                highlighted: highlightButtonIndex == 2),
+          if (fourthString != null && fourthHandler != null)
+            _buildChoiceButton(fourthHandler, _emphasise(fourthString, highlightButtonIndex == 3), fourthDescriptionString,
+                highlighted: highlightButtonIndex == 3),
+          if (fifthString != null && fifthHandler != null)
+            _buildChoiceButton(fifthHandler, _emphasise(fifthString, highlightButtonIndex == 4), fifthDescriptionString,
+                highlighted: highlightButtonIndex == 4),
+        ],
       ),
     );
   });
@@ -223,11 +221,16 @@ OutlinedButton _buildChoiceButton(
           handler();
         },
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 16, 8, 4),
-              child: Text(title.toUpperCase(), style: TextStyle(fontWeight: highlighted ? FontWeight.bold : null)),
+              child: Text(
+                title.toUpperCase(),
+                style: TextStyle(fontWeight: highlighted ? FontWeight.bold : null),
+                textAlign: TextAlign.center,
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 16),
@@ -255,13 +258,12 @@ OutlinedButton _buildChoiceButton(
 showProgressDialog(String text) async {
   SmartDialog.dismiss();
 
-  SmartDialog.showLoading(msg: text, builder: (_) {
-    return Container(
+  SmartDialog.showLoading(msg: text, builder: (context) {
+    return buildSmartDialogContainer(
+      context,
+      fitContentWidth: true,
       padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
-      decoration: BoxDecoration(
-        color: DIALOG_BG,
-        borderRadius: BorderRadius.circular(15),
-      ),
+      borderRadius: BorderRadius.circular(15),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         //loading animation
         CircularProgressIndicator(
@@ -284,8 +286,6 @@ void showInputDialog(
     String text,
     MaterialLocalizations l10n,
     {
-      double? height,
-      double? width,
       String? prefilledText,
       bool requiresInput = false, // TODO implement this
       required Function(String) okHandler,
@@ -307,75 +307,67 @@ void showInputDialog(
     return StatefulBuilder(
         builder: (BuildContext context, setState) {
 
-          return Container(
-            height: height ?? 200 + text.length.toDouble() + (thirdText != null ? 50 : 0),
-            width: width ?? 300,
-            decoration: BoxDecoration(
-              color: DIALOG_BG,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            alignment: Alignment.center,
-            child: Padding(
-              padding: const EdgeInsets.all(18.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    text,
-                    style: const TextStyle(color: Colors.white),
+          return buildSmartDialogContainer(
+            context,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 12,
+              children: [
+                Text(
+                  text,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                TextField(
+                  controller: controller,
+                  maxLength: maxLength,
+                  minLines: minLines,
+                  maxLines: maxLines,
+                  decoration: InputDecoration(
+                    errorText: valid ? null : validationMessage,
+                    errorMaxLines: 3,
                   ),
-                  TextField(
-                    controller: controller,
-                    maxLength: maxLength,
-                    minLines: minLines,
-                    maxLines: maxLines,
-                    decoration: InputDecoration(
-                      errorText: valid ? null : validationMessage,
-                      errorMaxLines: 3,
-                    ),
-                    style: TextStyle(color: Colors.lightGreenAccent),
-                    onChanged: (v) {
-                      if (validationHandler != null) {
-                        setState(() => valid = validationHandler(v));
+                  style: TextStyle(color: Colors.lightGreenAccent),
+                  onChanged: (v) {
+                    if (validationHandler != null) {
+                      setState(() => valid = validationHandler(v));
+                    }
+                  },
+                  cursorColor: Colors.lightGreen,
+                ),
+                OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                        foregroundColor: valid ? Colors.lightGreenAccent : Colors.grey),
+                    onPressed: () {
+                      if (valid) {
+                        SmartDialog.dismiss();
+                        okHandler(controller.text);
                       }
                     },
-                    cursorColor: Colors.lightGreen,
-                  ),
-                  OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                          foregroundColor: valid ? Colors.lightGreenAccent : Colors.grey),
-                      onPressed: () {
-                        if (valid) {
-                          SmartDialog.dismiss();
-                          okHandler(controller.text);
-                        }
-                      },
-                      child: Text(l10n.okButtonLabel)),
+                    child: Text(l10n.okButtonLabel)),
+                OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.lightGreenAccent),
+                    onPressed: () {
+                      SmartDialog.dismiss();
+                      if (cancelHandler != null) {
+                        cancelHandler();
+                      }
+                    },
+                    child: Text(l10n.cancelButtonLabel)
+                ),
+                if (thirdText != null)
                   OutlinedButton(
                       style: OutlinedButton.styleFrom(
                           foregroundColor: Colors.lightGreenAccent),
                       onPressed: () {
-                        SmartDialog.dismiss();
-                        if (cancelHandler != null) {
-                          cancelHandler();
+                        if (thirdHandler != null) {
+                          thirdHandler(controller);
                         }
                       },
-                      child: Text(l10n.cancelButtonLabel)
+                      child: Text(thirdText)
                   ),
-                  if (thirdText != null)
-                    OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.lightGreenAccent),
-                        onPressed: () {
-                          if (thirdHandler != null) {
-                            thirdHandler(controller);
-                          }
-                        },
-                        child: Text(thirdText)
-                    ),
 
-                ],
-              ),
+              ],
             ),
           );
         }

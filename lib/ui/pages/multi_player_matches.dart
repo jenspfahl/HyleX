@@ -25,6 +25,8 @@ import '../dialogs.dart';
 import 'game_ground.dart';
 
 
+const MULTI_PLAYER_MATCHES = "multi_player_matches";
+
 GlobalKey<MultiPlayerMatchesState> globalMultiPlayerMatchesKey = GlobalKey();
 
 enum SortOrder {BY_PLAY_ID, BY_STATE, BY_LATEST, BY_OPPONENT}
@@ -113,8 +115,6 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                 icon: const Icon(Icons.sort),
                 onPressed: () {
                   showChoiceDialog(l10n.matchList_sortBy + ":",
-                      width: 350,
-                      height: 500,
                       firstString: l10n.matchList_sortByCurrentStatusTitle,
                       firstDescriptionString: l10n.matchList_sortByCurrentStatusDesc,
                       firstHandler: () => _triggerSort(SortOrder.BY_STATE),
@@ -326,7 +326,6 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                       }
                       else if (playHeader.isStateShareable()) {
                         showChoiceDialog(l10n.messaging_opponentNeedsToReact,
-                            width: 270,
                             firstString: l10n.messaging_shareAgain,
                             firstHandler: () {
                               MessageService().sendCurrentPlayState(
@@ -641,23 +640,21 @@ bool isMultiPlayerMatchesOnTop() {
 
 openMultiPlayerMatches(BuildContext context, User user, String playId) {
   if (globalMultiPlayerMatchesKey.currentState != null) { // MultiPlayerMatches is in route stack
-    // pop until MultiPlayerMatches is on top
-    if (!isMultiPlayerMatchesOnTop()) {
-      Navigator.pop(context);
-      if (!isMultiPlayerMatchesOnTop()) {
-        Navigator.pop(context);
-      }
-    }
+    // pop until MultiPlayerMatches is on top (also dismissing any open modals/sheets)
+    Navigator.popUntil(context, (r) => r.settings.name == MULTI_PLAYER_MATCHES || r.isFirst);
 
     globalMultiPlayerMatchesKey.currentState!.scrollToPlayId(playId);
   }
   else {
     Navigator.push(context,
-        MaterialPageRoute(builder: (_) {
-          return MultiPlayerMatches(user,
-              key: globalMultiPlayerMatchesKey,
-              scrollToPlayId: playId);
-        }));
+        MaterialPageRoute(
+          builder: (_) {
+            return MultiPlayerMatches(user,
+                key: globalMultiPlayerMatchesKey,
+                scrollToPlayId: playId);
+          },
+          settings: RouteSettings(name: MULTI_PLAYER_MATCHES),
+        ));
   }
 }
 
