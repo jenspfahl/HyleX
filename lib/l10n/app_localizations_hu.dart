@@ -927,13 +927,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'Teljes mérkőzésállapot megosztása ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'Én ($name) megosztom a HyleX-mérkőzésünk $playId (${dimension}x$dimension$playMode) teljes állapotát. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'Én ($name) megosztom a HyleX-mérkőzésünk (${dimension}x$dimension$playMode) teljes állapotát. Aktuális kör: $round, következik: $nextPlayer. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'Megosztom a HyleX-mérkőzésünk $playId (${dimension}x$dimension$playMode) teljes állapotát. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'Megosztom a HyleX-mérkőzésünk (${dimension}x$dimension$playMode) teljes állapotát. Aktuális kör: $round, következik: $nextPlayer. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
   }
 
   @override

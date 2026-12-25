@@ -927,13 +927,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'שתף את מצב המשחק המלא ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'אני ($name) משתף את המצב המלא של משחק ה-HyleX שלנו $playId (${dimension}x$dimension$playMode). פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'אני ($name) משתף את המצב המלא של משחק ה-HyleX שלנו (${dimension}x$dimension$playMode). סיבוב נוכחי: $round, תורו של: $nextPlayer. פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'אני משתף את המצב המלא של משחק ה-HyleX שלנו $playId (${dimension}x$dimension$playMode). פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'אני משתף את המצב המלא של משחק ה-HyleX שלנו (${dimension}x$dimension$playMode). סיבוב נוכחי: $round, תורו של: $nextPlayer. פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
   }
 
   @override

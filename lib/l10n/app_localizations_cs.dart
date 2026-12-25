@@ -927,13 +927,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'Sdílet celý stav zápasu ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'Já ($name) sdílím celý stav našeho zápasu HyleX $playId (${dimension}x$dimension$playMode). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'Já ($name) sdílím celý stav našeho zápasu HyleX (${dimension}x$dimension$playMode). Aktuální kolo: $round, na tahu: $nextPlayer. Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'Sdílím celý stav našeho zápasu HyleX $playId (${dimension}x$dimension$playMode). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'Sdílím celý stav našeho zápasu HyleX (${dimension}x$dimension$playMode). Aktuální kolo: $round, na tahu: $nextPlayer. Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
   }
 
   @override

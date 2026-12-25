@@ -291,16 +291,20 @@ class MessageService {
           final playModeSuffix = play.header.playMode == PlayMode.Classic
               ? ", ${PlayMode.Classic.getName(l10n)}"
               : "";
+          final nextPlayer = play.currentPlayer == PlayerType.LocalUser
+              ? l10n.dialog_whoToStartMe
+              : l10n.player_localUser;
           return user.name.isEmpty
               ? l10n.messaging_fullStateMessageWithoutName(
-                  play.header.dimension, play.getReadablePlayId(), playModeSuffix)
+                  play.header.dimension, nextPlayer, playModeSuffix, play.currentRound)
               : l10n.messaging_fullStateMessage(
-                  play.header.dimension, user.name, play.getReadablePlayId(), playModeSuffix);
+                  play.header.dimension, user.name, nextPlayer, playModeSuffix, play.currentRound);
         },
         contextProvider,
         saveState,
         share,
         showAllOptions,
+        round: play.currentRound,
     );
   }
 

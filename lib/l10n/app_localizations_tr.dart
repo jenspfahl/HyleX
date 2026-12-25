@@ -927,13 +927,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'Tam maç durumunu paylaş ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'Ben ($name), HyleX maçımızın $playId (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'Ben ($name), HyleX maçımızın (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Mevcut tur: $round, sıradaki oyuncu: $nextPlayer. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'HyleX maçımızın $playId (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'HyleX maçımızın (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Mevcut tur: $round, sıradaki oyuncu: $nextPlayer. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
   }
 
   @override

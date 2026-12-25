@@ -927,13 +927,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get matchMenu_shareFullMatchState => '分享完整对局状态 ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return '我（$name）分享了我们的 HyleX 对局 $playId（${dimension}x$dimension$playMode）的完整状态。在 HyleX 中打开链接即可恢复或同步对局。';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return '我（$name）分享了我们的 HyleX 对局（${dimension}x$dimension$playMode）的完整状态。当前回合：$round，当前轮到：$nextPlayer。在 HyleX 中打开链接即可恢复或同步对局。';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return '我分享了我们的 HyleX 对局 $playId（${dimension}x$dimension$playMode）的完整状态。在 HyleX 中打开链接即可恢复或同步对局。';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return '我分享了我们的 HyleX 对局（${dimension}x$dimension$playMode）的完整状态。当前回合：$round，当前轮到：$nextPlayer。在 HyleX 中打开链接即可恢复或同步对局。';
   }
 
   @override

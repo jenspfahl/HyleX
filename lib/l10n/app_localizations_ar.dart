@@ -927,13 +927,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'مشاركة حالة المباراة الكاملة ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'أنا ($name) أشارك الحالة الكاملة لمباراتنا في HyleX $playId ($dimension×$dimension$playMode). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'أنا ($name) أشارك الحالة الكاملة لمباراتنا في HyleX ($dimension×$dimension$playMode). الجولة الحالية: $round، الدور على: $nextPlayer. افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'أشارك الحالة الكاملة لمباراتنا في HyleX $playId ($dimension×$dimension$playMode). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'أشارك الحالة الكاملة لمباراتنا في HyleX ($dimension×$dimension$playMode). الجولة الحالية: $round، الدور على: $nextPlayer. افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
   }
 
   @override

@@ -927,13 +927,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get matchMenu_shareFullMatchState => 'Udostępnij pełny stan meczu ..';
 
   @override
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
-    return 'Ja ($name) udostępniam pełny stan naszego meczu HyleX $playId (${dimension}x$dimension$playMode). Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round) {
+    return 'Ja ($name) udostępniam pełny stan naszego meczu HyleX (${dimension}x$dimension$playMode). Bieżąca runda: $round, ruch: $nextPlayer. Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
   }
 
   @override
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
-    return 'Udostępniam pełny stan naszego meczu HyleX $playId (${dimension}x$dimension$playMode). Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round) {
+    return 'Udostępniam pełny stan naszego meczu HyleX (${dimension}x$dimension$playMode). Bieżąca runda: $round, ruch: $nextPlayer. Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
   }
 
   @override

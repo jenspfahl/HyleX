@@ -1803,14 +1803,14 @@ abstract class AppLocalizations {
   /// No description provided for @messaging_fullStateMessage.
   ///
   /// In en, this message translates to:
-  /// **'I ({name}) am sharing the full state of our HyleX match {playId} ({dimension}x{dimension}{playMode}). Open the link in HyleX to restore or sync the match.'**
-  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode);
+  /// **'I ({name}) am sharing the full state of our HyleX match ({dimension}x{dimension}{playMode}). Current round: {round}, next to move: {nextPlayer}. Open the link in HyleX to restore or sync the match.'**
+  String messaging_fullStateMessage(Object dimension, Object name, Object nextPlayer, Object playMode, Object round);
 
   /// No description provided for @messaging_fullStateMessageWithoutName.
   ///
   /// In en, this message translates to:
-  /// **'I am sharing the full state of our HyleX match {playId} ({dimension}x{dimension}{playMode}). Open the link in HyleX to restore or sync the match.'**
-  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode);
+  /// **'I am sharing the full state of our HyleX match ({dimension}x{dimension}{playMode}). Current round: {round}, next to move: {nextPlayer}. Open the link in HyleX to restore or sync the match.'**
+  String messaging_fullStateMessageWithoutName(Object dimension, Object nextPlayer, Object playMode, Object round);
 
   /// No description provided for @dialog_restoreFullMatchState.
   ///
