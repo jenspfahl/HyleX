@@ -924,6 +924,39 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Teljes mérkőzésállapot megosztása ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Én ($name) megosztom a HyleX-mérkőzésünk $playId (${dimension}x$dimension$playMode) teljes állapotát. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Megosztom a HyleX-mérkőzésünk $playId (${dimension}x$dimension$playMode) teljes állapotát. Nyisd meg a linket a HyleX alkalmazásban a mérkőzés visszaállításához vagy szinkronizálásához.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent megosztotta a(z) $playId mérkőzés ($playMode $dimension x $dimension) teljes állapotát. Szeretnéd visszaállítani ezt a mérkőzést?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'A(z) $playId mérkőzés már létezik ezen az eszközön. Szeretnéd felülírni a(z) $opponent által megosztott teljes állapottal?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Ez a mérkőzésállapot ($playId) egy másik játékosnak szól, és nem importálható.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'A(z) $playId mérkőzés visszaállítva.';
+  }
+
+  @override
   String get playState_initialised => 'Új játék';
 
   @override

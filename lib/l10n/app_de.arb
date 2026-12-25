@@ -317,6 +317,13 @@
   "messaging_rejectInvitation": "Es tut mir leid, ich muss die Einladung leider ablehnen. Vielleicht ein anderes Mal.",
   "messaging_nextMove": "Das ist mein Zug in Runde {round} als {role}.",
   "messaging_resign": "Puh, ganz schön schwierig! Ich gebe in Runde {round} auf.",
+  "matchMenu_shareFullMatchState": "Vollständigen Spielstand teilen ..",
+  "messaging_fullStateMessage": "Ich ({name}) teile den vollständigen Spielstand unseres HyleX-Matches {playId} ({dimension}x{dimension}{playMode}). Öffne den Link in HyleX, um das Match wiederherzustellen oder zu synchronisieren.",
+  "messaging_fullStateMessageWithoutName": "Ich teile den vollständigen Spielstand unseres HyleX-Matches {playId} ({dimension}x{dimension}{playMode}). Öffne den Link in HyleX, um das Match wiederherzustellen oder zu synchronisieren.",
+  "dialog_restoreFullMatchState": "{opponent} hat den vollständigen Spielstand von Match {playId} ({playMode} {dimension} x {dimension}) geteilt. Möchtest du dieses Match wiederherstellen?",
+  "dialog_overwriteFullMatchState": "Match {playId} existiert bereits auf diesem Gerät. Möchtest du es mit dem von {opponent} geteilten Spielstand überschreiben?",
+  "error_fullStateNotForYou": "Dieser Spielstand ({playId}) ist für einen anderen Spieler bestimmt und kann nicht importiert werden.",
+  "messaging_matchRestored": "Match {playId} wurde wiederhergestellt.",
 
   "playState_initialised": "Neues Spiel",
   "playState_remoteOpponentInvited": "Einladung gesendet",

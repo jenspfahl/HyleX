@@ -275,7 +275,7 @@ class MessageService {
       User user,
       BuildContext Function()? contextProvider,
       {
-        bool saveState = true,
+        bool saveState = false,
         bool share = true,
         bool showAllOptions = false,
       }) {
@@ -287,7 +287,16 @@ class MessageService {
         serializedMessage,
         play.header,
         user,
-        (l10n) =>  "Full match state",
+        (l10n) {
+          final playModeSuffix = play.header.playMode == PlayMode.Classic
+              ? ", ${PlayMode.Classic.getName(l10n)}"
+              : "";
+          return user.name.isEmpty
+              ? l10n.messaging_fullStateMessageWithoutName(
+                  play.header.dimension, play.getReadablePlayId(), playModeSuffix)
+              : l10n.messaging_fullStateMessage(
+                  play.header.dimension, user.name, play.getReadablePlayId(), playModeSuffix);
+        },
         contextProvider,
         saveState,
         share,

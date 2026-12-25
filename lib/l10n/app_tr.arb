@@ -312,6 +312,13 @@
   "messaging_rejectInvitation": "Üzgünüm, daveti reddetmek zorundayım. Belki başka bir sefere.",
   "messaging_nextMove": "Bu, {role} olarak {round}. turdaki hamlem.",
   "messaging_resign": "Of, oldukça zormuş! {round}. turda pes ediyorum.",
+  "matchMenu_shareFullMatchState": "Tam maç durumunu paylaş ..",
+  "messaging_fullStateMessage": "Ben ({name}), HyleX maçımızın {playId} ({dimension}x{dimension}{playMode}) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.",
+  "messaging_fullStateMessageWithoutName": "HyleX maçımızın {playId} ({dimension}x{dimension}{playMode}) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.",
+  "dialog_restoreFullMatchState": "{opponent}, {playId} maçının ({playMode} {dimension} x {dimension}) tam durumunu paylaştı. Bu maçı geri yüklemek istiyor musun?",
+  "dialog_overwriteFullMatchState": "{playId} maçı bu cihazda zaten mevcut. {opponent} tarafından paylaşılan tam durumla üzerine yazmak istiyor musun?",
+  "error_fullStateNotForYou": "Bu maç durumu ({playId}) başka bir oyuncu için oluşturulmuş ve içe aktarılamaz.",
+  "messaging_matchRestored": "{playId} maçı geri yüklendi.",
 
   "playState_initialised": "Yeni Oyun",
   "playState_remoteOpponentInvited": "Davet Gönderildi",

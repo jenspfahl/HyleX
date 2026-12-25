@@ -285,23 +285,31 @@ class StartPageState extends State<StartPage> {
     try {
       debugPrint("received: [$playId] ${extractOperation.name}");
       if (extractOperation == Operation.FullState) {
-        showAlertDialog('Not yet implemented!'); return;
-        if (header != null) {
-          showAlertDialog("Cannot restore the full state of ${header.getReadablePlayId()}, because it already exists. ");
-        }
-        else {
-          final (message, error) = await serializedMessage.deserialize(null, null, l10n); //TODO cannot verify auth sig, no opponentId
-          if (message != null) {
-            final inviteMessage = message as FullStateMessage;
-            if (inviteMessage.user.id == _user.id) {
-              showAlertDialog(l10n.error_cannotReactToOwnInvitation);
-            }
-            else {
-              //TODO
-            }
+        final (message, error) = await serializedMessage.deserialize(
+            null, null, l10n);
+        if (error != null) {
+          if (header != null) {
+            MessageService().showMessageWithJumpOption(Icons.warning, error, l10n, header, context, _user);
           }
-          else if (error != null) {
+          else {
             showAlertDialog(error);
+          }
+          return;
+        }
+        if (message != null) {
+          final fullStateMessage = message as FullStateMessage;
+          final isSender = fullStateMessage.senderId == _user.id;
+          final isReceiver = fullStateMessage.opponentId == _user.id;
+          final expectedOpponentId = isSender
+              ? fullStateMessage.opponentId
+              : fullStateMessage.senderId;
+
+          if ((!isSender && !isReceiver)
+              || (header != null && header.opponentId != null && header.opponentId != expectedOpponentId)) {
+            showAlertDialog(l10n.error_fullStateNotForYou(toReadablePlayId(fullStateMessage.playId)));
+          }
+          else {
+            _handleReceiveFullState(serializedMessage, fullStateMessage, header, forSender: isSender);
           }
         }
       }
@@ -366,6 +374,63 @@ class StartPageState extends State<StartPage> {
       showAlertDialog("Cannot handle this message!\n" + e.toString());
     }
 
+  }
+
+  Future<void> _handleReceiveFullState(
+      SerializedMessage serializedMessage,
+      FullStateMessage fullStateMessage,
+      PlayHeader? existingHeader, {
+      required bool forSender,
+  }) async {
+
+    final readablePlayId = toReadablePlayId(fullStateMessage.playId);
+    final senderLabel = fullStateMessage.senderName.isNotEmpty
+        ? fullStateMessage.senderName
+        : toReadableUserId(fullStateMessage.senderId);
+
+    Future<void> applyRestore() async {
+      final restoredPlay = forSender
+          ? fullStateMessage.toRestoredPlayForSender()
+          : fullStateMessage.toRestoredPlayForReceiver();
+      if (existingHeader != null) {
+        restoredPlay.header.props.addAll(existingHeader.props);
+        restoredPlay.header.commContext.messageHistory.addAll(existingHeader.commContext.messageHistory);
+      }
+      restoredPlay.header.commContext.messageHistory.add(ChannelMessage(Channel.In, serializedMessage));
+
+      await StorageService().savePlay(restoredPlay, force: true);
+      await StorageService().deleteMultiPlaySnapshot(restoredPlay.header.playId);
+      globalMultiPlayerMatchesKey.currentState?.playHeaderChanged();
+
+      _continueMultiPlayerGame(context, restoredPlay, null, () {
+        toastInfo(context, l10n.messaging_matchRestored(readablePlayId));
+      });
+    }
+
+    await SmartDialog.dismiss();
+
+    if (existingHeader != null) {
+      confirm(
+        l10n.dialog_overwriteFullMatchState(senderLabel, readablePlayId),
+        MaterialLocalizations.of(context),
+        applyRestore,
+        icon: Icons.warning,
+        title: l10n.caution,
+      );
+    }
+    else {
+      ask(
+        l10n.dialog_restoreFullMatchState(
+          fullStateMessage.playSize.dimension,
+          senderLabel,
+          readablePlayId,
+          fullStateMessage.playMode.getName(l10n),
+        ),
+        l10n,
+        applyRestore,
+        title: readablePlayId,
+      );
+    }
   }
 
   Future<void> _handleReceiveInvite(

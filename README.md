@@ -1,4 +1,5 @@
-![Static Badge](https://img.shields.io/badge/made_by-a_human_(not_AI)-green)
+
+![Static Badge](https://img.shields.io/badge/made_by-a_human_(with_AI support)-green)
 
 
 

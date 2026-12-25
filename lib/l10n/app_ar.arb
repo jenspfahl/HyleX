@@ -311,6 +311,13 @@
   "messaging_rejectInvitation": "أنا آسف، للاسف لازم أرفض الدعوة. ممكن وقت تاني.",
   "messaging_nextMove": "دي حركتي في الجولة {round} كـ {role}.",
   "messaging_resign": "أوف، شكلها صعبة جداً! أنا هستسلم في الجولة {round}..",
+  "matchMenu_shareFullMatchState": "مشاركة حالة المباراة الكاملة ..",
+  "messaging_fullStateMessage": "أنا ({name}) أشارك الحالة الكاملة لمباراتنا في HyleX {playId} ({dimension}×{dimension}{playMode}). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.",
+  "messaging_fullStateMessageWithoutName": "أشارك الحالة الكاملة لمباراتنا في HyleX {playId} ({dimension}×{dimension}{playMode}). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.",
+  "dialog_restoreFullMatchState": "شارك {opponent} الحالة الكاملة للمباراة {playId} ({playMode} {dimension} × {dimension}). هل تريد استعادة هذه المباراة؟",
+  "dialog_overwriteFullMatchState": "المباراة {playId} موجودة بالفعل على هذا الجهاز. هل تريد استبدالها بالحالة الكاملة التي شاركها {opponent}؟",
+  "error_fullStateNotForYou": "حالة المباراة هذه ({playId}) مخصصة للاعب آخر ولا يمكن استيرادها.",
+  "messaging_matchRestored": "تمت استعادة المباراة {playId}.",
 
   "playState_initialised": "لعبة جديدة",
   "playState_remoteOpponentInvited": "تم إرسال الدعوة",

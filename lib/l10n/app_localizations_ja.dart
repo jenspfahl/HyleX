@@ -924,6 +924,39 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'マッチの全状態を共有 ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return '私（$name）からHyleXマッチ $playId（${dimension}x$dimension$playMode）の全状態を共有します。HyleXでリンクを開いてマッチを復元または同期してください。';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'HyleXマッチ $playId（${dimension}x$dimension$playMode）の全状態を共有します。HyleXでリンクを開いてマッチを復元または同期してください。';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent がマッチ $playId（$playMode $dimension x $dimension）の全状態を共有しました。このマッチを復元しますか？';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'マッチ $playId はすでにこの端末に存在します。$opponent が共有した全状態で上書きしますか？';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'このマッチの状態（$playId）は別のプレイヤー向けのためインポートできません。';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'マッチ $playId を復元しました。';
+  }
+
+  @override
   String get playState_initialised => '新規ゲーム';
 
   @override

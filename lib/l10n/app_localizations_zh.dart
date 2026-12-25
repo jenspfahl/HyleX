@@ -924,6 +924,39 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => '分享完整对局状态 ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return '我（$name）分享了我们的 HyleX 对局 $playId（${dimension}x$dimension$playMode）的完整状态。在 HyleX 中打开链接即可恢复或同步对局。';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return '我分享了我们的 HyleX 对局 $playId（${dimension}x$dimension$playMode）的完整状态。在 HyleX 中打开链接即可恢复或同步对局。';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent 分享了对局 $playId（$playMode $dimension x $dimension）的完整状态。要恢复此对局吗？';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return '对局 $playId 已存在于此设备上。要用 $opponent 分享的完整状态覆盖它吗？';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return '此对局状态（$playId）属于其他玩家，无法导入。';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return '对局 $playId 已恢复。';
+  }
+
+  @override
   String get playState_initialised => '新游戏';
 
   @override

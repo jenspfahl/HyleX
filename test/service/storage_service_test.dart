@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hyle_x/engine/game_engine.dart';
+import 'package:hyle_x/model/chip.dart';
 import 'package:hyle_x/model/common.dart';
 import 'package:hyle_x/model/coordinate.dart';
 import 'package:hyle_x/model/messaging.dart';
@@ -133,6 +134,66 @@ void main() {
 
       // Nothing should have been written while locked.
       expect(await StorageService().loadMultiPlayHeader(header.playId), isNull);
+    });
+
+    test("force save on full-state restore overwrites existing match, clears old snapshot, and blocks stale saves", () async {
+      final header = PlayHeader.multiPlayInvitor(
+        PlaySize.Size5x5,
+        PlayMode.HyleX,
+        PlayOpener.Invitor,
+      );
+      header.state = PlayState.RemoteOpponentAccepted_ReadyToMove;
+      header.opponentId = remoteUser.id;
+      header.opponentName = remoteUser.name;
+      final playId = header.playId;
+      final oldPlay = Play.newMultiPlay(header);
+
+      // Existing local match has 2 messages in history + a snapshot
+      final invite = InviteMessage.fromHeaderAndUser(header, localUser);
+      invite.serializeWithContext(header.commContext, localUser.userSeed);
+      final move1 = Move.placed(GameChip(0), Coordinate(0, 0));
+      oldPlay.applyStaleMove(move1);
+      oldPlay.commitMove();
+      oldPlay.nextPlayer();
+      header.state = PlayState.WaitForOpponent;
+      MoveMessage(playId, header.playSize, 1, move1)
+          .serializeWithContext(header.commContext, localUser.userSeed);
+
+      expect(await StorageService().savePlay(oldPlay), true);
+      expect(await StorageService().savePlay(oldPlay, asSnapshot: true), true);
+      expect(await StorageService().loadMultiPlayFromHeader(header, asSnapshot: true), isNotNull);
+
+      // Restore from a FullStateMessage: preserve history + append FullStateMessage, force save, delete old snapshot
+      final restoredHeader = PlayHeader.internal(
+        playId,
+        PlaySize.Size5x5,
+        PlayMode.HyleX,
+        PlayState.ReadyToMove,
+        1,
+        Actor.Invitor,
+        PlayOpener.Invitor,
+        remoteUser.id,
+        remoteUser.name,
+      );
+      restoredHeader.commContext.messageHistory.addAll(header.commContext.messageHistory);
+      restoredHeader.commContext.messageHistory.add(
+        ChannelMessage(Channel.In, SerializedMessage("payload", "fullSig1")),
+      );
+      final restoredPlay = Play.newMultiPlay(restoredHeader);
+      restoredPlay.header.forceState(PlayState.ReadyToMove);
+
+      expect(await StorageService().savePlay(restoredPlay, force: true), true);
+      await StorageService().deleteMultiPlaySnapshot(playId);
+
+      // Old snapshot is gone
+      expect(await StorageService().loadMultiPlayFromHeader(restoredHeader, asSnapshot: true), isNull);
+
+      // Attempting to save the old stale play (e.g., from a disposing HyleXGround) is rejected!
+      expect(await StorageService().savePlay(oldPlay), false);
+
+      final persisted = await StorageService().loadMultiPlayHeader(playId);
+      expect(persisted?.state, PlayState.ReadyToMove);
+      expect(persisted?.commContext.messageHistory.length, 3);
     });
   });
 

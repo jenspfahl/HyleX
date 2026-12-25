@@ -924,6 +924,39 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Del fuld matchstatus ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Jeg ($name) deler den fulde status for vores HyleX-match $playId (${dimension}x$dimension$playMode). Åbn linket i HyleX for at gendanne eller synkronisere matchet.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Jeg deler den fulde status for vores HyleX-match $playId (${dimension}x$dimension$playMode). Åbn linket i HyleX for at gendanne eller synkronisere matchet.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent har delt den fulde status for matchet $playId ($playMode $dimension x $dimension). Vil du gendanne dette match?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'Matchet $playId findes allerede på denne enhed. Vil du overskrive det med den fulde status delt af $opponent?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Denne matchstatus ($playId) er beregnet til en anden spiller og kan ikke importeres.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'Matchet $playId er blevet gendannet.';
+  }
+
+  @override
   String get playState_initialised => 'Nyt spil';
 
   @override

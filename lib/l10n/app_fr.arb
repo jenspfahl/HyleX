@@ -314,6 +314,13 @@
   "messaging_rejectInvitation": "Désolé, je dois refuser l'invitation. Une prochaine fois peut-être !",
   "messaging_nextMove": "Voici mon coup à la manche {round} en tant que {role}.",
   "messaging_resign": "Ouf, c'est plutôt costaud ! J'abandonne à la manche {round}.",
+  "matchMenu_shareFullMatchState": "Partager l'état complet du match ..",
+  "messaging_fullStateMessage": "Moi ({name}), je partage l'état complet de notre match HyleX {playId} ({dimension}x{dimension}{playMode}). Ouvre le lien dans HyleX pour restaurer ou synchroniser le match.",
+  "messaging_fullStateMessageWithoutName": "Je partage l'état complet de notre match HyleX {playId} ({dimension}x{dimension}{playMode}). Ouvre le lien dans HyleX pour restaurer ou synchroniser le match.",
+  "dialog_restoreFullMatchState": "{opponent} a partagé l'état complet du match {playId} ({playMode} {dimension} x {dimension}). Veux-tu restaurer ce match ?",
+  "dialog_overwriteFullMatchState": "Le match {playId} existe déjà sur cet appareil. Veux-tu l'écraser avec l'état complet partagé par {opponent} ?",
+  "error_fullStateNotForYou": "Cet état de match ({playId}) est destiné à un autre joueur et ne peut pas être importé.",
+  "messaging_matchRestored": "Le match {playId} a été restauré.",
 
   "playState_initialised": "Nouvelle partie",
   "playState_remoteOpponentInvited": "Invitation envoyée",

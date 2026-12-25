@@ -315,6 +315,13 @@
   "messaging_rejectInvitation": "Lo siento, tengo que rechazar la invitación. Quizás en otro momento.",
   "messaging_nextMove": "Este es mi movimiento en la ronda {round} como {role}.",
   "messaging_resign": "¡Uf, está bastante difícil! Me rindo en la ronda {round}.",
+  "matchMenu_shareFullMatchState": "Compartir estado completo del enfrentamiento ..",
+  "messaging_fullStateMessage": "Yo ({name}) comparto el estado completo de nuestro enfrentamiento de HyleX {playId} ({dimension}x{dimension}{playMode}). Abre el enlace en HyleX para restaurar o sincronizar el enfrentamiento.",
+  "messaging_fullStateMessageWithoutName": "Comparto el estado completo de nuestro enfrentamiento de HyleX {playId} ({dimension}x{dimension}{playMode}). Abre el enlace en HyleX para restaurar o sincronizar el enfrentamiento.",
+  "dialog_restoreFullMatchState": "{opponent} ha compartido el estado completo del enfrentamiento {playId} ({playMode} {dimension} x {dimension}). ¿Quieres restaurar este enfrentamiento?",
+  "dialog_overwriteFullMatchState": "El enfrentamiento {playId} ya existe en este dispositivo. ¿Quieres sobrescribirlo con el estado completo compartido por {opponent}?",
+  "error_fullStateNotForYou": "Este estado de enfrentamiento ({playId}) está destinado a otro jugador y no se puede importar.",
+  "messaging_matchRestored": "El enfrentamiento {playId} ha sido restaurado.",
 
   "playState_initialised": "Nueva partida",
   "playState_remoteOpponentInvited": "Invitación enviada",

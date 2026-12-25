@@ -924,6 +924,39 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Udostępnij pełny stan meczu ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Ja ($name) udostępniam pełny stan naszego meczu HyleX $playId (${dimension}x$dimension$playMode). Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Udostępniam pełny stan naszego meczu HyleX $playId (${dimension}x$dimension$playMode). Otwórz link w aplikacji HyleX, aby przywrócić lub zsynchronizować mecz.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent udostępnił(a) pełny stan meczu $playId ($playMode $dimension x $dimension). Czy chcesz przywrócić ten mecz?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'Mecz $playId już istnieje na tym urządzeniu. Czy chcesz go nadpisać pełnym stanem udostępnionym przez $opponent?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Ten stan meczu ($playId) jest przeznaczony dla innego gracza i nie można go zaimportować.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'Mecz $playId został przywrócony.';
+  }
+
+  @override
   String get playState_initialised => 'Nowa gierka';
 
   @override

@@ -372,6 +372,11 @@ class PlayHeader {
     _touch();
   }
 
+  void forceState(PlayState newState) {
+    _state = newState;
+    _touch();
+  }
+
   String getTitle(AppLocalizations l10n, String languageCode, {
     bool showDetails = true,
     bool asHtml = false,

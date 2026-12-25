@@ -924,6 +924,39 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Tam maç durumunu paylaş ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Ben ($name), HyleX maçımızın $playId (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'HyleX maçımızın $playId (${dimension}x$dimension$playMode) tam durumunu paylaşıyorum. Maçı geri yüklemek veya eşitlemek için bağlantıyı HyleX içinde aç.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent, $playId maçının ($playMode $dimension x $dimension) tam durumunu paylaştı. Bu maçı geri yüklemek istiyor musun?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return '$playId maçı bu cihazda zaten mevcut. $opponent tarafından paylaşılan tam durumla üzerine yazmak istiyor musun?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Bu maç durumu ($playId) başka bir oyuncu için oluşturulmuş ve içe aktarılamaz.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return '$playId maçı geri yüklendi.';
+  }
+
+  @override
   String get playState_initialised => 'Yeni Oyun';
 
   @override

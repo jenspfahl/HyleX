@@ -924,6 +924,39 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Поделиться полным состоянием матча ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Я ($name) делюсь полным состоянием нашего матча HyleX $playId (${dimension}x$dimension$playMode). Открой ссылку в HyleX, чтобы восстановить или синхронизировать матч.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Делюсь полным состоянием нашего матча HyleX $playId (${dimension}x$dimension$playMode). Открой ссылку в HyleX, чтобы восстановить или синхронизировать матч.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent поделился полным состоянием матча $playId ($playMode $dimension x $dimension). Восстановить этот матч?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'Матч $playId уже существует на этом устройстве. Перезаписать его полным состоянием от $opponent?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Это состояние матча ($playId) предназначено для другого игрока и не может быть импортировано.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'Матч $playId восстановлен.';
+  }
+
+  @override
   String get playState_initialised => 'Новая игра';
 
   @override

@@ -312,6 +312,13 @@
   "messaging_rejectInvitation": "Вибач, але я змушений(-на) відхилити запрошення. Можливо, іншим разом.",
   "messaging_nextMove": "Це мій хід у раунді {round} як {role}.",
   "messaging_resign": "Ого, це досить складно! Я здаюся в раунді {round}.",
+  "matchMenu_shareFullMatchState": "Поділитися повним станом матчу ..",
+  "messaging_fullStateMessage": "Я ({name}) ділюся повним станом нашого матчу HyleX {playId} ({dimension}x{dimension}{playMode}). Відкрийте посилання в HyleX, щоб відновити або синхронізувати матч.",
+  "messaging_fullStateMessageWithoutName": "Ділюся повним станом нашого матчу HyleX {playId} ({dimension}x{dimension}{playMode}). Відкрийте посилання в HyleX, щоб відновити або синхронізувати матч.",
+  "dialog_restoreFullMatchState": "{opponent} поділився повним станом матчу {playId} ({playMode} {dimension} x {dimension}). Відновити цей матч?",
+  "dialog_overwriteFullMatchState": "Матч {playId} вже існує на цьому пристрої. Перезаписати його повним станом, яким поділився {opponent}?",
+  "error_fullStateNotForYou": "Цей стан матчу ({playId}) призначений для іншого гравця і не може бути імпортований.",
+  "messaging_matchRestored": "Матч {playId} відновлено.",
 
   "playState_initialised": "Нова гра",
   "playState_remoteOpponentInvited": "Запрошення надіслано",

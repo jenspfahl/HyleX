@@ -1794,6 +1794,48 @@ abstract class AppLocalizations {
   /// **'Ugh, quite hard! I give up in round {round}.'**
   String messaging_resign(Object round);
 
+  /// No description provided for @matchMenu_shareFullMatchState.
+  ///
+  /// In en, this message translates to:
+  /// **'Share full match state ..'**
+  String get matchMenu_shareFullMatchState;
+
+  /// No description provided for @messaging_fullStateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I ({name}) am sharing the full state of our HyleX match {playId} ({dimension}x{dimension}{playMode}). Open the link in HyleX to restore or sync the match.'**
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode);
+
+  /// No description provided for @messaging_fullStateMessageWithoutName.
+  ///
+  /// In en, this message translates to:
+  /// **'I am sharing the full state of our HyleX match {playId} ({dimension}x{dimension}{playMode}). Open the link in HyleX to restore or sync the match.'**
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode);
+
+  /// No description provided for @dialog_restoreFullMatchState.
+  ///
+  /// In en, this message translates to:
+  /// **'{opponent} shared the full state of match {playId} ({playMode} {dimension} x {dimension}). Do you want to restore this match?'**
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode);
+
+  /// No description provided for @dialog_overwriteFullMatchState.
+  ///
+  /// In en, this message translates to:
+  /// **'Match {playId} already exists on this device. Do you want to overwrite it with the full state shared by {opponent}?'**
+  String dialog_overwriteFullMatchState(Object opponent, Object playId);
+
+  /// No description provided for @error_fullStateNotForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'This match state ({playId}) is intended for another player and cannot be imported.'**
+  String error_fullStateNotForYou(Object playId);
+
+  /// No description provided for @messaging_matchRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Match {playId} has been restored.'**
+  String messaging_matchRestored(Object playId);
+
   /// No description provided for @playState_initialised.
   ///
   /// In en, this message translates to:

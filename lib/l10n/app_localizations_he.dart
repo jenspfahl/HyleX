@@ -924,6 +924,39 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'שתף את מצב המשחק המלא ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'אני ($name) משתף את המצב המלא של משחק ה-HyleX שלנו $playId (${dimension}x$dimension$playMode). פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'אני משתף את המצב המלא של משחק ה-HyleX שלנו $playId (${dimension}x$dimension$playMode). פתח את הקישור ב-HyleX כדי לשחזר או לסנכרן את המשחק.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent שיתף את המצב המלא של המשחק $playId ($playMode $dimension x $dimension). האם ברצונך לשחזר משחק זה?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'המשחק $playId כבר קיים במכשיר זה. האם ברצונך לדרוס אותו עם המצב המלא ששותף על ידי $opponent?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'מצב משחק זה ($playId) מיועד לשחקן אחר ולא ניתן לייבא אותו.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'המשחק $playId שוחזר.';
+  }
+
+  @override
   String get playState_initialised => 'משחק חדש';
 
   @override

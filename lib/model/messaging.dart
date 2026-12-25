@@ -349,88 +349,238 @@ class ResignMessage extends Message {
   Operation getOperation() => Operation.Resign;
 }
 
+const maxFullStateJournalLength = 1024; // 13x13 Classic has up to 676 moves
+
 class FullStateMessage extends Message {
-  Play play;
-  User user;
+  final PlayMode playMode;
+  final PlayOpener playOpener;
+  final String senderId;
+  final String senderName;
+  final String opponentId;
+  final String opponentName;
+  final PlayState senderState;
+  final Actor senderActor;
+  final bool? rolesSwapped;
+  final List<Move> moves;
+  final String? senderPreSignature;
+  final String? senderRoundTripSignature;
 
-  FullStateMessage(
-      this.play,
-      this.user,
-      ): super(play.header.playId, play.header.playSize);
+  FullStateMessage.raw({
+    required String playId,
+    required PlaySize playSize,
+    required this.playMode,
+    required this.playOpener,
+    required this.senderId,
+    required this.senderName,
+    required this.opponentId,
+    required this.opponentName,
+    required this.senderState,
+    required this.senderActor,
+    required this.rolesSwapped,
+    required this.moves,
+    required this.senderPreSignature,
+    required this.senderRoundTripSignature,
+  }) : super(playId, playSize);
 
-  /**
-   * Deserializes from the perspective of the creator of the message
-   */
+  factory FullStateMessage(Play play, User user) {
+    final header = play.header;
+    if (header.playOpener == null || header.playOpener == PlayOpener.InviteeChooses) {
+      throw Exception("Cannot create FullStateMessage without decided playOpener");
+    }
+    if (header.opponentId == null || header.opponentId!.isEmpty) {
+      throw Exception("Cannot create FullStateMessage without opponentId");
+    }
+    if (header.actor != Actor.Invitor && header.actor != Actor.Invitee) {
+      throw Exception("Cannot create FullStateMessage for actor ${header.actor}");
+    }
+    return FullStateMessage.raw(
+      playId: header.playId,
+      playSize: header.playSize,
+      playMode: header.playMode,
+      playOpener: header.playOpener!,
+      senderId: user.id,
+      senderName: user.name,
+      opponentId: header.opponentId!,
+      opponentName: header.opponentName ?? "",
+      senderState: header.state,
+      senderActor: header.actor,
+      rolesSwapped: header.rolesSwapped,
+      moves: play.journal,
+      senderPreSignature: header.commContext.predecessorMessage?.signature,
+      senderRoundTripSignature: header.commContext.roundTripSignature,
+    );
+  }
+
   factory FullStateMessage.deserialize(
       BitBufferReader reader, String playId, PlaySize playSize) {
 
     final playMode = readEnum(reader, PlayMode.values);
-    final playOpener = readNullableEnum(reader, PlayOpener.values);
+    final playOpener = readEnum(reader, PlayOpener.values);
 
-    final userId = readBase64String(reader, userIdLength);
+    final senderId = readBase64String(reader, userIdLength);
+    final senderName = readString(reader);
     final opponentId = readBase64String(reader, userIdLength);
     final opponentName = readString(reader);
 
-    final playState = readEnum(reader, PlayState.values);
-    final currentRound = readRound(reader, maxRound);
-    final actor = readEnum(reader, Actor.values);
+    final senderState = readEnum(reader, PlayState.values);
+    final senderActor = readEnum(reader, Actor.values);
     final rolesSwapped = readNullableBool(reader);
 
-    final journalSize = readInt(reader, 512);
-    final moves = [];
+    final journalSize = readInt(reader, maxFullStateJournalLength);
+    final List<Move> moves = [];
     for (int i = 0; i < journalSize; i++) {
       final move = readMove(reader, playSize.dimension);
       moves.add(move);
     }
 
-    final preSignature = readBase64String(reader, 16);
-    final roundTripSignature = readBase64String(reader, 16);
-    final isStateShareable = readBool(reader);
+    final senderPreSignature = readNullableSignature(reader);
+    final senderRoundTripSignature = readNullableSignature(reader);
 
-    final user = User();
-    user.id = userId;
+    return FullStateMessage.raw(
+      playId: playId,
+      playSize: playSize,
+      playMode: playMode,
+      playOpener: playOpener,
+      senderId: senderId,
+      senderName: senderName,
+      opponentId: opponentId,
+      opponentName: opponentName,
+      senderState: senderState,
+      senderActor: senderActor,
+      rolesSwapped: rolesSwapped,
+      moves: moves,
+      senderPreSignature: senderPreSignature,
+      senderRoundTripSignature: senderRoundTripSignature,
+    );
+  }
+
+  /// Reconstructs the [Play] from the receiver's (opponent's) perspective.
+  Play toRestoredPlayForReceiver() => _toRestoredPlay(forSender: false);
+
+  /// Reconstructs the [Play] from the sender's own perspective.
+  Play toRestoredPlayForSender() => _toRestoredPlay(forSender: true);
+
+  Play _toRestoredPlay({required bool forSender}) {
+    final targetActor = forSender
+        ? senderActor
+        : switch (senderActor) {
+            Actor.Invitor => Actor.Invitee,
+            Actor.Invitee => Actor.Invitor,
+            _ => throw Exception("Unsupported sender actor $senderActor for FullStateMessage"),
+          };
+
+    final targetState = forSender
+        ? senderState
+        : switch (senderState) {
+            PlayState.WaitForOpponent => PlayState.ReadyToMove,
+            PlayState.ReadyToMove => PlayState.WaitForOpponent,
+            PlayState.InvitationAccepted_WaitForOpponent => PlayState.RemoteOpponentAccepted_ReadyToMove,
+            PlayState.RemoteOpponentAccepted_ReadyToMove => PlayState.InvitationAccepted_WaitForOpponent,
+            PlayState.FirstGameFinished_WaitForOpponent => PlayState.FirstGameFinished_ReadyToSwap,
+            PlayState.FirstGameFinished_ReadyToSwap => PlayState.FirstGameFinished_WaitForOpponent,
+            PlayState.Won => PlayState.Lost,
+            PlayState.Lost => PlayState.Won,
+            PlayState.Resigned => PlayState.OpponentResigned,
+            PlayState.OpponentResigned => PlayState.Resigned,
+            _ => throw Exception("Unsupported sender state $senderState for FullStateMessage"),
+          };
+
+    final targetOpponentId = forSender ? opponentId : senderId;
+    final targetOpponentName = forSender
+        ? (opponentName.isNotEmpty ? opponentName : null)
+        : (senderName.isNotEmpty ? senderName : null);
+
+    final initialPlayOpener = (playMode == PlayMode.Classic && rolesSwapped == true)
+        ? (playOpener == PlayOpener.Invitor ? PlayOpener.Invitee : PlayOpener.Invitor)
+        : playOpener;
 
     final header = PlayHeader.internal(
-        playId, playSize, playMode, playState, currentRound, actor, playOpener, opponentId, opponentName);
+      playId,
+      playSize,
+      playMode,
+      PlayState.ReadyToMove,
+      1,
+      targetActor,
+      initialPlayOpener,
+      targetOpponentId,
+      targetOpponentName,
+    );
+    if (playMode == PlayMode.Classic) {
+      header.rolesSwapped = false;
+    }
+
     final play = Play.newMultiPlay(header);
-    moves.forEach((move) {
+    for (int i = 0; i < moves.length; i++) {
+      if (play.isFirstGameOverForClassicMode()) {
+        play.swapGameForClassicMode();
+        if (play.currentRole == Role.Order) {
+          play.nextPlayer();
+        }
+      }
+
+      final move = moves[i];
       play.applyStaleMove(move);
       play.commitMove();
-      play.nextPlayer();
-    });
 
-    return FullStateMessage(play, user);
+      final isLastMove = i == moves.length - 1;
+      if (play.isFirstGameOverForClassicMode()) {
+        if (isLastMove) {
+          if (rolesSwapped == true) {
+            play.swapGameForClassicMode();
+            if (play.currentRole == Role.Order) {
+              play.nextPlayer();
+            }
+          } else {
+            play.switchRole();
+            play.currentChip = null;
+          }
+        }
+      } else if (!isLastMove || !play.shouldGameBeOver()) {
+        play.nextPlayer();
+      }
+    }
+
+    header.forceState(targetState);
+    if (targetState.isFinal) {
+      play.finishGame();
+    }
+
+    if (forSender) {
+      header.commContext.roundTripSignature = senderRoundTripSignature;
+      if (senderPreSignature != null) {
+        header.commContext.predecessorMessage = SerializedMessage("", senderPreSignature!);
+      }
+    } else {
+      header.commContext.roundTripSignature = senderPreSignature;
+      if (senderRoundTripSignature != null) {
+        header.commContext.predecessorMessage = SerializedMessage("", senderRoundTripSignature!);
+      }
+    }
+
+    return play;
   }
 
   @override
   void serializeToBuffer(BitBufferWriter writer) {
-    final header = play.header;
+    writeEnum(writer, PlayMode.values, playMode);
+    writeEnum(writer, PlayOpener.values, playOpener);
 
-    writeEnum(writer, PlayMode.values, header.playMode);
-    writeNullableEnum(writer, PlayOpener.values, header.playOpener);
+    writeBase64String(writer, senderId, userIdLength);
+    writeString(writer, senderName, maxNameLength);
+    writeBase64String(writer, opponentId, userIdLength);
+    writeString(writer, opponentName, maxNameLength);
 
-    writeBase64String(writer, user.id, userIdLength);
-    writeBase64String(writer, header.opponentId??"", userIdLength);
-    final opponentName = header.opponentName??"";
-    writeString(writer, opponentName, opponentName.length);
+    writeEnum(writer, PlayState.values, senderState);
+    writeEnum(writer, Actor.values, senderActor);
+    writeNullableBool(writer, rolesSwapped);
 
-    writeEnum(writer, PlayState.values, header.state);
-    writeRound(writer, header.currentRound, maxRound);
-    writeEnum(writer, Actor.values, header.actor);
-    writeNullableBool(writer, header.rolesSwapped);
+    writeInt(writer, moves.length, maxFullStateJournalLength);
+    for (final move in moves) {
+      writeMove(writer, move, playSize.dimension);
+    }
 
-    writeInt(writer, play.journal.length, 512);
-    play.journal.forEach((move) {
-      writeMove(writer, move, header.dimension);
-    });
-
-    final preSignature = header
-        .commContext.predecessorMessage?.signature??"";
-    final roundTripSignature = header
-        .commContext.roundTripSignature??"";
-    writeBase64String(writer, preSignature, 16);
-    writeBase64String(writer, roundTripSignature, 16);
-    writeBool(writer, header.isStateShareable());
+    writeNullableSignature(writer, senderPreSignature);
+    writeNullableSignature(writer, senderRoundTripSignature);
   }
 
   @override
@@ -560,6 +710,9 @@ class SerializedMessage {
       }
       else if (message is RejectInviteMessage) {
         publicKey = message.userId;
+      }
+      else if (message is FullStateMessage) {
+        publicKey = message.senderId;
       }
     }
 
@@ -1047,6 +1200,26 @@ String readString(BitBufferReader reader) {
 String readBase64String(BitBufferReader reader, int length) {
   final string = readString(reader);
   return string.replaceAll(" ", "_").padRight(length, "=");
+}
+
+void writeNullableSignature(BitBufferWriter writer, String? signature) {
+  final hasSignature = signature != null && signature.isNotEmpty;
+  writer.writeBit(hasSignature);
+  if (hasSignature) {
+    writeBase64String(writer, signature, 16);
+  }
+}
+
+String? readNullableSignature(BitBufferReader reader) {
+  final hasSignature = reader.readBit();
+  if (!hasSignature) {
+    return null;
+  }
+  final raw = readString(reader);
+  if (raw.isEmpty) {
+    return null;
+  }
+  return raw.replaceAll(" ", "_");
 }
 
 String createUrlSafeSignature(

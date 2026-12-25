@@ -227,6 +227,18 @@ class StorageService {
     ]);
   }
 
+  Future<void> deleteMultiPlaySnapshot(String playId) async {
+    if (enableMocking) return Future.value(null);
+
+    final headerSnapshotKey = _getPlayHeaderKeyForMultiPlay(playId, true);
+    final playSnapshotKey = _getPlayKeyForMultiPlay(playId, true);
+
+    await Future.wait([
+      PreferenceService().remove(headerSnapshotKey),
+      PreferenceService().remove(playSnapshotKey),
+    ]);
+  }
+
   Future<bool> _saveRawPlayHeader(String key, PlayHeader header) {
     debugPrint("Save ${key} play header:");
     final jsonToSave = jsonEncode(header);

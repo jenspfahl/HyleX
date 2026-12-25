@@ -924,6 +924,39 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Sdílet celý stav zápasu ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Já ($name) sdílím celý stav našeho zápasu HyleX $playId (${dimension}x$dimension$playMode). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Sdílím celý stav našeho zápasu HyleX $playId (${dimension}x$dimension$playMode). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent sdílel(a) celý stav zápasu $playId ($playMode $dimension x $dimension). Chceš tento zápas obnovit?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'Zápas $playId již na tomto zařízení existuje. Chceš ho přepsat celým stavem sdíleným od $opponent?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Tento stav zápasu ($playId) je určen pro jiného hráče a nelze jej importovat.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'Zápas $playId byl obnoven.';
+  }
+
+  @override
   String get playState_initialised => 'Nová hra';
 
   @override

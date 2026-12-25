@@ -312,6 +312,13 @@
   "messaging_rejectInvitation": "Omlouvám se, ale musím pozvánku odmítnout. Možná někdy jindy.",
   "messaging_nextMove": "Toto je můj tah v kole {round} jako {role}.",
   "messaging_resign": "Uf, to je docela těžké! Vzdávám se v kole {round}.",
+  "matchMenu_shareFullMatchState": "Sdílet celý stav zápasu ..",
+  "messaging_fullStateMessage": "Já ({name}) sdílím celý stav našeho zápasu HyleX {playId} ({dimension}x{dimension}{playMode}). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.",
+  "messaging_fullStateMessageWithoutName": "Sdílím celý stav našeho zápasu HyleX {playId} ({dimension}x{dimension}{playMode}). Otevři odkaz v HyleX pro obnovení nebo synchronizaci zápasu.",
+  "dialog_restoreFullMatchState": "{opponent} sdílel(a) celý stav zápasu {playId} ({playMode} {dimension} x {dimension}). Chceš tento zápas obnovit?",
+  "dialog_overwriteFullMatchState": "Zápas {playId} již na tomto zařízení existuje. Chceš ho přepsat celým stavem sdíleným od {opponent}?",
+  "error_fullStateNotForYou": "Tento stav zápasu ({playId}) je určen pro jiného hráče a nelze jej importovat.",
+  "messaging_matchRestored": "Zápas {playId} byl obnoven.",
 
   "playState_initialised": "Nová hra",
   "playState_remoteOpponentInvited": "Pozvánka odeslána",

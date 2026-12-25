@@ -924,6 +924,39 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'مشاركة حالة المباراة الكاملة ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'أنا ($name) أشارك الحالة الكاملة لمباراتنا في HyleX $playId ($dimension×$dimension$playMode). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'أشارك الحالة الكاملة لمباراتنا في HyleX $playId ($dimension×$dimension$playMode). افتح الرابط في HyleX لاستعادة المباراة أو مزامنتها.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return 'شارك $opponent الحالة الكاملة للمباراة $playId ($playMode $dimension × $dimension). هل تريد استعادة هذه المباراة؟';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'المباراة $playId موجودة بالفعل على هذا الجهاز. هل تريد استبدالها بالحالة الكاملة التي شاركها $opponent؟';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'حالة المباراة هذه ($playId) مخصصة للاعب آخر ولا يمكن استيرادها.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'تمت استعادة المباراة $playId.';
+  }
+
+  @override
   String get playState_initialised => 'لعبة جديدة';
 
   @override

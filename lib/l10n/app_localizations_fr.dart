@@ -924,6 +924,39 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get matchMenu_shareFullMatchState => 'Partager l\'état complet du match ..';
+
+  @override
+  String messaging_fullStateMessage(Object dimension, Object name, Object playId, Object playMode) {
+    return 'Moi ($name), je partage l\'état complet de notre match HyleX $playId (${dimension}x$dimension$playMode). Ouvre le lien dans HyleX pour restaurer ou synchroniser le match.';
+  }
+
+  @override
+  String messaging_fullStateMessageWithoutName(Object dimension, Object playId, Object playMode) {
+    return 'Je partage l\'état complet de notre match HyleX $playId (${dimension}x$dimension$playMode). Ouvre le lien dans HyleX pour restaurer ou synchroniser le match.';
+  }
+
+  @override
+  String dialog_restoreFullMatchState(Object dimension, Object opponent, Object playId, Object playMode) {
+    return '$opponent a partagé l\'état complet du match $playId ($playMode $dimension x $dimension). Veux-tu restaurer ce match ?';
+  }
+
+  @override
+  String dialog_overwriteFullMatchState(Object opponent, Object playId) {
+    return 'Le match $playId existe déjà sur cet appareil. Veux-tu l\'écraser avec l\'état complet partagé par $opponent ?';
+  }
+
+  @override
+  String error_fullStateNotForYou(Object playId) {
+    return 'Cet état de match ($playId) est destiné à un autre joueur et ne peut pas être importé.';
+  }
+
+  @override
+  String messaging_matchRestored(Object playId) {
+    return 'Le match $playId a été restauré.';
+  }
+
+  @override
   String get playState_initialised => 'Nouvelle partie';
 
   @override
