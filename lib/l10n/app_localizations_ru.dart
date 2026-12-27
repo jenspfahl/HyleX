@@ -820,6 +820,36 @@ class AppLocalizationsRu extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Отклонённые приглашения';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Удалить завершённые матчи';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Какие завершённые матчи ты хочешь удалить? Это действие нельзя отменить.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Все';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Удалить все завершённые матчи ($count) — выигранные, проигранные и отклонённые';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Отклонённые';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Удалить только отклонённые приглашения ($count)';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Проигранные';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Удалить только проигранные и сданные матчи ($count)';
+  }
+
+  @override
   String get singlePlayList_title => 'Ваши одиночные игры';
 
   @override

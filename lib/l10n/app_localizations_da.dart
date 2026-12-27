@@ -820,6 +820,36 @@ class AppLocalizationsDa extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Afviste invitationer';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Slet afsluttede matches';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Hvilke afsluttede matches vil du slette? Dette kan ikke fortrydes.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Alle';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Slet alle $count afsluttede matches (vundne, tabte og afviste)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Afviste';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Slet kun de $count afviste match-invitationer';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Tabte';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Slet kun de $count tabte eller opgivne matches';
+  }
+
+  @override
   String get singlePlayList_title => 'Dine singleplayer-spil';
 
   @override

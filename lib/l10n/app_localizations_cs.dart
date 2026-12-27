@@ -820,6 +820,36 @@ class AppLocalizationsCs extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Odmítnuté pozvánky k zápasu';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Smazat ukončené zápasy';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Které ukončené zápasy chceš smazat? Tuto akci nelze vrátit zpět.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Všechny';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Smazat všech $count ukončených zápasů (vyhrané, prohrané a odmítnuté)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Odmítnuté';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Smazat pouze $count odmítnutých pozvánek do zápasu';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Prohrané';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Smazat pouze $count prohraných nebo vzdaných zápasů';
+  }
+
+  @override
   String get singlePlayList_title => 'Vaše hry pro jednoho hráče';
 
   @override

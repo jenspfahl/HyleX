@@ -820,6 +820,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'دعوات مباريات مرفوضة';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'حذف المباريات المنتهية';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'أي مباريات منتهية تريد حذفها؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'الكل';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'حذف جميع المباريات المنتهية ($count) (الفائزة والخاسرة والمرفوضة)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'المرفوضة';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'حذف دعوات المباريات المرفوضة فقط ($count)';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'الخاسرة';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'حذف المباريات الخاسرة أو التي تم الاستسلام فيها فقط ($count)';
+  }
+
+  @override
   String get singlePlayList_title => 'ألعابك الفردية';
 
   @override

@@ -820,6 +820,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get matchListGroup_rejectedMatches => '已拒绝的对局邀请';
 
   @override
+  String get matchList_deleteFinalisedMatches => '删除已结束的对局';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => '你要删除哪些已结束的对局？此操作无法撤销。';
+
+  @override
+  String get matchList_deleteAllFinalMatches => '全部';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return '删除全部 $count 场已结束的对局（胜局、败局和已拒绝）';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => '已拒绝';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return '仅删除 $count 场已拒绝的对局邀请';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => '已输掉';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return '仅删除 $count 场已输掉或认输的对局';
+  }
+
+  @override
   String get singlePlayList_title => '您的单人游戏';
 
   @override

@@ -13,6 +13,7 @@ const DIALOG_BG = AppColors.dialogBg;
 Widget buildSmartDialogContainer(
   BuildContext context, {
   bool fitContentWidth = false,
+  double minWidth = 300.0,
   EdgeInsetsGeometry padding = const EdgeInsets.all(18.0),
   BorderRadiusGeometry? borderRadius,
   required Widget child,
@@ -26,7 +27,7 @@ Widget buildSmartDialogContainer(
   );
   final targetWidth = fitContentWidth
       ? null
-      : min(maxWidth, max(300.0, availableWidth * 2 / 3));
+      : min(maxWidth, max(minWidth, availableWidth * 2 / 3));
 
   final colors = AppColors.of(context);
   return SafeArea(

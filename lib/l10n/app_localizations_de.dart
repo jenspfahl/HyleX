@@ -820,6 +820,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Abgelehnte Match-Einladungen';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Abgeschlossene Matches löschen';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Welche abgeschlossenen Matches möchtest du löschen? Dies kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Alle';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Alle $count abgeschlossenen Matches löschen (gewonnen, verloren und abgelehnt)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Abgelehnt';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Nur die $count abgelehnten Match-Einladungen löschen';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Verloren';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Nur die $count verlorenen oder aufgegebenen Matches löschen';
+  }
+
+  @override
   String get singlePlayList_title => 'Deine Einzelspiele';
 
   @override

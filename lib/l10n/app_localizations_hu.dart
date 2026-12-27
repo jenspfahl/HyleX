@@ -820,6 +820,36 @@ class AppLocalizationsHu extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Elutasított meghívások';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Befejezett mérkőzések törlése';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Mely befejezett mérkőzéseket szeretnéd törölni? Ez nem vonható vissza.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Összes';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Mind a(z) $count befejezett mérkőzés törlése (megnyert, elvesztett és elutasított)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Elutasított';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Csak a(z) $count elutasított mérkőzésmeghívás törlése';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Elvesztett';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Csak a(z) $count elvesztett vagy feladott mérkőzés törlése';
+  }
+
+  @override
   String get singlePlayList_title => 'Egyjátékos játékaid';
 
   @override

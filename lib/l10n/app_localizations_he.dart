@@ -820,6 +820,36 @@ class AppLocalizationsHe extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'הזמנות למשחק שנדחו';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'מחק משחקים שהסתיימו';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'אילו משחקים שהסתיימו ברצונך למחוק? לא ניתן לבטל פעולה זו.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'הכל';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'מחק את כל $count המשחקים שהסתיימו (שניצחת, שהפסדת ושנדחו)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'שנדחו';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'מחק רק את $count הזמנות המשחק שנדחו';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'שהופסדו';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'מחק רק את $count המשחקים שהופסדו או שפרשת מהם';
+  }
+
+  @override
   String get singlePlayList_title => 'המשחקים שלך לשחקן יחיד';
 
   @override

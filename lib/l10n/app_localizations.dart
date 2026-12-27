@@ -1638,6 +1638,54 @@ abstract class AppLocalizations {
   /// **'Declined match invitations'**
   String get matchListGroup_rejectedMatches;
 
+  /// No description provided for @matchList_deleteFinalisedMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete finalised matches'**
+  String get matchList_deleteFinalisedMatches;
+
+  /// No description provided for @matchList_deleteFinalisedMatchesPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which finalised matches do you want to delete? This cannot be undone.'**
+  String get matchList_deleteFinalisedMatchesPrompt;
+
+  /// No description provided for @matchList_deleteAllFinalMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get matchList_deleteAllFinalMatches;
+
+  /// No description provided for @matchList_deleteAllFinalMatchesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all {count} finalised matches (won, lost, and rejected)'**
+  String matchList_deleteAllFinalMatchesDesc(Object count);
+
+  /// No description provided for @matchList_deleteRejectedMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get matchList_deleteRejectedMatches;
+
+  /// No description provided for @matchList_deleteRejectedMatchesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete only the {count} rejected match invitations'**
+  String matchList_deleteRejectedMatchesDesc(Object count);
+
+  /// No description provided for @matchList_deleteLostMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost'**
+  String get matchList_deleteLostMatches;
+
+  /// No description provided for @matchList_deleteLostMatchesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete only the {count} lost or resigned matches'**
+  String matchList_deleteLostMatchesDesc(Object count);
+
   /// No description provided for @singlePlayList_title.
   ///
   /// In en, this message translates to:

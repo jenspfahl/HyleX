@@ -820,6 +820,36 @@ class AppLocalizationsTr extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Reddedilen Maç Davetleri';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Tamamlanmış maçları sil';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'Hangi tamamlanmış maçları silmek istiyorsun? Bu işlem geri alınamaz.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Tümü';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Tüm $count tamamlanmış maçı sil (kazanılan, kaybedilen ve reddedilen)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Reddedilenler';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Yalnızca $count reddedilen maç davetini sil';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Kaybedilenler';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Yalnızca $count kaybedilen veya çekilinen maçı sil';
+  }
+
+  @override
   String get singlePlayList_title => 'Tek Oyunculu Oyunlarınız';
 
   @override

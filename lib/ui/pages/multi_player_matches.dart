@@ -23,6 +23,7 @@ import '../../model/user.dart';
 import '../../utils/dates.dart';
 import '../dialogs.dart';
 import '../theme.dart';
+import '../ui_utils.dart';
 import 'game_ground.dart';
 
 
@@ -131,6 +132,19 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
                     highlightButtonIndex: _sortOrder == SortOrder.BY_STATE ? 0 : _sortOrder == SortOrder.BY_LATEST ? 1: _sortOrder == SortOrder.BY_PLAY_ID ? 2 : 3
                   );
                 }),
+            PopupMenuButton<int>(
+              onSelected: (item) {
+                if (item == 0) {
+                  _showDeleteFinalisedMatchesDialog();
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem<int>(
+                  value: 0,
+                  child: Text(l10n.matchList_deleteFinalisedMatches),
+                ),
+              ],
+            ),
           ],
         ),
         body: SafeArea(
@@ -457,6 +471,47 @@ class MultiPlayerMatchesState extends State<MultiPlayerMatches> {
             ),
           ),),
       ),
+    );
+  }
+
+  Future<void> _showDeleteFinalisedMatchesDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    final allHeaders = await StorageService().loadAllMultiPlayHeaders();
+    final allFinal = allHeaders.where((h) => h.state.isFinal).toList();
+    final rejected = allHeaders.where((h) => h.state == PlayState.InvitationRejected).toList();
+    final lost = allHeaders.where((h) => h.state.group == PlayStateGroup.FinishedAndLost).toList();
+
+    Future<void> deleteMatches(List<PlayHeader> matches) async {
+      if (matches.isEmpty) return;
+      await Future.wait(
+        matches.map((h) => StorageService().deleteMultiPlayHeaderAndPlay(h.playId)),
+      );
+      if (mounted) {
+        setState(() {
+          if (matches.any((h) => h.playId == _highlightPlayId)) {
+            _highlightPlayId = null;
+          }
+        });
+        toastInfo(context, "${l10n.done}!");
+      }
+    }
+
+    if (!mounted) return;
+    showChoiceDialog(
+      l10n.matchList_deleteFinalisedMatchesPrompt,
+      icon: Icons.delete,
+      title: l10n.matchList_deleteFinalisedMatches,
+      firstString: l10n.matchList_deleteAllFinalMatches,
+      firstDescriptionString: l10n.matchList_deleteAllFinalMatchesDesc(allFinal.length),
+      firstHandler: () => deleteMatches(allFinal),
+      secondString: l10n.matchList_deleteRejectedMatches,
+      secondDescriptionString: l10n.matchList_deleteRejectedMatchesDesc(rejected.length),
+      secondHandler: () => deleteMatches(rejected),
+      thirdString: l10n.matchList_deleteLostMatches,
+      thirdDescriptionString: l10n.matchList_deleteLostMatchesDesc(lost.length),
+      thirdHandler: () => deleteMatches(lost),
+      fourthString: MaterialLocalizations.of(context).cancelButtonLabel,
+      fourthHandler: () {},
     );
   }
 

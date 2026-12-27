@@ -820,6 +820,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get matchListGroup_rejectedMatches => '辞退された/した招待';
 
   @override
+  String get matchList_deleteFinalisedMatches => '終了したマッチを削除';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => 'どの終了したマッチを削除しますか？この操作は取り消せません。';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'すべて';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return '終了したマッチ $count 件をすべて削除（勝利・敗北・辞退）';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => '辞退';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return '辞退された招待 $count 件のみを削除';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => '敗北';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return '敗北または投了したマッチ $count 件のみを削除';
+  }
+
+  @override
   String get singlePlayList_title => 'シングルプレイのゲーム';
 
   @override

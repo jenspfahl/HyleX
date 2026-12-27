@@ -1337,8 +1337,9 @@ class StartPageState extends State<StartPage> {
               ),
               const Divider(),
               _buildHOverallTotalScoreHead(_user.achievements.getOverallScore(filterScope)),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   _buildWonLostTotalHead(greyed, prefix: l10n.achievements_overall + " ", dense: false),
                   _buildWonLostTotalCounts(greyed,
@@ -1391,6 +1392,7 @@ class StartPageState extends State<StartPage> {
 
             return buildSmartDialogContainer(
               context,
+              minWidth: 360.0,
               padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
               child: Column(
                 mainAxisSize: MainAxisSize.min,

@@ -820,6 +820,36 @@ class AppLocalizationsEs extends AppLocalizations {
   String get matchListGroup_rejectedMatches => 'Invitaciones rechazadas';
 
   @override
+  String get matchList_deleteFinalisedMatches => 'Eliminar enfrentamientos finalizados';
+
+  @override
+  String get matchList_deleteFinalisedMatchesPrompt => '¿Qué enfrentamientos finalizados quieres eliminar? Esto no se puede deshacer.';
+
+  @override
+  String get matchList_deleteAllFinalMatches => 'Todos';
+
+  @override
+  String matchList_deleteAllFinalMatchesDesc(Object count) {
+    return 'Eliminar los $count enfrentamientos finalizados (ganados, perdidos y rechazados)';
+  }
+
+  @override
+  String get matchList_deleteRejectedMatches => 'Rechazados';
+
+  @override
+  String matchList_deleteRejectedMatchesDesc(Object count) {
+    return 'Eliminar solo las $count invitaciones rechazadas';
+  }
+
+  @override
+  String get matchList_deleteLostMatches => 'Perdidos';
+
+  @override
+  String matchList_deleteLostMatchesDesc(Object count) {
+    return 'Eliminar solo los $count enfrentamientos perdidos o abandonados';
+  }
+
+  @override
   String get singlePlayList_title => 'Tus partidas para un solo jugador';
 
   @override
