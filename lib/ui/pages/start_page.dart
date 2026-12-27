@@ -33,6 +33,7 @@ import '../../service/PlayStateManager.dart';
 import '../../service/PreferenceService.dart';
 import '../dialogs.dart';
 import '../notifications.dart';
+import '../theme.dart';
 import '../ui_utils.dart';
 import 'game_ground.dart';
 import 'intro.dart';
@@ -1039,9 +1040,10 @@ class StartPageState extends State<StartPage> {
   }
 
   Container _buildEmptyCell() {
+    final borderSide = BorderSide(color: AppColors.of(context).startGridBorder);
     return Container(
-      decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(), left: BorderSide())
+      decoration: BoxDecoration(
+          border: Border(bottom: borderSide, left: borderSide)
       ),
     );
   }
@@ -1228,9 +1230,10 @@ class StartPageState extends State<StartPage> {
             ),
         )
         : text;
+    final borderSide = BorderSide(color: AppColors.of(context).startGridBorder);
     return Container(
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(), left: BorderSide())
+      decoration: BoxDecoration(
+        border: Border(bottom: borderSide, left: borderSide)
       ),
       child: Padding(
         padding: EdgeInsets.all(padding),

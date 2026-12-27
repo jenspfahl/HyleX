@@ -204,6 +204,11 @@
 
   "settings": "Настройки",
   "settings_commonSettings": "Общие настройки",
+  "settings_theme": "Тема",
+  "settings_themeDescription": "Выбери оформление приложения.",
+  "settings_theme_System": "Системная",
+  "settings_theme_Light": "Светлая",
+  "settings_theme_Dark": "Тёмная",
   "settings_gameSettings": "Настройки игры",
   "settings_animateMoves": "Анимация ходов",
   "settings_animateMovesDescription": "Передвижение и выкладывание фишек будут анимированы.",

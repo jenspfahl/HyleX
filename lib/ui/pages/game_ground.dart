@@ -34,6 +34,7 @@ import '../../model/user.dart';
 import '../ui_utils.dart';
 import '../Tooltips.dart';
 import '../dialogs.dart';
+import '../theme.dart';
 
 class HyleXGround extends StatefulWidget {
   User user;
@@ -492,7 +493,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                               ),
                               LinearProgressIndicator(
                                 value: gameEngine.play.progress,
-                                backgroundColor: Colors.brown[100],
+                                backgroundColor: AppColors.of(context).progressTrackBackground,
                               ),
                               Column(
                                 children: [
@@ -559,7 +560,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     return Container(
       margin: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-          border: Border.all(color: Colors.black, width: 2.0)),
+          border: Border.all(color: AppColors.of(context).boardOuterBorder, width: 2.0)),
       child: GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: gameEngine.play.dimension,
@@ -777,7 +778,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
             strokeCap: StrokeCap.butt,
             strokeWidth: 2,
             value: gameEngine.progressRatio,
-            backgroundColor: Colors.grey.shade300,
+            backgroundColor: AppColors.of(context).aiProgressTrackBackground,
           ),
         ),
     ],);
@@ -997,22 +998,20 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
   }
 
   Widget _buildRoleIndicator(Role role, PlayerType player, bool isLeftElseRight) {
-
+    final colors = AppColors.of(context);
     final isSelected = gameEngine.play.currentRole == role;
     final color = gameEngine.play.isGameOver()
-        ? gameEngine.play.getWinnerRole() == role
-          ? Colors.black
-          : Colors.black
+        ? colors.finalRoleForeground
         : isSelected
-          ? Colors.white
+          ? colors.activeRoleForeground
           : null;
 
     final backgroundColor = gameEngine.play.isGameOver() == true
         ? gameEngine.play.getWinnerRole() == role
-        ? Colors.lightGreenAccent
-        : Colors.redAccent
+        ? colors.winnerRoleBackground
+        : colors.looserRoleBackground
         : isSelected
-        ? DIALOG_BG
+        ? colors.activeRoleBackground
         : null;
 
     var tooltipKey = role == Role.Chaos
@@ -1036,12 +1035,13 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
       onShow: () => Tooltips().hideTooltipLater(tooltipKey),
       barrierConfig: BarrierConfiguration(show: false),
       interactionConfig: InteractionConfiguration(hideOnTap: true),
+      style: TooltipStyle(backgroundColor: colors.tooltipBackground),
       content: Text(
         "$tooltipPrefix: ${player.getName(l10n)}$secondLine",
         softWrap: true,
 
         style: TextStyle(
-          color: Colors.black,
+          color: colors.tooltipForeground,
         ),
       ),
       child: GestureDetector(
@@ -1083,7 +1083,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
       child: GridTile(
         child: Container(
           decoration: BoxDecoration(
-              border: Border.all(color: Colors.black.withAlpha(80), width: 0.5),
+              border: Border.all(color: AppColors.of(context).boardCellBorder, width: 0.5),
           ),
           child: _buildDroppableCell(where, chip),
         ),
@@ -1267,7 +1267,7 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
       child: GridTile(
         child: Container(
           decoration: BoxDecoration(
-              border: Border.all(color: Colors.black.withAlpha(80), width: 0.5)),
+              border: Border.all(color: AppColors.of(context).boardCellBorder, width: 0.5)),
           child: Center(
             child: buildGameChip(
               points > 0 && PreferenceService().showPoints ? points.toString() : "",
@@ -1302,14 +1302,17 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
     }
 
 
+    final cursorColor = AppColors.of(context).selectionCursorBorder;
     if (gameEngine.play.selectionCursor.end == where && !cellAnimationController.isAnimating) {
       return DottedBorder(
+        options: RectDottedBorderOptions(color: cursorColor),
         child: _buildChip(chip, pointText, where),
       );
     }
     else if (gameEngine.play.selectionCursor.start == where && !cellAnimationController.isAnimating) {
       return DottedBorder(
         options: RectDottedBorderOptions(
+          color: cursorColor,
           dashPattern: const [2,4]),
         child: _buildChip(chip, pointText, where),
       );
@@ -1557,16 +1560,18 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
         : l10n.gameHeader_chip;
     final text = gameEngine.play.dimension > 9 ? "${entry.amount}" : "${entry.amount}x";
     final tooltipKey = "$_stockChipToolTipKey-$index";
+    final colors = AppColors.of(context);
     return SuperTooltip(
         controller: Tooltips().controlTooltip(tooltipKey),
         onShow: () => Tooltips().hideTooltipLater(tooltipKey),
         barrierConfig: BarrierConfiguration(show: false),
         interactionConfig: InteractionConfiguration(hideOnTap: true),
+        style: TooltipStyle(backgroundColor: colors.tooltipBackground),
         content: Text(
           "$chipText ${entry.chip.getChipName(l10n)}\n${entry.amount} ${l10n.left}",
           softWrap: true,
           style: TextStyle(
-            color: Colors.black,
+            color: colors.tooltipForeground,
           ),
         ),
         child: _buildChipStockItem(entry, text));
@@ -1744,8 +1749,8 @@ class _HyleXGroundState extends State<HyleXGround> with TickerProviderStateMixin
                       child: Column(children: [
                         Text(l10n.gameState_firstGameState),
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          buildRoleIndicator(Role.Chaos, playerType: chaosPlayerType, isSelected: false, backgroundColor: Colors.white),
-                          buildRoleIndicator(Role.Order, playerType: orderPlayerType, isSelected: false, backgroundColor: Colors.white, points: orderPoints),
+                          buildRoleIndicator(Role.Chaos, playerType: chaosPlayerType, isSelected: false),
+                          buildRoleIndicator(Role.Order, playerType: orderPlayerType, isSelected: false, points: orderPoints),
                         ],),
                         AspectRatio(aspectRatio: 1, child: _buildChipGrid(_buildReadOnlyBoardGrid))
                       ]),

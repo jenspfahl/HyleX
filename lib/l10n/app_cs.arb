@@ -204,6 +204,11 @@
 
   "settings": "Nastavení",
   "settings_commonSettings": "Obecná nastavení",
+  "settings_theme": "Motiv",
+  "settings_themeDescription": "Vyberte vzhled aplikace.",
+  "settings_theme_System": "Systémový",
+  "settings_theme_Light": "Světlý",
+  "settings_theme_Dark": "Tmavý",
   "settings_gameSettings": "Nastavení hry",
   "settings_animateMoves": "Animovat tahy",
   "settings_animateMovesDescription": "Tahy jako přesouvání nebo umisťování herních kamenů budou animované.",

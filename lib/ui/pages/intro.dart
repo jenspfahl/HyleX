@@ -5,6 +5,7 @@ import 'package:introduction_screen/introduction_screen.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../model/common.dart';
+import '../theme.dart';
 
 
 
@@ -515,10 +516,10 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                   Text(l10n.intro_page7Part2, style: bodyStyle),
                                   Row(children: [
                                     Align(alignment: Alignment.centerLeft,
-                                        child: buildRoleIndicator(Role.Chaos, points: 120, isSelected: false, backgroundColor: Colors.lightGreenAccent)),
+                                        child: buildRoleIndicator(Role.Chaos, points: 120, isSelected: false, color: AppColors.of(context).finalRoleForeground, backgroundColor: AppColors.of(context).winnerRoleBackground)),
                                     Spacer(),
                                     Align(alignment: Alignment.centerRight,
-                                        child: buildRoleIndicator(Role.Order, points: 26, isSelected: false, backgroundColor: Colors.redAccent)),
+                                        child: buildRoleIndicator(Role.Order, points: 26, isSelected: false, color: AppColors.of(context).finalRoleForeground, backgroundColor: AppColors.of(context).looserRoleBackground)),
                                   ]),
 
                                 ],)
@@ -601,7 +602,7 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
     return
       Container(
         decoration: BoxDecoration(
-            border: Border.all(color: Colors.black.withAlpha(80), width: 0.5)
+            border: Border.all(color: AppColors.of(context).boardCellBorder, width: 0.5)
         ),
         child: Padding(
           padding: const EdgeInsets.all(1.0),

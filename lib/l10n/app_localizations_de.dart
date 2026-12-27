@@ -587,6 +587,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settings_commonSettings => 'Allgemeine Einstellungen';
 
   @override
+  String get settings_theme => 'Design';
+
+  @override
+  String get settings_themeDescription => 'Wähle das Erscheinungsbild der App.';
+
+  @override
+  String get settings_theme_System => 'System';
+
+  @override
+  String get settings_theme_Light => 'Hell';
+
+  @override
+  String get settings_theme_Dark => 'Dunkel';
+
+  @override
   String get settings_gameSettings => 'Spieleinstellungen';
 
   @override

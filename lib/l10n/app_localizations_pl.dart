@@ -587,6 +587,21 @@ class AppLocalizationsPl extends AppLocalizations {
   String get settings_commonSettings => 'Ustawienia ogólne';
 
   @override
+  String get settings_theme => 'Motyw';
+
+  @override
+  String get settings_themeDescription => 'Wybierz wygląd aplikacji.';
+
+  @override
+  String get settings_theme_System => 'Systemowy';
+
+  @override
+  String get settings_theme_Light => 'Jasny';
+
+  @override
+  String get settings_theme_Dark => 'Ciemny';
+
+  @override
   String get settings_gameSettings => 'Ustawienia gry';
 
   @override

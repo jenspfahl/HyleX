@@ -1176,6 +1176,36 @@ abstract class AppLocalizations {
   /// **'General Settings'**
   String get settings_commonSettings;
 
+  /// No description provided for @settings_theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settings_theme;
+
+  /// No description provided for @settings_themeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the appearance of the app.'**
+  String get settings_themeDescription;
+
+  /// No description provided for @settings_theme_System.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settings_theme_System;
+
+  /// No description provided for @settings_theme_Light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settings_theme_Light;
+
+  /// No description provided for @settings_theme_Dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settings_theme_Dark;
+
   /// No description provided for @settings_gameSettings.
   ///
   /// In en, this message translates to:

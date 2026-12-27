@@ -204,6 +204,11 @@
 
   "settings": "設定",
   "settings_commonSettings": "共通設定",
+  "settings_theme": "テーマ",
+  "settings_themeDescription": "アプリの外観を選択します。",
+  "settings_theme_System": "システム",
+  "settings_theme_Light": "ライト",
+  "settings_theme_Dark": "ダーク",
   "settings_gameSettings": "ゲーム設定",
   "settings_animateMoves": "アニメーション効果",
   "settings_animateMovesDescription": "チップの配置や移動などの着手をアニメーションで表示します。",

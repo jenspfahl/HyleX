@@ -203,6 +203,11 @@
 
   "settings": "الإعدادات",
   "settings_commonSettings": "الإعدادات العامة",
+  "settings_theme": "المظهر",
+  "settings_themeDescription": "اختر مظهر التطبيق.",
+  "settings_theme_System": "النظام",
+  "settings_theme_Light": "فاتح",
+  "settings_theme_Dark": "داكن",
   "settings_gameSettings": "إعدادات اللعبة",
   "settings_animateMoves": "تحريك الحركات (Animate)",
   "settings_animateMovesDescription": "الحركات زي النقل أو وضع القطع هتكون متحركة بأنيميشن.",

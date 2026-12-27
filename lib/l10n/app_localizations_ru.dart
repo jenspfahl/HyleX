@@ -587,6 +587,21 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settings_commonSettings => 'Общие настройки';
 
   @override
+  String get settings_theme => 'Тема';
+
+  @override
+  String get settings_themeDescription => 'Выбери оформление приложения.';
+
+  @override
+  String get settings_theme_System => 'Системная';
+
+  @override
+  String get settings_theme_Light => 'Светлая';
+
+  @override
+  String get settings_theme_Dark => 'Тёмная';
+
+  @override
   String get settings_gameSettings => 'Настройки игры';
 
   @override

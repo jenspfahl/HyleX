@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../model/common.dart';
 import '../model/coordinate.dart';
 import '../model/move.dart';
+import 'theme.dart';
 
 
 
@@ -292,39 +293,43 @@ Widget buildRoleIndicator(
     }
   }
 
-  return Chip(
-    padding: EdgeInsets.zero,
-    shape: isLeftElseRight
-        ? const RoundedRectangleBorder(borderRadius: BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)))
-        : const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), bottomLeft: Radius.circular(20))),
-    label: isLeftElseRight
-        ? Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        if (icon != null ) icon,
-        if (icon != null ) const Text(" "),
-        Text(_points != null ? "${role.name} - ${_points}" : role.name,
-            style: TextStyle(
-                color: color,
-                fontWeight: isSelected ? FontWeight.bold : null)),
-      ],
-    )
-        : Row(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Text(_points != null ? " ${_points} - ${role.name}" : role.name,
-            style: TextStyle(
-                color: color,
-                fontWeight: isSelected ? FontWeight.bold : null)),
-        if (icon != null ) const Text(" "),
-        if (icon != null ) icon,
-      ],
+  return Builder(
+    builder: (context) => Chip(
+      padding: EdgeInsets.zero,
+      shape: isLeftElseRight
+          ? const RoundedRectangleBorder(borderRadius: BorderRadius.only(topRight: Radius.circular(20), bottomRight: Radius.circular(20)))
+          : const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(20), bottomLeft: Radius.circular(20))),
+      label: isLeftElseRight
+          ? Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          if (icon != null ) icon,
+          if (icon != null ) const Text(" "),
+          Text(_points != null ? "${role.name} - ${_points}" : role.name,
+              style: TextStyle(
+                  color: color,
+                  fontWeight: isSelected ? FontWeight.bold : null)),
+        ],
+      )
+          : Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(_points != null ? " ${_points} - ${role.name}" : role.name,
+              style: TextStyle(
+                  color: color,
+                  fontWeight: isSelected ? FontWeight.bold : null)),
+          if (icon != null ) const Text(" "),
+          if (icon != null ) icon,
+        ],
+      ),
+      backgroundColor: backgroundColor,
+      elevation: 3,
+      shadowColor: playerType == PlayerType.LocalUser || playerType == null
+          ? AppColors.of(context).roleChipShadow
+          : null,
     ),
-    backgroundColor: backgroundColor,
-    elevation: 3,
-    shadowColor: playerType == PlayerType.LocalUser || playerType == null ? Colors.black : null,
   );
 }
 
@@ -346,14 +351,16 @@ Widget buildGameChip(
 
   if (chipColor == null) {
 
-    return Container(
-      color: backgroundColor,
-      child: where != null && text.isEmpty && showCoordinates
-          ? Center(child: Text(_getPositionText(where, dimension),
-          style: TextStyle(
-              fontSize: dimension > 9 ? 10 : null,
-              color: Colors.grey[400])))
-          : null,
+    return Builder(
+      builder: (context) => Container(
+        color: backgroundColor,
+        child: where != null && text.isEmpty && showCoordinates
+            ? Center(child: Text(_getPositionText(where, dimension),
+            style: TextStyle(
+                fontSize: dimension > 9 ? 10 : null,
+                color: AppColors.of(context).emptyCellCoordinate)))
+            : null,
+      ),
     );
   }
   return Container(

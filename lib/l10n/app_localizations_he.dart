@@ -587,6 +587,21 @@ class AppLocalizationsHe extends AppLocalizations {
   String get settings_commonSettings => 'הגדרות כלליות';
 
   @override
+  String get settings_theme => 'ערכת נושא';
+
+  @override
+  String get settings_themeDescription => 'בחר את מראה האפליקציה.';
+
+  @override
+  String get settings_theme_System => 'מערכת';
+
+  @override
+  String get settings_theme_Light => 'בהיר';
+
+  @override
+  String get settings_theme_Dark => 'כהה';
+
+  @override
   String get settings_gameSettings => 'הגדרות משחק';
 
   @override

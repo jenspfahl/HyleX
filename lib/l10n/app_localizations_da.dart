@@ -587,6 +587,21 @@ class AppLocalizationsDa extends AppLocalizations {
   String get settings_commonSettings => 'Generelle indstillinger';
 
   @override
+  String get settings_theme => 'Tema';
+
+  @override
+  String get settings_themeDescription => 'Vælg appens udseende.';
+
+  @override
+  String get settings_theme_System => 'System';
+
+  @override
+  String get settings_theme_Light => 'Lys';
+
+  @override
+  String get settings_theme_Dark => 'Mørk';
+
+  @override
   String get settings_gameSettings => 'Spilindstillinger';
 
   @override

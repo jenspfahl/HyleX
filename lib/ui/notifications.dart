@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:hyle_x/model/play.dart';
 import 'package:hyle_x/service/PreferenceService.dart';
+import 'theme.dart';
 
 class GameNotification {
   final String key;
@@ -162,7 +163,9 @@ class _NotificationCarouselState extends State<NotificationCarousel> {
                 margin: const EdgeInsets.symmetric(horizontal: 4),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: _currentPage == index ? Colors.brown : Colors.grey,
+                  color: _currentPage == index
+                      ? AppColors.of(context).notificationDotActive
+                      : AppColors.of(context).notificationDotInactive,
                 ),
               ),
             ),

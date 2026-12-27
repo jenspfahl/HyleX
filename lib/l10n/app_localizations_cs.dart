@@ -587,6 +587,21 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settings_commonSettings => 'Obecná nastavení';
 
   @override
+  String get settings_theme => 'Motiv';
+
+  @override
+  String get settings_themeDescription => 'Vyberte vzhled aplikace.';
+
+  @override
+  String get settings_theme_System => 'Systémový';
+
+  @override
+  String get settings_theme_Light => 'Světlý';
+
+  @override
+  String get settings_theme_Dark => 'Tmavý';
+
+  @override
   String get settings_gameSettings => 'Nastavení hry';
 
   @override

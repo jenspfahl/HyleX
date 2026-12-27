@@ -587,6 +587,21 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings_commonSettings => 'الإعدادات العامة';
 
   @override
+  String get settings_theme => 'المظهر';
+
+  @override
+  String get settings_themeDescription => 'اختر مظهر التطبيق.';
+
+  @override
+  String get settings_theme_System => 'النظام';
+
+  @override
+  String get settings_theme_Light => 'فاتح';
+
+  @override
+  String get settings_theme_Dark => 'داكن';
+
+  @override
   String get settings_gameSettings => 'إعدادات اللعبة';
 
   @override

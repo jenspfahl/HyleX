@@ -587,6 +587,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settings_commonSettings => '常规设置';
 
   @override
+  String get settings_theme => '主题';
+
+  @override
+  String get settings_themeDescription => '选择应用的外观。';
+
+  @override
+  String get settings_theme_System => '跟随系统';
+
+  @override
+  String get settings_theme_Light => '浅色';
+
+  @override
+  String get settings_theme_Dark => '深色';
+
+  @override
   String get settings_gameSettings => '游戏设置';
 
   @override

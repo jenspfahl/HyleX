@@ -204,6 +204,11 @@
 
   "settings": "Налаштування",
   "settings_commonSettings": "Загальні налаштування",
+  "settings_theme": "Тема",
+  "settings_themeDescription": "Виберіть оформлення додатка.",
+  "settings_theme_System": "Системна",
+  "settings_theme_Light": "Світла",
+  "settings_theme_Dark": "Темна",
   "settings_gameSettings": "Налаштування гри",
   "settings_animateMoves": "Анімація ходів",
   "settings_animateMovesDescription": "Переміщення або розміщення фішок буде анімовано.",

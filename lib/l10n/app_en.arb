@@ -214,6 +214,11 @@
 
   "settings": "Settings",
   "settings_commonSettings": "General Settings",
+  "settings_theme": "Theme",
+  "settings_themeDescription": "Choose the appearance of the app.",
+  "settings_theme_System": "System",
+  "settings_theme_Light": "Light",
+  "settings_theme_Dark": "Dark",
 
   "settings_gameSettings": "Game Settings",
   "settings_animateMoves": "Animate moves",

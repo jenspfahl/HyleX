@@ -587,6 +587,21 @@ class AppLocalizationsHu extends AppLocalizations {
   String get settings_commonSettings => 'Általános beállítások';
 
   @override
+  String get settings_theme => 'Téma';
+
+  @override
+  String get settings_themeDescription => 'Válaszd ki az alkalmazás megjelenését.';
+
+  @override
+  String get settings_theme_System => 'Rendszer';
+
+  @override
+  String get settings_theme_Light => 'Világos';
+
+  @override
+  String get settings_theme_Dark => 'Sötét';
+
+  @override
   String get settings_gameSettings => 'Játékbeállítások';
 
   @override

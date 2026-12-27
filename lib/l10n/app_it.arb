@@ -207,6 +207,11 @@
 
   "settings": "Impostazioni",
   "settings_commonSettings": "Impostazioni generali",
+  "settings_theme": "Tema",
+  "settings_themeDescription": "Scegli l'aspetto dell'app.",
+  "settings_theme_System": "Sistema",
+  "settings_theme_Light": "Chiaro",
+  "settings_theme_Dark": "Scuro",
   "settings_gameSettings": "Impostazioni di gioco",
   "settings_animateMoves": "Anima le mosse",
   "settings_animateMovesDescription": "I movimenti come lo spostamento o il piazzamento delle pedine saranno animati.",

@@ -207,6 +207,11 @@
 
   "settings": "Ajustes",
   "settings_commonSettings": "Ajustes generales",
+  "settings_theme": "Tema",
+  "settings_themeDescription": "Elige la apariencia de la aplicación.",
+  "settings_theme_System": "Sistema",
+  "settings_theme_Light": "Claro",
+  "settings_theme_Dark": "Oscuro",
   "settings_gameSettings": "Ajustes de partida",
   "settings_animateMoves": "Animar movimientos",
   "settings_animateMovesDescription": "Los movimientos como desplazar o colocar fichas tendrán animación.",

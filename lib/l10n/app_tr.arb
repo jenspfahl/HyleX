@@ -204,6 +204,11 @@
 
   "settings": "Ayarlar",
   "settings_commonSettings": "Genel Ayarlar",
+  "settings_theme": "Tema",
+  "settings_themeDescription": "Uygulamanın görünümünü seç.",
+  "settings_theme_System": "Sistem",
+  "settings_theme_Light": "Açık",
+  "settings_theme_Dark": "Koyu",
   "settings_gameSettings": "Oyun Ayarları",
   "settings_animateMoves": "Hamleleri Animasyonla Göster",
   "settings_animateMovesDescription": "Pulların taşınması veya yerleştirilmesi gibi hamleler animasyonlu olarak gösterilir.",

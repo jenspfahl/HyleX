@@ -209,6 +209,11 @@
 
   "settings": "Einstellungen",
   "settings_commonSettings": "Allgemeine Einstellungen",
+  "settings_theme": "Design",
+  "settings_themeDescription": "Wähle das Erscheinungsbild der App.",
+  "settings_theme_System": "System",
+  "settings_theme_Light": "Hell",
+  "settings_theme_Dark": "Dunkel",
   "settings_gameSettings": "Spieleinstellungen",
   "settings_animateMoves": "Spielzüge animieren",
   "settings_animateMovesDescription": "Spielzüge wie Verschieben oder Ablegen von Spielsteinen werden animiert.",

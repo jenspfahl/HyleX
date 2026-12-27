@@ -587,6 +587,21 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settings_commonSettings => 'Загальні налаштування';
 
   @override
+  String get settings_theme => 'Тема';
+
+  @override
+  String get settings_themeDescription => 'Виберіть оформлення додатка.';
+
+  @override
+  String get settings_theme_System => 'Системна';
+
+  @override
+  String get settings_theme_Light => 'Світла';
+
+  @override
+  String get settings_theme_Dark => 'Темна';
+
+  @override
   String get settings_gameSettings => 'Налаштування гри';
 
   @override

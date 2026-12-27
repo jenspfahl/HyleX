@@ -1,9 +1,28 @@
 
-import 'dart:ui';
-
+import 'package:flutter/material.dart';
 import 'package:hyle_x/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+
+enum AppThemeMode {
+  System, Light, Dark;
+
+  String getName(AppLocalizations l10n) {
+    return switch (this) {
+      AppThemeMode.System => l10n.settings_theme_System,
+      AppThemeMode.Light => l10n.settings_theme_Light,
+      AppThemeMode.Dark => l10n.settings_theme_Dark,
+    };
+  }
+
+  ThemeMode toThemeMode() {
+    return switch (this) {
+      AppThemeMode.System => ThemeMode.system,
+      AppThemeMode.Light => ThemeMode.light,
+      AppThemeMode.Dark => ThemeMode.dark,
+    };
+  }
+}
 
 enum SignMessages {
   Never, OnDemand, Always;
@@ -47,6 +66,7 @@ class PreferenceService {
   static final PREF_MATCH_SORT_ORDER = '$PREF_PREFIX/matchSortOrder';
   static final PREF_SIGN_ALL_MESSAGES = '$PREF_PREFIX/signAllMessages';
   static final PREF_SEND_MESSAGE_IN_DIFFERENT_LANGUAGES = '$PREF_PREFIX/sendMessagesInDifferentLanguages';
+  static final PREF_THEME_MODE = '$PREF_PREFIX/themeMode';
 
   static final PreferenceService _service = PreferenceService._internal();
   
@@ -58,6 +78,21 @@ class PreferenceService {
   bool showChipErrors = true;
   bool showLanguageSelectorForMessages = false;
   SignMessages signMessages = SignMessages.Never;
+  final ValueNotifier<AppThemeMode> themeModeNotifier = ValueNotifier(AppThemeMode.System);
+
+  AppThemeMode get themeMode => themeModeNotifier.value;
+
+  Future<void> setThemeMode(AppThemeMode mode) async {
+    themeModeNotifier.value = mode;
+    await setInt(PREF_THEME_MODE, mode.index);
+  }
+
+  Future<void> loadThemeMode() async {
+    final value = await getInt(PREF_THEME_MODE);
+    if (value != null && value >= 0 && value < AppThemeMode.values.length) {
+      themeModeNotifier.value = AppThemeMode.values[value];
+    }
+  }
 
   factory PreferenceService() {
     return _service;
@@ -81,6 +116,7 @@ class PreferenceService {
         signMessages = SignMessages.values.firstWhere((e) => e.index == value);
       }
     });
+    loadThemeMode();
   }
 
   Future<Object?> get(String key) async {

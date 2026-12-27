@@ -206,6 +206,11 @@
 
   "settings": "Paramètres",
   "settings_commonSettings": "Paramètres généraux",
+  "settings_theme": "Thème",
+  "settings_themeDescription": "Choisis l'apparence de l'application.",
+  "settings_theme_System": "Système",
+  "settings_theme_Light": "Clair",
+  "settings_theme_Dark": "Sombre",
   "settings_gameSettings": "Paramètres de jeu",
   "settings_animateMoves": "Animer les coups",
   "settings_animateMovesDescription": "Les coups comme le déplacement ou le dépôt de jetons seront animés.",

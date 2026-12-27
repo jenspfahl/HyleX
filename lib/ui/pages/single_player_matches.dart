@@ -14,6 +14,7 @@ import '../../model/play.dart';
 import '../../model/user.dart';
 import '../../utils/dates.dart';
 import '../dialogs.dart';
+import '../theme.dart';
 import 'game_ground.dart';
 
 
@@ -146,9 +147,12 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
         },
         child: Container(
           decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(), left: BorderSide()),
+              border: Border(
+                bottom: BorderSide(color: AppColors.of(context).matchListItemBorder),
+                left: BorderSide(color: AppColors.of(context).matchListItemBorder),
+              ),
               color: _highlightPlayId == playHeader.playId
-                  ? Theme.of(context).colorScheme.surface.withValues(red: 0.87, green: 0.87, blue: 0.9)
+                  ? AppColors.of(context).matchItemSelectedBackground
                   : null,
           ),
           child: Padding(
@@ -195,7 +199,7 @@ class SinglePlayerMatchesState extends State<SinglePlayerMatches> {
                             style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w600)),
                         Text(_getHeaderBodyLine(playHeader), style: TextStyle(fontStyle: FontStyle.italic)),
     
-                        if (playHeader.lastTimestamp != null) Text("${l10n.matchMenu_lastActivity} " + format(playHeader.lastTimestamp!, l10n, languageCode), style: TextStyle(color: Colors.grey[500])),
+                        if (playHeader.lastTimestamp != null) Text("${l10n.matchMenu_lastActivity} " + format(playHeader.lastTimestamp!, l10n, languageCode), style: TextStyle(color: AppColors.of(context).subtitleText)),
                       ],
                     ),
                   ),

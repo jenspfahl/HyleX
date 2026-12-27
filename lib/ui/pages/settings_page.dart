@@ -22,6 +22,7 @@ import '../../model/messaging.dart';
 import '../../model/user.dart';
 import '../../service/PreferenceService.dart';
 import '../dialogs.dart';
+import '../theme.dart';
 
 class SettingsPage extends StatefulWidget {
   @override
@@ -61,19 +62,54 @@ class _SettingsPageState extends State<SettingsPage> {
   Widget _buildSettingsList(User user)  {
 
     final l10n = AppLocalizations.of(context)!;
+    final colors = AppColors.of(context);
 
     return SettingsList(
       lightTheme: SettingsThemeData(
-          settingsListBackground: Theme
-              .of(context)
-              .colorScheme
-              .surface,
-
+        settingsListBackground: AppColors.light.surface,
+      ),
+      darkTheme: SettingsThemeData(
+        settingsListBackground: AppColors.dark.surface,
+        settingsSectionBackground: AppColors.dark.elevatedSurface,
+        dividerColor: AppColors.dark.boardCellBorder,
       ),
       sections: [
 
         SettingsSection(
-          title: Text(l10n.settings_gameSettings, style: TextStyle(color: Colors.brown[800])),
+          title: Text(l10n.settings_commonSettings, style: TextStyle(color: colors.settingsAccent)),
+          tiles: [
+            SettingsTile(
+              leading: Icon(Icons.brightness_6, color: colors.settingsAccent),
+              title: Text('${l10n.settings_theme}: ${PreferenceService().themeMode.getName(l10n)}'),
+              description: Text(l10n.settings_themeDescription),
+              onPressed: (_) {
+                showChoiceDialog(
+                  l10n.settings_themeDescription,
+                  title: l10n.settings_theme,
+                  highlightButtonIndex: PreferenceService().themeMode.index,
+                  firstString: l10n.settings_theme_System,
+                  firstHandler: () {
+                    PreferenceService().setThemeMode(AppThemeMode.System);
+                    setState(() {});
+                  },
+                  secondString: l10n.settings_theme_Light,
+                  secondHandler: () {
+                    PreferenceService().setThemeMode(AppThemeMode.Light);
+                    setState(() {});
+                  },
+                  thirdString: l10n.settings_theme_Dark,
+                  thirdHandler: () {
+                    PreferenceService().setThemeMode(AppThemeMode.Dark);
+                    setState(() {});
+                  },
+                );
+              },
+            ),
+          ],
+        ),
+
+        SettingsSection(
+          title: Text(l10n.settings_gameSettings, style: TextStyle(color: colors.settingsAccent)),
           tiles: [
             SettingsTile.switchTile(
               title: Text(l10n.settings_animateMoves),
@@ -124,7 +160,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
 
         SettingsSection(
-          title: Text(l10n.settings_multiplayerSettings, style: TextStyle(color: Colors.brown[800])),
+          title: Text(l10n.settings_multiplayerSettings, style: TextStyle(color: colors.settingsAccent)),
           tiles: [
 
             SettingsTile(
@@ -196,10 +232,10 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
 
         SettingsSection(
-          title: Text(l10n.settings_backupAndRestore, style: TextStyle(color: Colors.brown[800])),
+          title: Text(l10n.settings_backupAndRestore, style: TextStyle(color: colors.settingsAccent)),
           tiles: [
             SettingsTile(
-              leading: Icon(Icons.download, color: Colors.brown[800]),
+              leading: Icon(Icons.download, color: colors.settingsAccent),
               title: Text(l10n.settings_backupAll),
               description: Text(l10n.settings_backupAllDescription),
               onPressed: (_) async {
@@ -232,7 +268,7 @@ class _SettingsPageState extends State<SettingsPage> {
               },
             ),
             SettingsTile(
-              leading: Icon(Icons.upload_file, color: Colors.brown[800]),
+              leading: Icon(Icons.upload_file, color: colors.settingsAccent),
               title: Text(l10n.settings_restoreFromFile),
               description: Text(l10n.settings_restoreFromFileDescription),
               onPressed: (_) {
@@ -256,7 +292,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
             SettingsTile(
               enabled: user.hasSigningCapability(),
-              leading: Icon(Icons.key, color: Colors.brown[800]),
+              leading: Icon(Icons.key, color: colors.settingsAccent),
               title: Text(l10n.settings_sharePublicKey),
               description: Text(l10n.settings_sharePublicKeyDescription),
               onPressed: (_) {

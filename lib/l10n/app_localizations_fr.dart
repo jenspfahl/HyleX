@@ -587,6 +587,21 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settings_commonSettings => 'Paramètres généraux';
 
   @override
+  String get settings_theme => 'Thème';
+
+  @override
+  String get settings_themeDescription => 'Choisis l\'apparence de l\'application.';
+
+  @override
+  String get settings_theme_System => 'Système';
+
+  @override
+  String get settings_theme_Light => 'Clair';
+
+  @override
+  String get settings_theme_Dark => 'Sombre';
+
+  @override
   String get settings_gameSettings => 'Paramètres de jeu';
 
   @override

@@ -5,8 +5,9 @@ import 'package:flutter_smart_dialog/flutter_smart_dialog.dart';
 import 'package:hyle_x/model/messaging.dart';
 
 import '../l10n/app_localizations.dart';
+import 'theme.dart';
 
-const DIALOG_BG = Color(0xFF2E1B1A);
+const DIALOG_BG = AppColors.dialogBg;
 
 
 Widget buildSmartDialogContainer(
@@ -27,6 +28,7 @@ Widget buildSmartDialogContainer(
       ? null
       : min(maxWidth, max(300.0, availableWidth * 2 / 3));
 
+  final colors = AppColors.of(context);
   return SafeArea(
     child: Padding(
       padding: EdgeInsets.only(bottom: mediaQuery.viewInsets.bottom),
@@ -38,8 +40,11 @@ Widget buildSmartDialogContainer(
         child: Container(
           width: targetWidth,
           decoration: BoxDecoration(
-            color: DIALOG_BG,
+            color: colors.dialogBackground,
             borderRadius: borderRadius ?? BorderRadius.circular(10),
+            border: colors.dialogBorder != null
+                ? Border.all(color: colors.dialogBorder!)
+                : null,
           ),
           child: SingleChildScrollView(
             padding: padding,

@@ -587,6 +587,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settings_commonSettings => '共通設定';
 
   @override
+  String get settings_theme => 'テーマ';
+
+  @override
+  String get settings_themeDescription => 'アプリの外観を選択します。';
+
+  @override
+  String get settings_theme_System => 'システム';
+
+  @override
+  String get settings_theme_Light => 'ライト';
+
+  @override
+  String get settings_theme_Dark => 'ダーク';
+
+  @override
   String get settings_gameSettings => 'ゲーム設定';
 
   @override

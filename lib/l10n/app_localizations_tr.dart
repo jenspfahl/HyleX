@@ -587,6 +587,21 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settings_commonSettings => 'Genel Ayarlar';
 
   @override
+  String get settings_theme => 'Tema';
+
+  @override
+  String get settings_themeDescription => 'Uygulamanın görünümünü seç.';
+
+  @override
+  String get settings_theme_System => 'Sistem';
+
+  @override
+  String get settings_theme_Light => 'Açık';
+
+  @override
+  String get settings_theme_Dark => 'Koyu';
+
+  @override
   String get settings_gameSettings => 'Oyun Ayarları';
 
   @override

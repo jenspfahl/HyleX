@@ -204,6 +204,11 @@
 
   "settings": "Ustawienia",
   "settings_commonSettings": "Ustawienia ogólne",
+  "settings_theme": "Motyw",
+  "settings_themeDescription": "Wybierz wygląd aplikacji.",
+  "settings_theme_System": "Systemowy",
+  "settings_theme_Light": "Jasny",
+  "settings_theme_Dark": "Ciemny",
   "settings_gameSettings": "Ustawienia gry",
   "settings_animateMoves": "Animuj ruchy",
   "settings_animateMovesDescription": "Ruchy takie jak przesuwanie lub umieszczanie żetonów będą animowane.",

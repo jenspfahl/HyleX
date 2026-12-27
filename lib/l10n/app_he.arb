@@ -204,6 +204,11 @@
 
   "settings": "הגדרות",
   "settings_commonSettings": "הגדרות כלליות",
+  "settings_theme": "ערכת נושא",
+  "settings_themeDescription": "בחר את מראה האפליקציה.",
+  "settings_theme_System": "מערכת",
+  "settings_theme_Light": "בהיר",
+  "settings_theme_Dark": "כהה",
   "settings_gameSettings": "הגדרות משחק",
   "settings_animateMoves": "הנפשת מהלכים",
   "settings_animateMovesDescription": "מהלכים כמו הזזה או הנחה של אסימונים יונפשו.",

@@ -205,6 +205,11 @@
 
   "settings": "Beállítások",
   "settings_commonSettings": "Általános beállítások",
+  "settings_theme": "Téma",
+  "settings_themeDescription": "Válaszd ki az alkalmazás megjelenését.",
+  "settings_theme_System": "Rendszer",
+  "settings_theme_Light": "Világos",
+  "settings_theme_Dark": "Sötét",
   "settings_gameSettings": "Játékbeállítások",
   "settings_animateMoves": "Lépések animálása",
   "settings_animateMovesDescription": "Az olyan lépések, mint a zsetonok mozgatása vagy lehelyezése, animálva jelennek meg.",

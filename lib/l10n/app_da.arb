@@ -207,6 +207,11 @@
 
   "settings": "Indstillinger",
   "settings_commonSettings": "Generelle indstillinger",
+  "settings_theme": "Tema",
+  "settings_themeDescription": "Vælg appens udseende.",
+  "settings_theme_System": "System",
+  "settings_theme_Light": "Lys",
+  "settings_theme_Dark": "Mørk",
   "settings_gameSettings": "Spilindstillinger",
   "settings_animateMoves": "Animer træk",
   "settings_animateMovesDescription": "Træk som at flytte eller lægge brikker vil blive animeret.",

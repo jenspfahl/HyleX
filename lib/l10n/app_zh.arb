@@ -203,6 +203,11 @@
 
   "settings": "设置",
   "settings_commonSettings": "常规设置",
+  "settings_theme": "主题",
+  "settings_themeDescription": "选择应用的外观。",
+  "settings_theme_System": "跟随系统",
+  "settings_theme_Light": "浅色",
+  "settings_theme_Dark": "深色",
   "settings_gameSettings": "游戏设置",
   "settings_animateMoves": "开启开局/走棋动画",
   "settings_animateMovesDescription": "开启后，移动和放置棋子时会有动画效果。",
