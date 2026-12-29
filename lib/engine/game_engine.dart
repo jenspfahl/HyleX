@@ -1,9 +1,8 @@
 
+import 'dart:async';
 import 'dart:isolate';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:hyle_x/model/messaging.dart';
 import 'package:hyle_x/model/play.dart';
 import 'package:hyle_x/service/MessageService.dart';
 import 'package:hyle_x/service/PlayStateManager.dart';
@@ -15,6 +14,7 @@ import '../model/user.dart';
 import '../service/PreferenceService.dart';
 import '../service/StorageService.dart';
 import 'ai/ai.dart';
+import 'ai/ai_worker_pool.dart';
 import 'ai/strategy.dart';
 
 class PlayerAis {
@@ -194,7 +194,11 @@ abstract class GameEngine extends ChangeNotifier {
 class SinglePlayerGameEngine extends GameEngine {
 
   Load? aiLoad;
+  Isolate? _aiIsolate;
+  ReceivePort? _aiResultPort;
   SendPort? _aiControlPort;
+  Completer<SendPort?>? _aiReadyCompleter;
+  int _thinkCounter = 0;
 
   SinglePlayerGameEngine(
       Play play,
@@ -235,6 +239,7 @@ class SinglePlayerGameEngine extends GameEngine {
 
   @override
   void _handleGameOver() {
+    _cleanUp();
     StorageService().deleteSinglePlay(play.header);
   }
 
@@ -242,87 +247,140 @@ class SinglePlayerGameEngine extends GameEngine {
   double? get progressRatio => aiLoad?.ratio;
 
   void _think() {
+    final thinkCount = ++_thinkCounter;
     aiLoad = null;
     savePlayState().then((_) {
+      if (thinkCount != _thinkCounter || play.isGameOver() || play.automaticPlayPaused) {
+        return;
+      }
       var autoplayDelayInMilliSec = PreferenceService().animateMoves ? 2500 : 700; // must be greater than animation duration
       var nonAutoplayDelayInMilliSec = PreferenceService().animateMoves ? 600 : 100; // must be greater than animation duration
       Future.delayed(Duration(milliseconds: play.isFullAutomaticPlay ? autoplayDelayInMilliSec : nonAutoplayDelayInMilliSec), () {
-
-        _startThinking((Load load)
-        {
-          aiLoad = load;
-          notifyListeners();
-        },
-            opponentMoveReceived,
-                (SendPort aiIsolateControlPort) => _aiControlPort = aiIsolateControlPort);
+        if (thinkCount != _thinkCounter || play.isGameOver() || play.automaticPlayPaused) {
+          return;
+        }
+        _startThinking(thinkCount);
       });
     });
 
   }
 
-  _startThinking(
-      Function(Load) aiProgressListener,
-      Function(Move) nextMoveHandler,
-      Function(SendPort) aiControlHandlerReceived) async {
+  Future<SendPort?> _ensureAiIsolate(int thinkCount) async {
+    if (_aiReadyCompleter != null) {
+      return _aiReadyCompleter!.future;
+    }
 
-    final resultPort = ReceivePort();
+    final readyCompleter = Completer<SendPort?>();
+    _aiReadyCompleter = readyCompleter;
+
+    final resultPort = ReceivePort("ai_orchestrator_result");
+    _aiResultPort = resultPort;
+
     resultPort.listen((message) {
-
-      if (message is Move) {
-        nextMoveHandler(message);
-
-        // close this stream
-        resultPort.close();
+      if (message is SendPort) {
+        _aiControlPort = message;
+        if (!readyCompleter.isCompleted) {
+          readyCompleter.complete(message);
+        }
       }
-      else if (message is Load) {
-        aiProgressListener(message);
+      else if (message is List && message.length == 2) {
+        final msgCount = message[0] as int;
+        if (msgCount != _thinkCounter) {
+          return;
+        }
+        final payload = message[1];
+        if (payload is Move) {
+          opponentMoveReceived(payload);
+        }
       }
-      else if (message is SendPort) {
-        aiControlHandlerReceived(message);
+      else if (message is List && message.length == 3) {
+        final msgCount = message[0] as int;
+        if (msgCount != _thinkCounter) {
+          return;
+        }
+        aiLoad = Load(message[2] as int)..curr = message[1] as int;
+        notifyListeners();
       }
     });
-    debugPrint("Spawn main");
-    final sendPort = resultPort.sendPort;
-    Isolate.spawn(_startIsolatedThinking, [sendPort, play, playerAis]);
-    debugPrint("End spawn main");
+
+    debugPrint("Spawn persistent AI orchestrator isolate");
+    final spawned = await Isolate.spawn(_startIsolatedThinking, [resultPort.sendPort, playerAis]);
+    if (thinkCount != _thinkCounter || _aiResultPort != resultPort) {
+      spawned.kill(priority: Isolate.immediate);
+      resultPort.close();
+      return null;
+    }
+    _aiIsolate = spawned;
+    return readyCompleter.future;
   }
 
-
+  Future<void> _startThinking(int thinkCount) async {
+    final controlPort = await _ensureAiIsolate(thinkCount);
+    if (controlPort == null || thinkCount != _thinkCounter) {
+      return;
+    }
+    controlPort.send([thinkCount, play]);
+  }
 
   static void _startIsolatedThinking(List<dynamic> args) {
-    SendPort sendPort = args[0];
-    Play play = args[1];
-    PlayerAis playerAis = args[2];
+    final SendPort mainSendPort = args[0];
+    final PlayerAis playerAis = args[1];
 
     final controlPort = ReceivePort();
-    sendPort.send(controlPort.sendPort);
+    final workerPool = AiWorkerPool();
+    mainSendPort.send(controlPort.sendPort);
 
     controlPort.listen((message) {
       if (message == 'KILL') {
-        debugPrint("Killing AI...");
-        Isolate.current.kill(priority:  Isolate.immediate);
+        debugPrint("Killing AI orchestrator and worker pool...");
+        workerPool.dispose();
+        controlPort.close();
+        Isolate.current.kill(priority: Isolate.immediate);
+        return;
+      }
+
+      if (message is List && message.length == 2) {
+        final int thinkCount = message[0];
+        final Play play = message[1];
+        final start = DateTime.now().millisecondsSinceEpoch;
+        final ai = play.currentRole == Role.Chaos
+            ? playerAis.chaosAi!
+            : playerAis.orderAi!;
+
+        ai.think(
+          play,
+          (load) => mainSendPort.send([thinkCount, load.curr, load.max]),
+          workerPool: workerPool,
+        ).then((move) {
+          mainSendPort.send([thinkCount, move]);
+          final time = DateTime.now().millisecondsSinceEpoch - start;
+          debugPrint("Time to predict next ${play.currentRole.name} move: $time ms");
+        });
       }
     });
-
-    final start = DateTime.now().millisecondsSinceEpoch;
-    if (play.currentRole == Role.Chaos) {
-      playerAis.chaosAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Chaos move: $time ms");
-      });
-    }
-    else { // _currentRole == Role.Order
-      playerAis.orderAi!.think(play, (load) => sendPort.send(load)).then((move) {
-        sendPort.send(move);
-        final time = DateTime.now().millisecondsSinceEpoch - start;
-        debugPrint("Time to predict next Order move: $time ms");
-      });
-    }
   }
 
   void _killAiAgents() {
+    _thinkCounter++;
     _aiControlPort?.send('KILL');
+    _aiControlPort = null;
+
+    _aiResultPort?.close();
+    _aiResultPort = null;
+
+    if (_aiReadyCompleter != null && !_aiReadyCompleter!.isCompleted) {
+      _aiReadyCompleter!.complete(null);
+    }
+    _aiReadyCompleter = null;
+
+    final isolateToKill = _aiIsolate;
+    _aiIsolate = null;
+    if (isolateToKill != null) {
+      // Allow brief grace period for orchestrator to dispose its worker pool before force-killing.
+      Future.delayed(const Duration(milliseconds: 50), () {
+        isolateToKill.kill(priority: Isolate.immediate);
+      });
+    }
   }
 
   @override

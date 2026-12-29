@@ -1,11 +1,8 @@
 
-import 'dart:async';
 import 'dart:collection';
-import 'dart:io';
-import 'dart:isolate';
 import 'dart:math';
 
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hyle_x/model/chip.dart';
 
 import '../../model/common.dart';
@@ -16,15 +13,20 @@ import '../../model/move.dart';
 import '../../model/play.dart';
 import '../../model/spot.dart';
 import 'ai.dart';
+import 'ai_worker_pool.dart';
 
-final parallelCount = max(Platform.numberOfProcessors - 2, 2); // save two processors for UI
 const POSSIBLE_PALINDROME_REWARD_1 = 2.5;
 const POSSIBLE_PALINDROME_REWARD_2 = 1.75;
 const POSSIBLE_PALINDROME_REWARD_AT_EDGE = 0.75;
 
 abstract class Strategy {
 
-  Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener);
+  Future<Move> nextMove(
+    Play play,
+    AiPathConfig path,
+    Function(Load)? loadChangeListener, {
+    AiWorkerPool? workerPool,
+  });
 }
 
 class RandomStrategy extends Strategy {
@@ -34,7 +36,12 @@ class RandomStrategy extends Strategy {
   RandomStrategy({required this.skipMoveProbabilty});
 
   @override
-  Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
+  Future<Move> nextMove(
+    Play play,
+    AiPathConfig path,
+    Function(Load)? loadChangeListener, {
+    AiWorkerPool? workerPool,
+  }) async {
     final currentRole = play.currentRole;
 
     if (currentRole == Role.Chaos) {
@@ -83,7 +90,12 @@ class MinimaxStrategy extends Strategy {
   MinimaxStrategy({this.decreaseDepthBy, this.usePatternStrategy});
 
   @override
-  Future<Move> nextMove(Play play, AiPathConfig path, Function(Load)? loadChangeListener) async {
+  Future<Move> nextMove(
+    Play play,
+    AiPathConfig path,
+    Function(Load)? loadChangeListener, {
+    AiWorkerPool? workerPool,
+  }) async {
 
     if (decreaseDepthBy != null) {
       path.decreaseDepthBy(decreaseDepthBy!);
@@ -93,93 +105,49 @@ class MinimaxStrategy extends Strategy {
     final currentChip = currentRole == Role.Order ? play.stock.getChipOfMostStock(): play.currentChip;
 
     final values = SplayTreeMap<num, Move>((a, b) => a.compareTo(b));
-
-    final loadForecast = _predictLoad(currentRole, play.matrix, path);
-    final load = Load(loadForecast);
-    if (loadChangeListener != null) {
-      load.addListener(() {
-        if (load.curr <= 10 || load.curr % 10000 == 0) loadChangeListener(load);
-      });
-    }
-
     var moves = _getPossibleMoves(currentChip, play.matrix, currentRole);
 
-    final subscriptionWaits = <Future>[];
-    final sendPorts = HashMap<int, SendPort>();
-
-    int collected = 0;
-    for (int i = 0; i < parallelCount; i++) {
-      final resultPort = ReceivePort("sub_for_$i");
-      final subscription = resultPort.listen((message) {
-
-        if (message == "DONE") {
-          // close this stream
-         // debugPrint("Close sub $i");
-         resultPort.close();
+    final load = Load(max(1, moves.length));
+    if (loadChangeListener != null) {
+      final notifyStep = max(1, load.max ~/ 100);
+      load.addListener(() {
+        if (load.curr % notifyStep == 0 || load.curr == load.max) {
+          loadChangeListener(load);
         }
-        else if (message is SendPort) {
-         // debugPrint("put send port: $message for $i");
-          sendPorts.putIfAbsent(i, () => message);
-        }
-        else if (message == -1) {
-          load.incProgress();
-        }
-        else if (message is List) {
-          num value = message[0];
-          Move move = message[1];
+      });
+      loadChangeListener(load);
+    }
 
+    final ownsPool = workerPool == null;
+    final pool = workerPool ?? AiWorkerPool();
+    try {
+      await pool.evaluateMoves(
+        currentChip: currentChip,
+        currentRole: currentRole,
+        matrix: play.matrix,
+        moves: moves,
+        path: path,
+        onResult: (int rawValue, Move move) {
+          num value = rawValue;
           // correct value for move to avoid common patterns
           if (usePatternStrategy != false && !move.skipped) {
             value = _simplePatternDetection(play, move, value);
           }
 
-          values.putIfAbsent(value, () {
-            // debugPrint("move received with value $value: $move");
-            return move;
-          });
-
-          collected++;
-
-          if (collected >= moves.length) {
-            debugPrint("All values collected, triggering close isolates");
-            for (int i = 0; i < parallelCount; i++) {
-              sendPorts[i]?.send("DONE");
-            }
-          }
-
-        }
-      },
-      onError: (e) => debugPrint("isolate $i error: $e"),
+          values.putIfAbsent(value, () => move);
+          load.incProgress();
+        },
       );
-
-      //debugPrint("Spawn sub $subscription on $i");
-      subscriptionWaits.add(subscription.asFuture());
-
-      // Spawning an isolate per CPU copies all parameters. They are then completely detached from its originals
-      await Isolate.spawn(_initiateIsolatePerCpu, [resultPort.sendPort, load.max]);
+    } finally {
+      if (ownsPool) {
+        pool.dispose();
+      }
     }
-
-    while (sendPorts.length < subscriptionWaits.length) {
-      //debugPrint("Waiting for send ports, missing ${subscriptionWaits.length - sendPorts.length}");
-      await Future.delayed(const Duration(milliseconds: 200));
-    }
-
-    debugPrint("$parallelCount isolates ready to work!");
-
-    int round = 0;
-    for (final move in moves) {
-      final slot = round % parallelCount;
-      //debugPrint("send $move to $slot");
-      sendPorts[slot]?.send([currentChip, currentRole, play.matrix, move, path]);
-      round ++;
-    }
-
-
-    // wait for all isolate subs to be done
-    await Future.wait(subscriptionWaits);
-
 
     debugPrint("All isolates are done, load: $load");
+    if (values.isEmpty) {
+      return Move.skipped();
+    }
     if (currentRole == Role.Chaos) {
       final value = values.firstKey();
       final move = values[value!]!;
@@ -288,79 +256,99 @@ class MinimaxStrategy extends Strategy {
     return value;
   }
 
-  Future<int> minimax(GameChip? currentChip, Role currentRole, Matrix matrix, AiPathConfig path, int depth, Move? lastMove, Load load) async {
+  static const int _initialMinScore = -100000000;
+  static const int _initialMaxScore = 100000000;
+
+  int minimax(
+    GameChip? currentChip,
+    Role currentRole,
+    Matrix matrix,
+    AiPathConfig path,
+    int depth,
+    Move? lastMove,
+    Load? load, {
+    int minScore = _initialMinScore,
+    int maxScore = _initialMaxScore,
+  }) {
     if (_isTerminal(matrix, depth)) {
-      load.incProgress();
+      load?.incProgress();
       return _getValue(matrix);
     }
 
     int value;
     if (currentRole == Role.Chaos) { // min
-      value = 100000000;
+      value = _initialMaxScore;
     }
     else { // (currentRole == Role.Order) // max
-      value = -100000000;
+      value = _initialMinScore;
     }
 
     final specialTransitionRole = path.specialTransitions[depth];
     final isLastOrderStep = lastMove != null && currentRole == specialTransitionRole;
 
-    var moves = _getPossibleMoves(currentChip, matrix, currentRole,
-        isLastOrderStep: isLastOrderStep, lastMove: lastMove); //try to limit
+    var moves = _getPossibleMoves(
+      currentChip,
+      matrix,
+      currentRole,
+      isLastOrderStep: isLastOrderStep,
+      lastMove: lastMove,
+      prioritizeSkip: true,
+    );
     for (final move in moves) {
-
-      int newValue = await _tryNextMove(currentChip, currentRole, matrix, move, path, depth, load);
+      int newValue = tryNextMove(
+        currentChip,
+        currentRole,
+        matrix,
+        move,
+        path,
+        depth,
+        load,
+        minScore: minScore,
+        maxScore: maxScore,
+      );
       if (currentRole == Role.Chaos) { // min
         value = min(value, newValue);
+        maxScore = min(maxScore, value);
+        if (maxScore <= minScore) {
+          break;
+        }
       }
       else { // (currentRole == Role.Order) // max
         value = max(value, newValue);
+        minScore = max(minScore, value);
+        if (minScore >= maxScore) {
+          break;
+        }
       }
     }
 
     return value;
   }
 
-  _initiateIsolatePerCpu(List<dynamic> initArgs) async {
-    SendPort resultPort = initArgs[0];
-    int maxLoad = initArgs[1];
-
-    // add listener to load of the particular isolate
-    final load = Load(maxLoad);
-    load.addListener(() => resultPort.send(-1)); // -1 indicates an intermediate event, no final calculation
-
-
-    final controlPort = ReceivePort();
-    resultPort.send(controlPort.sendPort);
-
-    final subscription = controlPort.listen((message) async {
-
-     // debugPrint("receive $message");
-
-      if (message == "DONE") {
-        resultPort.send(message);
-      }
-      else {
-        GameChip? currentChip = message[0];
-        Role currentRole = message[1];
-        Matrix matrix = message[2];
-        Move move = message[3];
-        AiPathConfig path = message[4];
-
-        final newValue = await _tryNextMove(currentChip, currentRole, matrix, move, path, path.depth, load);
-        resultPort.send([newValue, move]);
-      }
-    });
-
-
-    await Future.wait([subscription.asFuture()]);
-
-  }
-
-  Future<int> _tryNextMove(GameChip? currentChip, Role currentRole, Matrix matrix, Move move, AiPathConfig path, int depth, Load load) async {
+  int tryNextMove(
+    GameChip? currentChip,
+    Role currentRole,
+    Matrix matrix,
+    Move move,
+    AiPathConfig path,
+    int depth,
+    Load? load, {
+    int minScore = _initialMinScore,
+    int maxScore = _initialMaxScore,
+  }) {
     final clonedMatrix = matrix.clone();
     _doMove(currentChip, clonedMatrix, move);
-    return await minimax(currentChip, _oppositeRole(currentRole), clonedMatrix, path, depth - 1, move, load);
+    return minimax(
+      currentChip,
+      _oppositeRole(currentRole),
+      clonedMatrix,
+      path,
+      depth - 1,
+      move,
+      load,
+      minScore: minScore,
+      maxScore: maxScore,
+    );
   }
 
   bool _isTerminal(Matrix matrix, int depth) {
@@ -371,8 +359,14 @@ class MinimaxStrategy extends Strategy {
     return matrix.getTotalPointsForOrder();
   }
 
-  List<Move> _getPossibleMoves(GameChip? currentChip, Matrix matrix, Role forRole,
-    {bool isLastOrderStep = false, Move? lastMove}) {
+  List<Move> _getPossibleMoves(
+    GameChip? currentChip,
+    Matrix matrix,
+    Role forRole, {
+    bool isLastOrderStep = false,
+    Move? lastMove,
+    bool prioritizeSkip = false,
+  }) {
     if (forRole == Role.Chaos) {
       // Chaos can only place new chips on free spots
       return matrix.streamFreeSpots().map(((spot) => Move.placed(currentChip!, spot.where))).toList();
@@ -413,10 +407,16 @@ class MinimaxStrategy extends Strategy {
       }
 
 
-      // Try to skip at random position
       final finalMoves = moves.toList();
-      int pos = finalMoves.isEmpty ? 0 : diceInt(finalMoves.length);
-      finalMoves.insert(pos, Move.skipped());
+      if (prioritizeSkip) {
+        // Evaluating skip first at interior Order nodes establishes a strong
+        // lower bound immediately, maximizing beta cutoffs.
+        finalMoves.insert(0, Move.skipped());
+      } else {
+        // Try to skip at random position at root for tie-breaking variety
+        int pos = finalMoves.isEmpty ? 0 : diceInt(finalMoves.length);
+        finalMoves.insert(pos, Move.skipped());
+      }
 
       return finalMoves;
     }
@@ -429,53 +429,6 @@ class MinimaxStrategy extends Strategy {
     else if (move.isPlaced()) {
       matrix.put(move.to!, currentChip!);
     }
-  }
-
-  int _predictLoad(Role role, Matrix matrix, AiPathConfig path) {
-    int value = 0;
-    var numberOfPlacedChips = matrix.numberOfPlacedChips();
-    final totalCells = matrix.dimension.x * matrix.dimension.y;
-    final possibleMaxMoves = (matrix.dimension.x + matrix.dimension.y) - 1; // only -1 to consider skip move
-
-    for (int depth = path.depth; depth > 0; depth--) {
-
-      if (role == Role.Chaos) {
-        final freeCells = totalCells - numberOfPlacedChips;
-
-        final newValue = max(1, freeCells);
-
-        value = max(1, value) * newValue;
-       // debugPrint(" interim for $role: depth: $i, placedChips: $numberOfPlacedChips, freeCells: $freeCells ==> $newValue");
-        numberOfPlacedChips++; // add one for each placed chip by Chaos
-
-        role = Role.Order;
-      }
-      else { // Order
-
-        final fillRatio = (numberOfPlacedChips - 1) / (totalCells - 1); // ratio based on all cells except current, therefore - 1
-        final freeRatio = pow((1 - fillRatio), 2); // trying to determine an avg of moveable free cells
-        final avgPossibleMoves = max(1, possibleMaxMoves * freeRatio);
-
-        if (path.specialTransitions[depth] == Role.Order) {
-          final avgPossibleMoves = 2;
-          final avgPossibleMoveCount = numberOfPlacedChips * avgPossibleMoves;
-          final newValue = (max(1, avgPossibleMoveCount.round()))
-              + (possibleMaxMoves * (1 - fillRatio)).round(); // plus lastly placed chip
-
-          value = max(1, value) * newValue;
-        }
-        else {
-          final avgPossibleMoveCount = numberOfPlacedChips * avgPossibleMoves;
-          final newValue = max(1, avgPossibleMoveCount.round());
-
-          value = max(1, value) * newValue;
-          // debugPrint(" interim for $role: depth: $i, placedChips: $numberOfPlacedChips, avgPossibleMoves: $avgPossibleMoves, freeRatio: $freeRatio ==> $newValue");
-        }
-        role = Role.Chaos;
-      }
-    }
-    return value;
-
   }
 
   Role _oppositeRole(Role role) => role == Role.Order ? Role.Chaos : Role.Order;
@@ -538,7 +491,7 @@ class Load extends ChangeNotifier {
   }
 
 
-  double get ratio => curr / max;
+  double get ratio => max <= 0 ? 1.0 : (curr / max).clamp(0.0, 1.0);
   int get readableRatio => (ratio * 100).ceil().clamp(0, 100);
 
   @override

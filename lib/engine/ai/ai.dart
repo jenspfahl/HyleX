@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:hyle_x/engine/ai/ai_worker_pool.dart';
 import 'package:hyle_x/engine/ai/strategy.dart';
 import 'package:hyle_x/model/achievements.dart';
 import 'package:hyle_x/utils/fortune.dart';
@@ -14,7 +15,11 @@ abstract class Ai {
 
   Ai(this.user);
 
-  Future<Move> think(Play play, Function(Load) aiProgressListener);
+  Future<Move> think(
+    Play play,
+    Function(Load) aiProgressListener, {
+    AiWorkerPool? workerPool,
+  });
 }
 
 class DefaultChaosAi extends Ai {
@@ -22,7 +27,11 @@ class DefaultChaosAi extends Ai {
   DefaultChaosAi(super.user);
 
   @override
-  Future<Move> think(Play play, Function(Load) aiProgressListener) async {
+  Future<Move> think(
+    Play play,
+    Function(Load) aiProgressListener, {
+    AiWorkerPool? workerPool,
+  }) async {
     AiPathConfig depth = _getMaxDepthBasedOnWorkload(play);
     if (play.matrix.numberOfPlacedChips() == 0) {
       depth = AiPathConfig(play.currentRole, 1, {});
@@ -30,7 +39,8 @@ class DefaultChaosAi extends Ai {
     else if (play.matrix.numberOfPlacedChips() == 1) {
       depth = AiPathConfig(play.currentRole, 2, {});
     }
-    return _getStrategyWithHandicap(play, user).nextMove(play, depth, aiProgressListener);
+    return _getStrategyWithHandicap(play, user)
+        .nextMove(play, depth, aiProgressListener, workerPool: workerPool);
   }
 }
 
@@ -40,12 +50,17 @@ class DefaultOrderAi extends Ai {
 
 
   @override
-  Future<Move> think(Play play, Function(Load) aiProgressListener) async {
+  Future<Move> think(
+    Play play,
+    Function(Load) aiProgressListener, {
+    AiWorkerPool? workerPool,
+  }) async {
     AiPathConfig path = _getMaxDepthBasedOnWorkload(play);
     if (play.matrix.numberOfPlacedChips() == 1) {
       path = AiPathConfig(play.currentRole, 2, {});
     }
-    return _getStrategyWithHandicap(play, user).nextMove(play, path, aiProgressListener);
+    return _getStrategyWithHandicap(play, user)
+        .nextMove(play, path, aiProgressListener, workerPool: workerPool);
   }
 }
 
