@@ -12,7 +12,7 @@ import 'package:json_annotation/json_annotation.dart';
 import '../engine/ai/ai.dart';
 import '../engine/ai/strategy.dart';
 import '../l10n/app_localizations.dart';
-import '../ui/ui_utils.dart';
+import '../ui/theme.dart';
 import 'common.dart';
 import 'coordinate.dart';
 import 'cursor.dart';
@@ -162,17 +162,17 @@ enum PlayState {
 
   Color toColor() {
     switch (this) {
-      case PlayState.Initialised: return getColorFromIdx(6);
-      case PlayState.RemoteOpponentInvited: return getColorFromIdx(7);
-      case PlayState.InvitationPending: return getColorFromIdx(7);
-      case PlayState.RemoteOpponentAccepted_ReadyToMove: return getColorFromIdx(4);
-      case PlayState.InvitationAccepted_ReadyToMove: return getColorFromIdx(9);
-      case PlayState.InvitationAccepted_WaitForOpponent: return getColorFromIdx(1);
-      case PlayState.InvitationRejected: return getColorFromIdx(8);
-      case PlayState.ReadyToMove: return getColorFromIdx(9);
-      case PlayState.WaitForOpponent: return getColorFromIdx(1);
-      case PlayState.FirstGameFinished_ReadyToSwap: return getColorFromIdx(9);
-      case PlayState.FirstGameFinished_WaitForOpponent: return getColorFromIdx(1);
+      case PlayState.Initialised: return ChipColors.grey;
+      case PlayState.RemoteOpponentInvited: return ChipColors.brown;
+      case PlayState.InvitationPending: return ChipColors.brown;
+      case PlayState.RemoteOpponentAccepted_ReadyToMove: return ChipColors.blue;
+      case PlayState.InvitationAccepted_ReadyToMove: return ChipColors.moss;
+      case PlayState.InvitationAccepted_WaitForOpponent: return ChipColors.yellow;
+      case PlayState.InvitationRejected: return ChipColors.olive;
+      case PlayState.ReadyToMove: return ChipColors.moss;
+      case PlayState.WaitForOpponent: return ChipColors.yellow;
+      case PlayState.FirstGameFinished_ReadyToSwap: return ChipColors.moss;
+      case PlayState.FirstGameFinished_WaitForOpponent: return ChipColors.yellow;
       case PlayState.Lost: return Colors.redAccent;
       case PlayState.Won: return Colors.lightGreenAccent;
       case PlayState.Resigned: return Colors.redAccent;

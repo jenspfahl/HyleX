@@ -1,8 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Central color constants for Light and Dark themes.
-/// Fine-tune all non-GameChip app colors here.
+class ChipColors {
+  static const int alpha = 245;
+  static const int _alphaMask = (alpha & 0xFF) << 24;
+
+  static const Color red    = Color(_alphaMask | 0xD20A0A); // 0
+  static const Color yellow = Color(_alphaMask | 0xFAB400); // 1
+  static const Color green  = Color(_alphaMask | 0x0AD20A); // 2
+  static const Color cyan   = Color(_alphaMask | 0x0AD2D2); // 3
+  static const Color blue   = Color(_alphaMask | 0x1212FF); // 4
+  static const Color pink   = Color(_alphaMask | 0xD20AD2); // 5
+  static const Color grey   = Color(_alphaMask | 0x6E6E6E); // 6
+  static const Color brown  = Color(_alphaMask | 0x912D2D); // 7
+  static const Color olive  = Color(_alphaMask | 0x91912D); // 8
+  static const Color moss   = Color(_alphaMask | 0x2D912D); // 9
+  static const Color teal   = Color(_alphaMask | 0x2D9191); // 10
+  static const Color indigo = Color(_alphaMask | 0x3434AA); // 11
+  static const Color purple = Color(_alphaMask | 0x912D91); // 12
+  static const Color black  = Color(_alphaMask | 0x2D2D2D); // 13+ (fallback)
+
+  static const List<Color> all = [
+    red,
+    yellow,
+    green,
+    cyan,
+    blue,
+    pink,
+    grey,
+    brown,
+    olive,
+    moss,
+    teal,
+    indigo,
+    purple,
+  ];
+
+  static Color byIndex(int index) {
+    if (index >= 0 && index < all.length) {
+      return all[index];
+    }
+    return black;
+  }
+}
+
 class AppColorPalette {
   final Color seed;
   final Color surface;

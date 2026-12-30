@@ -124,7 +124,7 @@ class StartPageState extends State<StartPage> {
           key: "showRuleKey",
           message: l10n.gameNotification_showRuleKey,
           icon: CupertinoIcons.question_circle_fill,
-          color: getColorFromIdx(1),
+          color: ChipColors.yellow,
           showWhen: (data, baseKey) {
             final shown = data.getBool(baseKey, "shown");
             return !shown && _user.achievements.getOverallGameCount(Scope.All) <= 1;
@@ -145,7 +145,7 @@ class StartPageState extends State<StartPage> {
           key: "stepUpLevelKey",
           message: l10n.gameNotification_stepUpLevelKey,
           icon: Icons.plus_one,
-          color: getColorFromIdx(2),
+          color: ChipColors.green,
           showWhen: (data, baseKey) {
             final shownAtLevel = data.getInt(baseKey, "shownAtLevel");
             final currentLevel = _user.achievements.getCurrentLevel();
@@ -160,7 +160,7 @@ class StartPageState extends State<StartPage> {
           key: "opponentsWaitingKey",
           message: l10n.gameNotification_opponentsWaitingKey,
           icon: MdiIcons.sleep,
-          color: getColorFromIdx(4),
+          color: ChipColors.blue,
           showWhen: (data, baseKey) {
             final shownAtTimestamp = data.getInt(baseKey, "shownAtTimestamp");
             final currentTimestamp = DateTime.now().millisecondsSinceEpoch;
@@ -182,7 +182,7 @@ class StartPageState extends State<StartPage> {
           key: "rateTheAppKey",
           message: l10n.gameNotification_rateTheAppKey,
           icon: MdiIcons.star,
-          color: getColorFromIdx(5),
+          color: ChipColors.pink,
           showWhen: (data, baseKey) {
             var shownAtGameCount = data.getInt(baseKey, "shownAtGameCount");
             if (shownAtGameCount == 0) shownAtGameCount = 10;
@@ -217,7 +217,7 @@ class StartPageState extends State<StartPage> {
           key: "inviteOpponentKey",
           message: l10n.gameNotification_inviteOpponentKey,
           icon: Icons.near_me,
-          color: getColorFromIdx(3),
+          color: ChipColors.cyan,
           showWhen: (data, baseKey) {
             final shown = data.getBool(baseKey, "shown");
             return !shown
@@ -1238,7 +1238,7 @@ class StartPageState extends State<StartPage> {
       child: Padding(
         padding: EdgeInsets.all(padding),
         child: CircleAvatar(
-          backgroundColor: getColorFromIdx(colorIdx),
+          backgroundColor: ChipColors.byIndex(colorIdx),
           radius: radius,
           child: content,
         ),
@@ -1250,10 +1250,10 @@ class StartPageState extends State<StartPage> {
     const chipPadding = 1.0;
     return GestureDetector(
       onTap: changeColors ? () => setState(() {
-        _logoH = diceInt(maxDimension + 1);
-        _logoY = diceInt(maxDimension + 1);
-        _logoL = diceInt(maxDimension + 1);
-        _logoE = diceInt(maxDimension + 1);
+        _logoH = diceInt(maxDimension);
+        _logoY = diceInt(maxDimension);
+        _logoL = diceInt(maxDimension);
+        _logoE = diceInt(maxDimension);
         PreferenceService().setInt(PreferenceService.DATA_LOGO_COLOR_H, _logoH);
         PreferenceService().setInt(PreferenceService.DATA_LOGO_COLOR_Y, _logoY);
         PreferenceService().setInt(PreferenceService.DATA_LOGO_COLOR_L, _logoL);
@@ -1772,7 +1772,7 @@ class StartPageState extends State<StartPage> {
           onTap: () => _showLegendDialog(currentLevel, overallScore),
           badgeStyle: badges.BadgeStyle(
               shape: badges.BadgeShape.instagram,
-              badgeColor: getColorFromIdx(currentLevel - 1),
+              badgeColor: ChipColors.byIndex(currentLevel - 1),
               borderSide: BorderSide(color: Colors.white, width: 2),
               padding: EdgeInsets.all(7.5),
               borderRadius: BorderRadius.circular(24),
@@ -1874,7 +1874,7 @@ class StartPageState extends State<StartPage> {
                         style: TextStyle(color: Colors.white)),
                     badgeStyle: badges.BadgeStyle(
                       shape: badges.BadgeShape.instagram,
-                      badgeColor: getColorFromIdx(level - 1),
+                      badgeColor: ChipColors.byIndex(level - 1),
                       borderSide: BorderSide(color: Colors.white, width: currentLevel == level ? 2 : 1),
                       padding: EdgeInsets.all(7.5),
                       borderRadius: BorderRadius.circular(24),

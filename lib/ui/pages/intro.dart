@@ -100,17 +100,17 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                             Text(l10n.intro_page2Part1, style: bodyStyle),
                             const Text(""),
                             _buildCellRow(
-                                second: _buildGameChip(chipVisibleFrom: 2, chipColor: getColorFromIdx(0)),
+                                second: _buildGameChip(chipVisibleFrom: 2, chipColor: ChipColors.red),
                             ),
                             _buildCellRow(
-                                third: _buildGameChip(chipVisibleFrom: 4, chipColor: getColorFromIdx(2)),
+                                third: _buildGameChip(chipVisibleFrom: 4, chipColor: ChipColors.green),
                             ),
                             _buildCellRow(
-                                first: _buildGameChip(chipVisibleFrom: 3, chipColor: getColorFromIdx(1)),
+                                first: _buildGameChip(chipVisibleFrom: 3, chipColor: ChipColors.yellow),
                             ),
                             _buildCellRow(
-                                fourth: _buildGameChip(chipVisibleFrom: 1, chipColor: getColorFromIdx(1)),
-                                fifth: _buildGameChip(chipVisibleFrom: 5, chipColor: getColorFromIdx(0)),
+                                fourth: _buildGameChip(chipVisibleFrom: 1, chipColor: ChipColors.yellow),
+                                fifth: _buildGameChip(chipVisibleFrom: 5, chipColor: ChipColors.red),
                             ),
                             _buildCellRow(),
                           ]
@@ -137,17 +137,17 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                             const Text(""),
                             _buildCellRow(),
                             _buildCellRow(
-                              second: _buildGameChip(chipVisibleFrom: 6, chipColor: getColorFromIdx(3)),
+                              second: _buildGameChip(chipVisibleFrom: 6, chipColor: ChipColors.cyan),
                             ),
                             _buildCellRow(
-                              first: _buildGameChip(chipVisibleFrom: 4, chipColor: getColorFromIdx(0)),
-                              second: _buildGameChip(chipVisibleFrom: 2, chipColor: getColorFromIdx(1)),
-                              third: _buildGameChip(chipVisibleFrom: 1, chipColor: getColorFromIdx(2)),
-                              fourth: _buildGameChip(chipVisibleFrom: 3, chipColor: getColorFromIdx(1)),
-                              fifth: _buildGameChip(chipVisibleFrom: 5, chipColor: getColorFromIdx(0)),
+                              first: _buildGameChip(chipVisibleFrom: 4, chipColor: ChipColors.red),
+                              second: _buildGameChip(chipVisibleFrom: 2, chipColor: ChipColors.yellow),
+                              third: _buildGameChip(chipVisibleFrom: 1, chipColor: ChipColors.green),
+                              fourth: _buildGameChip(chipVisibleFrom: 3, chipColor: ChipColors.yellow),
+                              fifth: _buildGameChip(chipVisibleFrom: 5, chipColor: ChipColors.red),
                             ),
                             _buildCellRow(
-                              second: _buildGameChip(chipVisibleFrom: 7, chipColor: getColorFromIdx(3)),
+                              second: _buildGameChip(chipVisibleFrom: 7, chipColor: ChipColors.cyan),
                             ),
                             _buildCellRow(),
                           ]
@@ -165,7 +165,7 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                   builder: (BuildContext context, Widget? child) {
 
                     _startAnimation(-5);
-                    final chipBackgroundColor = getColorFromIdx(0).withOpacity(0.2);
+                    final chipBackgroundColor = ChipColors.red.withOpacity(0.2);
 
                     return GestureDetector(
                       onTap: () => _startAnimation(2),
@@ -187,31 +187,31 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                             ),
                             _buildCellRow(
                               first: _buildGameChip(
-                                chipColor: getColorFromIdx(0),
+                                chipColor: ChipColors.red,
                                 backgroundColor: chipBackgroundColor,
                                 chipVisibleAt: [-5,-4,-3,-2,-1,0,1,2],
                                 backgroundVisibleAt: [2,3,4,5],
                               ),
                               second: _buildGameChip(
-                                chipColor: getColorFromIdx(0),
+                                chipColor: ChipColors.red,
                                 backgroundColor: chipBackgroundColor,
                                 chipVisibleAt: [3],
                                 backgroundVisibleAt: [2,3,4,5],
                               ),
                               third: _buildGameChip(
-                                chipColor: getColorFromIdx(0),
+                                chipColor: ChipColors.red,
                                 backgroundColor: chipBackgroundColor,
                                 chipVisibleAt: [4],
                                 backgroundVisibleAt: [2,3,4,5],
                               ),
                               fourth: _buildGameChip(
-                                chipColor: getColorFromIdx(0),
+                                chipColor: ChipColors.red,
                                 backgroundColor: chipBackgroundColor,
                                 chipVisibleAt: [5,6,7,8,9,10,11,12,13,14],
                                 backgroundVisibleAt: [2,3,4,5],
                               ),
                               fifth: _buildGameChip(
-                                chipColor: getColorFromIdx(1),
+                                chipColor: ChipColors.yellow,
                               ),
                             ),
                             _buildCellRow(
@@ -252,22 +252,22 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                               second: _buildGameChip(
                                   text: "20",
                                   textVisibleFrom: 2,
-                                  chipColor: getColorFromIdx(3)),
+                                  chipColor: ChipColors.cyan),
                             ),
                             _buildCellRow(),
                             _buildCellRow(
                               first: _buildGameChip(
-                                  chipColor: getColorFromIdx(0)),
+                                  chipColor: ChipColors.red),
                               second: _buildGameChip(
-                                  chipColor: getColorFromIdx(2)),
+                                  chipColor: ChipColors.green),
                               third: _buildGameChip(
-                                  chipColor: getColorFromIdx(2)),
+                                  chipColor: ChipColors.green),
                               fourth: _buildGameChip(
-                                  chipColor: getColorFromIdx(0)),
+                                  chipColor: ChipColors.red),
                               fifth: _buildGameChip(
                                   text: "20",
                                   textVisibleFrom: 2,
-                                  chipColor: getColorFromIdx(1)),
+                                  chipColor: ChipColors.yellow),
                             ),
                             _buildCellRow(),
                             _buildCellRow(),
@@ -305,7 +305,7 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                             const Text(""),
                             _buildCellRow(
                               second: _buildGameChip(
-                                chipColor: getColorFromIdx(3),
+                                chipColor: ChipColors.cyan,
                               ),
                             ),
                             _buildCellRow(),
@@ -313,21 +313,21 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                               first: _buildGameChip(
                                   text: "1",
                                   textVisibleFrom: 2,
-                                  chipColor: getColorFromIdx(0)),
+                                  chipColor: ChipColors.red),
                               second: _buildGameChip(
                                   text: "2",
                                   textVisibleFrom: 3,
-                                  chipColor: getColorFromIdx(2)),
+                                  chipColor: ChipColors.green),
                               third: _buildGameChip(
                                   text: "2",
                                   textVisibleFrom: 3,
-                                  chipColor: getColorFromIdx(2)),
+                                  chipColor: ChipColors.green),
                               fourth: _buildGameChip(
                                   text: "1",
                                   textVisibleFrom: 2,
-                                  chipColor: getColorFromIdx(0)),
+                                  chipColor: ChipColors.red),
                               fifth: _buildGameChip(
-                                chipColor: getColorFromIdx(1),
+                                chipColor: ChipColors.yellow,
                               ),
                             ),
                             _buildCellRow(),
@@ -372,27 +372,27 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.3,
-                                          chipColor: getColorFromIdx(0)),
+                                          chipColor: ChipColors.red),
                                       second: _buildGameChip(
                                           text: "3",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 2.6,
-                                          chipColor: getColorFromIdx(2)),
+                                          chipColor: ChipColors.green),
                                       third: _buildGameChip(
                                           text: "2",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 0.5,
-                                          chipColor: getColorFromIdx(2)),
+                                          chipColor: ChipColors.green),
                                       fourth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 2.5,
-                                          chipColor: getColorFromIdx(0)),
+                                          chipColor: ChipColors.red),
                                       fifth: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 0.3,
-                                          chipColor: getColorFromIdx(1)),
+                                          chipColor: ChipColors.yellow),
                                     ),
 
                                     _buildCellRow(
@@ -400,27 +400,27 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 3.0,
-                                          chipColor: getColorFromIdx(4)),
+                                          chipColor: ChipColors.blue),
                                       second: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.7,
-                                          chipColor: getColorFromIdx(2)),
+                                          chipColor: ChipColors.green),
                                       third: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 2.7,
-                                          chipColor: getColorFromIdx(3)),
+                                          chipColor: ChipColors.cyan),
                                       fourth: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 0.9,
-                                          chipColor: getColorFromIdx(1)),
+                                          chipColor: ChipColors.yellow),
                                       fifth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 2.8,
-                                          chipColor: getColorFromIdx(2)),
+                                          chipColor: ChipColors.green),
                                     ),
 
                                     _buildCellRow(
@@ -428,27 +428,27 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.9,
-                                          chipColor: getColorFromIdx(1)),
+                                          chipColor: ChipColors.yellow),
                                       second: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 1.1,
-                                          chipColor: getColorFromIdx(0)),
+                                          chipColor: ChipColors.red),
                                       third: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 2.4,
-                                          chipColor: getColorFromIdx(4)),
+                                          chipColor: ChipColors.blue),
                                       fourth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.0,
-                                          chipColor: getColorFromIdx(3)),
+                                          chipColor: ChipColors.cyan),
                                       fifth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 0.6,
-                                          chipColor: getColorFromIdx(2)),
+                                          chipColor: ChipColors.green),
                                     ),
 
                                     _buildCellRow(
@@ -456,27 +456,27 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                           text: "2",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.1,
-                                          chipColor: getColorFromIdx(4)),
+                                          chipColor: ChipColors.blue),
                                       second: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 2.8,
-                                          chipColor: getColorFromIdx(3)),
+                                          chipColor: ChipColors.cyan),
                                       third: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.6,
-                                          chipColor: getColorFromIdx(1)),
+                                          chipColor: ChipColors.yellow),
                                       fourth: _buildGameChip(
                                           text: "3",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 0.7,
-                                          chipColor: getColorFromIdx(3)),
+                                          chipColor: ChipColors.cyan),
                                       fifth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.3,
-                                          chipColor: getColorFromIdx(3)),
+                                          chipColor: ChipColors.cyan),
                                     ),
 
                                     _buildCellRow(
@@ -484,27 +484,27 @@ class IntroState extends State<Intro> with SingleTickerProviderStateMixin {
                                           text: "2",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.0,
-                                          chipColor: getColorFromIdx(4)),
+                                          chipColor: ChipColors.blue),
                                       second: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 2.2,
-                                          chipColor: getColorFromIdx(4)),
+                                          chipColor: ChipColors.blue),
                                       third: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.8,
-                                          chipColor: getColorFromIdx(0)),
+                                          chipColor: ChipColors.red),
                                       fourth: _buildGameChip(
                                           text: "1",
                                           textVisibleFrom: 4,
                                           chipVisibleFrom: 1.4,
-                                          chipColor: getColorFromIdx(0)),
+                                          chipColor: ChipColors.red),
                                       fifth: _buildGameChip(
                                           text: "20",
                                           textVisibleFrom: 6,
                                           chipVisibleFrom: 2.0,
-                                          chipColor: getColorFromIdx(1)),
+                                          chipColor: ChipColors.yellow),
                                     ),
 
                                   ],
