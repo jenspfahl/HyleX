@@ -964,6 +964,21 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'دي آخر حركة لي في هذه المباراة كـ $role. أنا فزت بالمباراة.';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'دي آخر حركة لي في هذه المباراة كـ $role. أنت فزت بالمباراة.';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return 'دي آخر حركة لي في اللعبة الأولى كـ $role. الآن نتبادل الأدوار وتبدأ أنت اللعبة الثانية.';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'أوف، شكلها صعبة جداً! أنا هستسلم في الجولة $round..';
   }

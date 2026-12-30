@@ -964,6 +964,21 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return '这是我作为 $role 在本场比赛中的最后一步。我赢得了比赛。';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return '这是我作为 $role 在本场比赛中的最后一步。你赢得了比赛。';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return '这是我作为 $role 在第一局中的最后一步。现在我们交换角色，由你开始第二局。';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return '哎呀，这局太有挑战性了！我在第 $round 回合决定认输。';
   }

@@ -964,6 +964,21 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'Toto je můj poslední tah v tomto zápase jako $role. Vyhrávám zápas.';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'Toto je můj poslední tah v tomto zápase jako $role. Vyhráváš zápas.';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return 'Toto je můj poslední tah v první hře jako $role. Teď si vyměníme role a ty začínáš druhou hru.';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'Uf, to je docela těžké! Vzdávám se v kole $round.';
   }

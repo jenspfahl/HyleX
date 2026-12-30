@@ -231,7 +231,19 @@ class MessageService {
         serializedMessage,
         header,
         user,
-        (l10n) => l10n.messaging_nextMove(header.getLocalRoleForMultiPlay()?.name??"?", round),
+        (l10n) {
+          final role = header.getLocalRoleForMultiPlay()?.name ?? "?";
+          switch (header.state) {
+            case PlayState.Won:
+              return l10n.messaging_lastMoveWon(role);
+            case PlayState.Lost:
+              return l10n.messaging_lastMoveLost(role);
+            case PlayState.FirstGameFinished_WaitForOpponent:
+              return l10n.messaging_lastMoveFirstGame(role);
+            default:
+              return l10n.messaging_nextMove(role, round);
+          }
+        },
         contextProvider,
         saveState,
         share,
@@ -620,8 +632,11 @@ class MessageService {
     }
     final currentRole = play.currentRole;
     final currentRound = header.currentRound;
-    // transition from Order to Chaos increased the round
-    return currentRole == Role.Chaos && currentRound > 1
+    // transition from Order to Chaos increased the round (only for non-final states)
+    return !header.state.isFinal &&
+            !play.isGameOver() &&
+            currentRole == Role.Chaos &&
+            currentRound > 1
         ? currentRound - 1
         : currentRound;
   }

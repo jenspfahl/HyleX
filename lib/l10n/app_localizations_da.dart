@@ -964,6 +964,21 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'Dette er mit sidste træk i denne match som $role. Jeg vinder matchen.';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'Dette er mit sidste træk i denne match som $role. Du vinder matchen.';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return 'Dette er mit sidste træk i det første spil som $role. Nu bytter vi roller, og du starter det andet spil.';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'Puha, den var svær! Jeg giver op i runde $round.';
   }

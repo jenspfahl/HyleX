@@ -964,6 +964,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'Voici mon dernier coup pour ce match en tant que $role. Je gagne le match.';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'Voici mon dernier coup pour ce match en tant que $role. Tu gagnes le match.';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return 'Voici mon dernier coup pour la première partie en tant que $role. Nous échangeons maintenant les rôles et tu commences la deuxième partie.';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'Ouf, c\'est plutôt costaud ! J\'abandonne à la manche $round.';
   }

@@ -964,6 +964,21 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'このマッチでの $role としての最後の着手です。私の勝ちです。';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'このマッチでの $role としての最後の着手です。あなたの勝ちです。';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return '第1ゲームでの $role としての最後の着手です。役割を交代して、あなたが第2ゲームを開始します。';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'うーん、かなり厳しいですね！ラウンド $round で投了（ギブアップ）します。';
   }

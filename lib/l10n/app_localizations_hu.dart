@@ -964,6 +964,21 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String messaging_lastMoveWon(Object role) {
+    return 'Ez az utolsó lépésem ebben a meccsben, mint $role. Én nyertem a meccset.';
+  }
+
+  @override
+  String messaging_lastMoveLost(Object role) {
+    return 'Ez az utolsó lépésem ebben a meccsben, mint $role. Te nyerted a meccset.';
+  }
+
+  @override
+  String messaging_lastMoveFirstGame(Object role) {
+    return 'Ez az utolsó lépésem az első játékban, mint $role. Most szerepet cserélünk, és te kezded a második játékot.';
+  }
+
+  @override
   String messaging_resign(Object round) {
     return 'Hű, ez elég nehéz! A(z) $round. körben feladom.';
   }

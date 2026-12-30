@@ -1866,6 +1866,24 @@ abstract class AppLocalizations {
   /// **'This is my move for round {round} as {role}.'**
   String messaging_nextMove(Object role, Object round);
 
+  /// No description provided for @messaging_lastMoveWon.
+  ///
+  /// In en, this message translates to:
+  /// **'This is my last move for this match as {role}. I win the match.'**
+  String messaging_lastMoveWon(Object role);
+
+  /// No description provided for @messaging_lastMoveLost.
+  ///
+  /// In en, this message translates to:
+  /// **'This is my last move for this match as {role}. You win the match.'**
+  String messaging_lastMoveLost(Object role);
+
+  /// No description provided for @messaging_lastMoveFirstGame.
+  ///
+  /// In en, this message translates to:
+  /// **'This is my last move for the first game as {role}. Now we swap roles and you start the second game.'**
+  String messaging_lastMoveFirstGame(Object role);
+
   /// No description provided for @messaging_resign.
   ///
   /// In en, this message translates to:
